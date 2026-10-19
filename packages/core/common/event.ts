@@ -6,8 +6,9 @@ export default function () {
   return {
     methods: {
       bindEvent(this: any, name: string, params: Record<string, any>) {
-        const item = findNode(this.dic, this.props, this.text);
-        params = Object.assign(params, { column: this.column, dic: this.dic, item }, this.tableData);
+        const dic = typeof this.getDicData === 'function' ? this.getDicData() : this.dic;
+        const item = findNode(dic, this.props, this.text);
+        params = Object.assign(params, { column: this.column, dic, item }, this.tableData);
         if (typeof this[name] === 'function') {
           if (name == 'change') {
             if (this.column.cell != true) {
