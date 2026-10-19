@@ -201,7 +201,7 @@ export interface AvueUtilityExports {
   ): T | undefined;
   validatenull(value: any): boolean;
   downFile(url: string | Blob, saveName?: string): void;
-  loadScript(type?: "js" | "css", url?: string, dom?: "head" | "body"): Promise<void>;
+  loadScript(type?: "js" | "css", url?: string, dom?: "head" | "body", timeout?: number): Promise<void>;
   findObject<T = AnyRecord>(list?: T[], value?: any, prop?: string): T | undefined;
   randomId(): string;
   validateOption(option?: AnyRecord, component?: string): AvueOptionWarning[];
