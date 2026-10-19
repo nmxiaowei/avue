@@ -294,12 +294,12 @@ export const getDicValue = (list: AnyRecord[], value: any, props: AnyRecord = {}
       const arrayResult: any[] = [];
       val.forEach((arrayVal) => {
         const obj = findNode(dic, props, arrayVal) || {};
-        arrayResult.push(obj[labelKey] || arrayVal);
+        arrayResult.push(validatenull(obj[labelKey]) ? arrayVal : obj[labelKey]);
       });
       result.push(arrayResult);
     } else {
       const obj = findNode(dic, props, val) || {};
-      result.push(obj[labelKey] || val);
+      result.push(validatenull(obj[labelKey]) ? val : obj[labelKey]);
     }
   });
   return isArray ? result : result.join('');

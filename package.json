@@ -18,6 +18,7 @@
     "lint": "eslint . --ext .js,.ts,.vue",
     "lint:fix": "pnpm lint --fix",
     "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "test": "node --test",
     "build": "pnpm gen:version && rollup -c --silent",
     "all": "pnpm build && pnpm dev"
   },

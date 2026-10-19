@@ -268,8 +268,19 @@ export default create({
       this.sortable = window.Sortable.create(el, {
         animation: 100,
         onEnd: (evt) => {
-          const targetRow = this.modelValue.splice(evt.oldIndex, 1)[0];
-          this.modelValue.splice(evt.newIndex, 0, targetRow);
+          const { oldIndex, newIndex } = evt || {};
+          if (
+            !Array.isArray(this.text) ||
+            !Number.isInteger(oldIndex) ||
+            !Number.isInteger(newIndex) ||
+            oldIndex < 0 || newIndex < 0 ||
+            oldIndex >= this.text.length || newIndex >= this.text.length ||
+            oldIndex === newIndex
+          ) return;
+          const values = [...this.text];
+          const [targetRow] = values.splice(oldIndex, 1);
+          values.splice(newIndex, 0, targetRow);
+          this.text = values;
         },
       });
     },

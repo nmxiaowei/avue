@@ -1,4 +1,5 @@
 import { initVal } from 'core/dataformat';
+import { cloneModel, isModelEqual } from 'core/model';
 import { findNode } from 'utils/util';
 
 export default function () {
@@ -20,7 +21,10 @@ export default function () {
       },
       initVal(this: any) {
         this.stringMode = typeof this.modelValue == 'string';
-        this.text = initVal(this.modelValue, this);
+        const value = initVal(this.modelValue, this);
+        if (!isModelEqual(this.text, value)) {
+          this.text = cloneModel(value);
+        }
       },
       getLabelText(this: any, item: any) {
         if (this.validatenull(item)) return '';
@@ -48,8 +52,8 @@ export default function () {
             result = value.join(this.separator);
           }
         }
-        this.bindEvent('change', { value: result });
-        this.$emit('update:modelValue', result);
+        this.bindEvent('change', { value: cloneModel(result) });
+        this.$emit('update:modelValue', cloneModel(result));
       },
     },
   };
