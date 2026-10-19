@@ -253,6 +253,7 @@
 <script>
 import { cloneModel, isModelEqual, syncModel } from "core/model";
 import get from "lodash/get";
+import has from "lodash/has";
 import toPath from "lodash/toPath";
 import { detail } from "core/detail";
 import { normalizeDicData } from "core/dic";
@@ -615,7 +616,7 @@ export default create({
         const { prop, bind } = column;
         if (bind) {
           const bound = get(this.form, bind);
-          if (bound === undefined) {
+          if (bound === undefined && !has(this.modelValue || {}, toPath(bind))) {
             setAsVal(this.form, bind, cloneModel(this.form[prop]));
           } else {
             this.form[prop] = cloneModel(bound);

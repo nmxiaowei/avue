@@ -75,6 +75,73 @@ test('manual dictionary is normalized without changing caller input', async () =
   assert.equal(safe.DIC.kind[0].value, 9);
   assert.equal(input[0].value, '9');
 });
+test('manual async formatter keeps an array until completion and normalizes its result', async () => {
+  const future = deferred();
+  const safe = fixture({ column: [{ prop: 'kind', dataType: 'number', dicFormatter: () => future.promise }] });
+  safe.DIC.kind = [{ value: 2 }];
+  const source = [{ value: '3' }];
+  const pending = safe.updateDic('kind', source);
+  assert.deepEqual(safe.DIC.kind, [{ value: 2 }]);
+  assert.equal(safe.dicLoading, true);
+  future.resolve([{ value: '4' }]);
+  await pending;
+  assert.deepEqual(safe.DIC.kind, [{ value: 4 }]);
+  assert.equal(safe.dicLoading, false);
+  assert.equal(source[0].value, '3');
+});
+test('a newer manual clear supersedes an unresolved async formatter', async () => {
+  const future = deferred();
+  const safe = fixture({ column: [{ prop: 'kind', dicFormatter: () => future.promise }] });
+  const pending = safe.updateDic('kind', [{ value: 'old' }]);
+  await flush();
+  await safe.updateDic('kind', []);
+  future.resolve([{ value: 'late' }]);
+  assert.equal(await pending, null);
+  assert.deepEqual(safe.DIC.kind, []);
+  assert.equal(safe.dicLoading, false);
+});
+test('manual formatter rejection preserves the previous dictionary and reports its field', async () => {
+  const error = new Error('format unavailable');
+  const safe = fixture({ column: [{ prop: 'kind', dicFormatter: async () => { throw error; } }] });
+  safe.DIC.kind = [{ value: 'kept' }];
+  assert.equal(await safe.updateDic('kind', [{ value: 'new' }]), null);
+  assert.deepEqual(safe.DIC.kind, [{ value: 'kept' }]);
+  assert.equal(safe.events[0][0], 'dic-error');
+  assert.equal(safe.events[0][1].prop, 'kind');
+  assert.equal(safe.events[0][1].error, error);
+  assert.equal(safe.dicLoading, false);
+});
+test('manual formatter failures after unmount or replacement are ignored', async () => {
+  for (const unmount of [true, false]) {
+    const future = deferred();
+    const safe = fixture({ column: [{ prop: 'kind', dicFormatter: () => future.promise }] });
+    safe.DIC.kind = [{ value: 'kept' }];
+    const pending = safe.updateDic('kind', [{ value: 'new' }]);
+    await flush();
+    if (unmount) safe.unmount();
+    else await safe.updateDic('kind', []);
+    future.reject(new Error('obsolete'));
+    assert.equal(await pending, null);
+    assert.equal(safe.events.length, 0);
+    assert.deepEqual(safe.DIC.kind, unmount ? [{ value: 'kept' }] : []);
+  }
+});
+test('manual synchronous formatter exceptions are reported without escaping updateDic', async () => {
+  const error = new Error('bad format');
+  const safe = fixture({ column: [{ prop: 'kind', dicFormatter() { throw error; } }] });
+  assert.equal(await safe.updateDic('kind', [{ value: 'new' }]), null);
+  assert.equal(safe.events[0][1].error, error);
+});
+test('same-tick cancellation still observes an already-created formatter rejection', async () => {
+  const future = deferred();
+  const safe = fixture({ column: [{ prop: 'kind', dicFormatter: () => future.promise }] });
+  const pending = safe.updateDic('kind', [{ value: 'old' }]);
+  const cleared = safe.updateDic('kind', []);
+  future.reject(new Error('cancelled before request start'));
+  await Promise.all([pending, cleared]);
+  assert.deepEqual(safe.DIC.kind, []);
+  assert.equal(safe.events.length, 0);
+});
 test('late automatic batch preserves manual column and still fills unrelated columns', async () => {
   const first = deferred(), second = deferred();
   const safe = fixture({ column: [{ prop: 'kind', dicUrl: '/kind' }, { prop: 'other', dicUrl: '/other' }] }, 'form', request => request.url === '/kind' ? first.promise : second.promise);

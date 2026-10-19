@@ -107,6 +107,30 @@ test('bind uses a configured default when the nested field is absent', async t =
   assert.equal(form.model.value.profile.contact.name, 'Default');
 });
 
+test('an explicitly undefined bound value clears a stale alias during initialization', async t => {
+  const form = await formFor(t, {
+    value: { name: 'Stale', profile: { name: undefined, note: 'kept' } },
+    option: { column: [{ prop: 'name', bind: 'profile.name', value: 'Default' }] },
+  });
+  assert.equal(form.vm.form.name, undefined);
+  assert.equal(form.model.value.profile.name, undefined);
+  assert.equal(form.model.value.profile.note, 'kept');
+  form.config.value.column[0].label = 'New label';
+  await flush();
+  assert.equal(form.vm.form.name, undefined);
+  assert.equal(form.model.value.profile.name, undefined);
+});
+
+test('explicit undefined array bindings are not restored from stale aliases', async t => {
+  const form = await formFor(t, {
+    value: { name: 'Stale', rows: [{ name: undefined, id: 1 }] },
+    option: { column: [{ prop: 'name', bind: 'rows[0].name' }] },
+  });
+  assert.equal(form.vm.form.name, undefined);
+  assert.equal(form.model.value.rows[0].name, undefined);
+  assert.equal(form.model.value.rows[0].id, 1);
+});
+
 test('synchronous control applies during initial display', async t => {
   const form = await formFor(t, {
     value: { mode: 'hide' },

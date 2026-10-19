@@ -6,6 +6,7 @@ import { DIC_PROPS } from 'global/variable';
 import slot from 'core/slot';
 import { validateOption, warnOption } from 'core/option';
 import isEqual from 'lodash/isEqual';
+import { getViewportWidth, subscribeViewportWidth } from 'core/viewport';
 
 interface DicRequestState {
   active: Set<string>;
@@ -13,6 +14,7 @@ interface DicRequestState {
   revision: Record<string, number>;
   config?: Record<string, any>;
   unmounted: boolean;
+  stopViewport?: () => void;
 }
 
 const dicRequestStates = new WeakMap<object, DicRequestState>();
@@ -81,15 +83,19 @@ export default function (name: string) {
         objectOption: {},
         dicLoading: false,
         dicError: null,
+        componentViewportWidth: getViewportWidth(),
       };
     },
     mounted() {
-      getDicRequestState(this).unmounted = false;
+      const state = getDicRequestState(this);
+      state.unmounted = false;
+      state.stopViewport = subscribeViewportWidth(width => { this.componentViewportWidth = width; });
       this.init();
     },
     beforeUnmount() {
       const state = getDicRequestState(this);
       state.unmounted = true;
+      state.stopViewport?.();
       state.active.clear();
     },
     computed: {
@@ -107,7 +113,7 @@ export default function (name: string) {
         );
       },
       isMobile() {
-        return document.body.clientWidth <= 768;
+        return this.componentViewportWidth <= 768;
       },
       resultOption() {
         return {
@@ -218,16 +224,14 @@ export default function (name: string) {
         const revision = getDicRequestState(this).revision[prop];
         const useRowDic = this.rowDicColumns.has(prop);
         const formatter = column.dicFormatter;
-        const callback = (currentList: any[], useFormatter = true) => {
-          if (getDicRequestState(this).revision[prop] !== revision) return;
-          if (useFormatter) {
-            const formatted = currentList.length && typeof formatter === 'function'
-              ? formatter(currentList, this.tableForm || this.form)
-              : currentList;
-            this.DIC[prop] = normalizeDicData(formatted, column.props, column.dataType);
-          } else {
-            this.DIC[prop] = currentList;
-          }
+        const isCurrent = () => {
+          const state = getDicRequestState(this);
+          return !state.unmounted && state.revision[prop] === revision;
+        };
+        const apply = (currentList: any[], normalized = false) => {
+          if (!isCurrent()) return;
+          if (!Array.isArray(currentList)) throw new TypeError('Dictionary formatter must return an array');
+          this.DIC[prop] = normalized ? currentList : normalizeDicData(currentList, column.props, column.dataType);
           if (useRowDic) {
             // A pending automatic response must not replace an explicit dictionary.
             this.rowDicOverrides[prop] = this.DIC[prop];
@@ -243,12 +247,31 @@ export default function (name: string) {
             },
             `update:${prop}`,
           ).then((currentList: any[]) => {
-            if (currentList) callback(currentList, false);
+            if (currentList) apply(currentList, true);
             return currentList;
           });
         } else {
-          callback(list || []);
-          return Promise.resolve(list || []);
+          const source = list || [];
+          if (!isCurrent()) return Promise.resolve(null);
+          try {
+            const formatted = source.length && typeof formatter === 'function'
+              ? formatter(this.deepClone(source), this.deepClone(this.tableForm || this.form || {}))
+              : source;
+            if (formatted && typeof formatted.then === 'function') {
+              const pending = Promise.resolve(formatted);
+              // A same-tick clear can skip the scheduled request altogether.
+              // Its formatter still needs a rejection observer.
+              pending.catch(() => {});
+              return this.runDicRequest(`update:${prop}`, () => pending,
+                (result: any[]) => apply(result), isCurrent, prop)
+                .then((result: any) => result === null ? null : source);
+            }
+            apply(formatted);
+            return Promise.resolve(source);
+          } catch (error) {
+            if (isCurrent()) this.reportDicError(`update:${prop}`, error, prop);
+            return Promise.resolve(null);
+          }
         }
       },
       handleSetDic(
