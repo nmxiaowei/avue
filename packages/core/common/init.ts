@@ -5,15 +5,21 @@ import {
 import { DIC_PROPS } from 'global/variable';
 import slot from 'core/slot';
 import { validateOption, warnOption } from 'core/option';
+import isEqual from 'lodash/isEqual';
 
 interface DicRequestState {
   active: Set<string>;
   sequence: Record<string, number>;
   revision: Record<string, number>;
+  config?: Record<string, any>;
   unmounted: boolean;
 }
 
 const dicRequestStates = new WeakMap<object, DicRequestState>();
+const dicRequestKeys = [
+  'dicUrl', 'dicQuery', 'dicHeaders', 'dicMethod', 'dicFormatter',
+  'props', 'dataType', 'dicFlag', 'lazy', 'remote', 'parentProp',
+];
 
 const getDicRequestState = (safe: object) => {
   let state = dicRequestStates.get(safe);
@@ -141,8 +147,56 @@ export default function (name: string) {
         if (name === 'crud' && typeof this.restoreColumnState === 'function') {
           this.restoreColumnState();
         }
-        this.handleLocalDic();
-        if (type !== false) this.handleLoadDic();
+        const state = getDicRequestState(this);
+        const previous = state.config;
+        const config: Record<string, any> = {};
+        this.propOption.forEach((column: any) => {
+          const request: Record<string, any> = {};
+          dicRequestKeys.forEach((key) => {
+            if (column[key] !== undefined) request[key] = column[key];
+          });
+          config[column.prop] = {
+            request,
+            local: {
+              dicData: column.dicData,
+              optionData: (option.dicData || {})[column.prop],
+              props: column.props,
+              dataType: column.dataType,
+            },
+          };
+        });
+        state.config = this.deepClone(config);
+        if (type !== false || !previous) {
+          this.handleLocalDic();
+          if (type !== false) this.handleLoadDic();
+          return;
+        }
+        const localProps = new Set<string>();
+        const remoteColumns: any[] = [];
+        this.propOption.forEach((column: any) => {
+          const prop = column.prop;
+          const before = previous[prop] || {};
+          const localChanged = !isEqual(before.local, config[prop].local);
+          const requestChanged = !isEqual(before.request, config[prop].request);
+          if (!localChanged && !requestChanged) return;
+          this.invalidateDicRequest(`option-dic:${prop}`, prop);
+          if (localChanged) localProps.add(prop);
+          if (requestChanged && column.dicUrl && !column.parentProp &&
+              column.dicFlag !== false && column.lazy !== true &&
+              !this.rowDicColumns.has(prop)) remoteColumns.push(column);
+        });
+        Object.keys(previous).forEach((prop) => {
+          if (!config[prop]) this.invalidateDicRequest(`option-dic:${prop}`, prop);
+        });
+        if (localProps.size) this.handleLocalDic(localProps);
+        remoteColumns.forEach((column: any) => {
+          const revision = state.revision[column.prop];
+          this.requestDic({ column }, `option-dic:${column.prop}`).then((list: any[]) => {
+            if (list && !state.unmounted && state.revision[column.prop] === revision) {
+              this.DIC[column.prop] = list;
+            }
+          });
+        });
       },
       dicInit(this: any, type: string) {
         if (type === 'cascader') {
@@ -209,25 +263,38 @@ export default function (name: string) {
           list[ele] = res[ele];
         });
       },
-      handleLocalDic(this: any) {
+      handleLocalDic(this: any, props?: Set<string>) {
         const revisions = { ...getDicRequestState(this).revision };
-        const localDic = loadLocalDic(this.resultOption);
+        const errors: { error: any; prop: string }[] = [];
+        const option = { ...this.resultOption };
+        if (props) {
+          option.column = option.column.filter((column: any) => props.has(column.prop));
+          option.dicData = Object.entries(option.dicData || {}).reduce((result, [prop, data]) => {
+            if (props.has(prop)) result[prop] = data;
+            return result;
+          }, {} as Record<string, any>);
+        }
+        const localDic = loadLocalDic(option, (error, prop) => errors.push({ error, prop }));
         this.handleSetDic(this.DIC, localDic.data);
         return this.runDicRequest(
-          'local-dic',
+          props ? `local-dic:${Array.from(props).sort().join(',')}` : 'local-dic',
           () => localDic.pending,
           (result: Record<string, any>) => {
             this.handleSetDic(this.DIC, result, revisions);
+            this.handleDicErrors('local-dic', errors, revisions);
           },
         );
       },
       handleLoadDic(this: any) {
         const revisions = { ...getDicRequestState(this).revision };
+        const errors: { error: any; prop: string }[] = [];
         return this.runDicRequest(
           'dic',
-          () => loadDic(this.resultOption, this, this.rowDicColumns.size > 0),
+          () => loadDic(this.resultOption, this, this.rowDicColumns.size > 0,
+            (error, prop) => errors.push({ error, prop })),
           (result: Record<string, any>) => {
             this.handleSetDic(this.DIC, result, revisions);
+            this.handleDicErrors('dic', errors, revisions);
           },
         );
       },
@@ -243,6 +310,7 @@ export default function (name: string) {
       },
       handleLoadRowDic(this: any, requests = this.rowDicRequests) {
         const revisions = { ...getDicRequestState(this).revision };
+        const errors: { error: any; prop: string }[] = [];
         // Drop the previous page immediately; late responses are guarded by runDicRequest.
         this.rowDIC = new Map();
         this.rowDicOverrides = {};
@@ -255,30 +323,39 @@ export default function (name: string) {
               value,
               form: this.deepClone(request.form),
               dataType: column.dataType,
-            }, this)).then((data: any[]) => ({ ...request, data }));
+            }, this)).then((data: any[]) => ({ ...request, data })).catch((error: any) => {
+              errors.push({ error, prop: column.prop });
+              return null;
+            });
           })),
           (result: any[]) => {
             const dictionaries = new Map();
-            result.forEach(({ form, column, data }) => {
+            result.forEach((item) => {
+              if (!item) return;
+              const { form, column, data } = item;
               if ((revisions[column.prop] || 0) !==
                 (getDicRequestState(this).revision[column.prop] || 0)) return;
               if (!dictionaries.has(form)) dictionaries.set(form, {});
               dictionaries.get(form)[column.prop] = data;
             });
             this.rowDIC = dictionaries;
+            this.handleDicErrors('row-dic', errors, revisions);
           },
         );
       },
       handleLoadCascaderDic(this: any) {
         const revisions = { ...getDicRequestState(this).revision };
+        const errors: { error: any; prop: string }[] = [];
         return this.runDicRequest(
           'cascader',
-          () => loadCascaderDic(this.propOption, this),
+          () => loadCascaderDic(this.propOption, this,
+            (error, prop) => errors.push({ error, prop })),
           (result: Record<string, any>) => {
             Object.keys(result).forEach((index) => {
               if (!this.cascaderDIC[index]) this.cascaderDIC[index] = {};
               this.handleSetDic(this.cascaderDIC[index], result[index], revisions);
             });
+            this.handleDicErrors('cascader', errors, revisions);
           },
         );
       },
@@ -303,7 +380,19 @@ export default function (name: string) {
           () => sendDic(requestParams, this),
           undefined,
           () => !prop || (getDicRequestState(this).revision[prop] || 0) === revision,
+          prop,
         );
+      },
+      handleDicErrors(this: any, type: string, errors: { error: any; prop: string }[],
+        revisions: Record<string, number>) {
+        errors.forEach(({ error, prop }) => {
+          if ((revisions[prop] || 0) !== (getDicRequestState(this).revision[prop] || 0)) return;
+          this.reportDicError(type, error, prop);
+        });
+      },
+      reportDicError(this: any, type: string, error: any, prop?: string) {
+        this.dicError = error;
+        this.$emit('dic-error', { type, error, prop });
       },
       invalidateDicRequest(this: any, requestType: string, prop?: string) {
         const state = getDicRequestState(this);
@@ -320,6 +409,7 @@ export default function (name: string) {
         request: () => Promise<any>,
         apply?: (result: any) => void,
         isValid?: () => boolean,
+        prop?: string,
       ) {
         const state = getDicRequestState(this);
         if (state.unmounted) return Promise.resolve(null);
@@ -343,11 +433,7 @@ export default function (name: string) {
           })
           .catch((error) => {
             if (isCurrent()) {
-              this.dicError = error;
-              this.$emit('dic-error', {
-                type: requestType,
-                error,
-              });
+              this.reportDicError(requestType, error, prop);
             }
             return null;
           })

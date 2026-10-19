@@ -3,6 +3,13 @@ import { validatenull } from 'utils/validate';
 import { DIC_PROPS } from 'global/variable';
 
 const key = 'key';
+type DicErrorHandler = (error: any, prop: string) => void;
+
+const settleDic = <T>(task: Promise<T>, prop: string, onError?: DicErrorHandler) =>
+  task.catch((error) => {
+    if (onError) onError(error, prop);
+    return null;
+  });
 
 const getDicTemplateKeys = (column: Record<string, any>) => {
   const values = [
@@ -91,6 +98,7 @@ function getResData(data: any, props: Record<string, any>) {
 export const loadCascaderDic = async (
   columnOption: Record<string, any>[] = [],
   safe: any,
+  onError?: DicErrorHandler,
 ) => {
   const columnList = columnOption.filter((ele) => ele.parentProp);
   const tasks: Promise<{ prop: string; data: any[]; index: number }>[] = [];
@@ -106,7 +114,7 @@ export const loadCascaderDic = async (
       }
 
       tasks.push(
-        sendDic(
+        settleDic(sendDic(
           {
             url: column.dicUrl,
             props: column.props,
@@ -119,7 +127,7 @@ export const loadCascaderDic = async (
             value,
           },
           safe,
-        ).then((data) => ({ prop: column.prop, data, index })),
+        ).then((data) => ({ prop: column.prop, data, index })), column.prop, onError),
       );
     });
   });
@@ -127,13 +135,16 @@ export const loadCascaderDic = async (
   const result: Record<string, any> = {};
   const data = await Promise.all(tasks);
   data.forEach((item) => {
+    if (!item) return;
     if (!result[item.index]) result[item.index] = {};
     result[item.index][item.prop] = item.data;
   });
   return result;
 };
 
-export const loadDic = async (option: Record<string, any>, safe: any, rowScoped = false) => {
+export const loadDic = async (
+  option: Record<string, any>, safe: any, rowScoped = false, onError?: DicErrorHandler,
+) => {
   let notList: string[] = [];
   const tasks: Promise<{ prop: string; data: any[] }>[] = [];
   const column = option.column || [];
@@ -147,7 +158,7 @@ export const loadDic = async (option: Record<string, any>, safe: any, rowScoped 
     if (!url || parentProp || flag || (rowScoped && isRowDicColumn(ele))) return;
 
     tasks.push(
-      sendDic(
+      settleDic(sendDic(
         {
           url,
           name: prop,
@@ -161,19 +172,20 @@ export const loadDic = async (option: Record<string, any>, safe: any, rowScoped 
           value: (safe.tableForm || safe.form || {})[prop],
         },
         safe,
-      ).then((data) => ({ prop, data })),
+      ).then((data) => ({ prop, data })), prop, onError),
     );
   });
 
   const result: Record<string, any> = {};
   const data = await Promise.all(tasks);
   data.forEach((item) => {
+    if (!item) return;
     result[item.prop] = item.data;
   });
   return result;
 };
 
-export const loadLocalDic = (option: Record<string, any>) => {
+export const loadLocalDic = (option: Record<string, any>, onError?: DicErrorHandler) => {
   const columnData: Record<string, any> = {};
   const optionData = option.dicData || {};
   const tasks: Promise<{ prop: string; data: any[] }>[] = [];
@@ -186,16 +198,16 @@ export const loadLocalDic = (option: Record<string, any>) => {
         const dicResult = dic(ele);
         if (dicResult && typeof dicResult.then === 'function') {
           tasks.push(
-            Promise.resolve(dicResult).then((res: any[]) => ({
+            settleDic(Promise.resolve(dicResult).then((res: any[]) => ({
               prop,
               data: normalizeDicData(res, ele.props, ele.dataType),
-            })),
+            })), prop, onError),
           );
         } else {
           columnData[prop] = normalizeDicData(dicResult, ele.props, ele.dataType);
         }
       } catch (error) {
-        tasks.push(Promise.reject(error));
+        tasks.push(settleDic(Promise.reject(error), prop, onError));
       }
     } else if (dic instanceof Array) {
       columnData[prop] = normalizeDicData(dic, ele.props, ele.dataType);
@@ -208,6 +220,7 @@ export const loadLocalDic = (option: Record<string, any>) => {
     data: { ...optionData, ...columnData },
     pending: Promise.all(tasks).then((items) => {
       return items.reduce((result, item) => {
+        if (!item) return result;
         result[item.prop] = item.data;
         return result;
       }, {} as Record<string, any>);
