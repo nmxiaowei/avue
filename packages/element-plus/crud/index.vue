@@ -227,6 +227,7 @@ import {
   saveColumnState,
 } from "core/column-state";
 import { calcCascader, formInitVal } from "core/dataformat";
+import { cloneModel, isModelEqual } from "core/model";
 import { DIC_PROPS } from "global/variable";
 import { CommonProps } from "element-plus";
 import { getColumn } from "utils/util";
@@ -311,6 +312,7 @@ export default create({
       list: [],
       listError: {},
       tableForm: {},
+      tableFormSnapshot: null,
       tableHeight: undefined,
       tableIndex: -1,
       tableSelect: [],
@@ -483,7 +485,13 @@ export default create({
   watch: {
     modelValue: {
       handler(val) {
-        this.tableForm = val;
+        // The parent may echo an emitted snapshot after another local edit.
+        // That acknowledgment must not replace the newer editable values.
+        if (this.tableFormSnapshot !== null && isModelEqual(val, this.tableFormSnapshot)) return;
+        if (!isModelEqual(val, this.tableForm)) {
+          this.tableForm = cloneModel(val);
+          this.tableFormSnapshot = null;
+        }
       },
       immediate: true,
       deep: true,
@@ -958,30 +966,39 @@ export default create({
     getPropRef(prop) {
       return this.$refs.dialogForm.$refs.tableForm.getPropRef(prop);
     },
-    setVal() {
-      this.$emit("update:modelValue", this.tableForm);
-      this.$emit("change", this.tableForm);
+    handleFormModelValue(value) {
+      if (!isModelEqual(value, this.tableForm)) {
+        this.tableForm = cloneModel(value);
+      }
+      this.setVal();
+    },
+    setVal(force = false) {
+      if (!force && isModelEqual(this.tableForm, this.tableFormSnapshot)) return;
+      const snapshot = cloneModel(this.tableForm);
+      this.tableFormSnapshot = snapshot;
+      this.$emit("update:modelValue", cloneModel(snapshot));
+      this.$emit("change", cloneModel(snapshot));
     },
     // 编辑
     rowEdit(row, index) {
-      this.tableForm = this.deepClone(row);
+      this.tableForm = cloneModel(row);
       this.tableIndex = index;
-      this.setVal();
+      this.setVal(true);
       this.$refs.dialogForm.show("edit");
     },
     //复制
     rowCopy(row) {
-      this.tableForm = this.deepClone(row);
+      this.tableForm = cloneModel(row);
       delete this.tableForm[this.rowKey];
       this.tableIndex = -1;
-      this.setVal();
+      this.setVal(true);
       this.$refs.dialogForm.show("add");
     },
     //查看
     rowView(row, index) {
-      this.tableForm = this.deepClone(row);
+      this.tableForm = cloneModel(row);
       this.tableIndex = index;
-      this.setVal();
+      this.setVal(true);
       this.$refs.dialogForm.show("view");
     },
     // 删除
