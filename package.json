@@ -70,6 +70,7 @@
     "vue": ">=3.2.0"
   },
   "dependencies": {
+    "async-validator": "4.2.5",
     "axios": "^0.21.1",
     "countup.js": "^1.9.3",
     "dayjs": "^1.10.4",

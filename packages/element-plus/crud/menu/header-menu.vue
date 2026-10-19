@@ -1,5 +1,5 @@
 <template>
-  <div :class="b('header')">
+  <div :class="[b('header'), { 'avue-crud__header--data-operations': crud.queryViewEnabled || crud.tableOption.importBtn || crud.batchEditEnabled }]">
     <div :class="b('left')"
          v-if="validData(crud.tableOption.menuLeft,true)">
       <el-button type="primary"
@@ -39,6 +39,16 @@
                  :size="crud.size"></avue-date>
       <slot name="menu-right"
             :size="crud.size"></slot>
+      <el-tooltip :content="t('crud.import.title')"
+                  placement="top"
+                  v-if="validData(crud.tableOption.importBtn,config.importBtn)">
+        <el-button :icon="crud.getBtnIcon('importBtn')"
+                   :aria-label="t('crud.import.title')"
+                   circle
+                   :size="crud.size"
+                   @click="crud.rowImport"
+                   v-permission="crud.getPermission('importBtn')"></el-button>
+      </el-tooltip>
       <el-tooltip :content="t('crud.excelBtn')"
                   placement="top"
                   v-if="validData(crud.tableOption.excelBtn,config.excelBtn)">
@@ -114,7 +124,17 @@
                    @click="crud.handleGridShow()"
                    v-permission="crud.getPermission('gridBtn')"></el-button>
       </el-tooltip>
-
+      <el-tooltip :content="t('crud.batch.title')" placement="top" v-if="crud.batchEditEnabled">
+        <el-button :icon="crud.getBtnIcon('batchEditBtn')"
+                   :aria-label="t('crud.batch.title')"
+                   circle
+                   :size="crud.size"
+                   :disabled="crud.btnDisabled || !crud.selectLen"
+                   v-permission="crud.getPermission('batchEditBtn')"
+                   @click="crud.rowBatchEdit"></el-button>
+      </el-tooltip>
+      <query-views v-if="crud.queryViewEnabled"
+                   v-permission="crud.getPermission('queryViewBtn')"></query-views>
     </div>
   </div>
 </template>
@@ -126,9 +146,11 @@ import packages from "core/packages";
 import permission from 'common/directive/permission';
 import { validData, getAsVal } from "utils/util";
 import config from "../config";
+import queryViews from "./query-views";
 export default create({
   name: "crud",
   mixins: [locale],
+  components: { queryViews },
   directives: {
     permission
   },
@@ -209,3 +231,36 @@ export default create({
   }
 });
 </script>
+
+<style scoped>
+.avue-crud__header--data-operations {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  overflow: visible;
+}
+.avue-crud__header--data-operations > .avue-crud__left,
+.avue-crud__header--data-operations > .avue-crud__right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  min-width: 0;
+}
+.avue-crud__header--data-operations > .avue-crud__right {
+  margin-left: auto;
+  justify-content: flex-end;
+}
+.avue-crud__header--data-operations :deep(.el-button + .el-button) {
+  margin-left: 0;
+}
+@media (max-width: 768px) {
+  .avue-crud__header--data-operations > .avue-crud__right {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+    margin-left: 0;
+    gap: 4px;
+  }
+}
+</style>

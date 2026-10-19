@@ -1,3 +1,7 @@
+import crudImport from '../messages/crud-import';
+import crudBatch from '../messages/crud-batch';
+import queryView from '../messages/query-view';
+
 export default {
   common: {
     submitBtn: '确定',
@@ -218,6 +222,9 @@ export default {
     }
   },
   crud: {
+    import: crudImport['zh-cn'],
+    batch: crudBatch['zh-cn'],
+    queryView: queryView['zh-cn'],
     excel: {
       name: '文件名',
       type: '数据范围',

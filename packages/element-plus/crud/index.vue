@@ -198,6 +198,8 @@
     <dialog-excel ref="dialogExcel"></dialog-excel>
     <dialog-column ref="dialogColumn"></dialog-column>
     <dialog-filter ref="dialogFilter"></dialog-filter>
+    <dialog-import v-if="tableOption.importBtn" ref="dialogImport"></dialog-import>
+    <dialog-batch v-if="batchEditEnabled" ref="dialogBatch"></dialog-batch>
   </div>
 </template>
 <script>
@@ -215,6 +217,9 @@ import dialogColumn from "./dialog/dialog-column";
 import dialogFilter from "./dialog/dialog-filter";
 import dialogForm from "./dialog/dialog-form";
 import dialogExcel from "./dialog/dialog-excel";
+import dialogImport from "./dialog/dialog-import";
+import dialogBatch from "./dialog/dialog-batch";
+import queryView from "packages/element-plus/crud/query-view";
 import column from "./column/column";
 import columnMenu from "./column/column-menu";
 import columnDefault from "./column/column-default";
@@ -233,7 +238,7 @@ import { CommonProps } from "element-plus";
 import { getColumn } from "utils/util";
 export default create({
   name: "crud",
-  mixins: [init("crud"), locale],
+  mixins: [init("crud"), locale, queryView],
   emits: [
     "update:modelValue",
     "tree-load",
@@ -279,6 +284,11 @@ export default create({
     "scroll",
     "column-state-change",
     "column-state-reset",
+    "import-submit",
+    "import-success",
+    "batch-submit",
+    "batch-success",
+    "query-view-change",
   ],
   directives: {
     permission,
@@ -301,6 +311,8 @@ export default create({
     dialogFilter, //过滤器
     dialogForm, //分页
     dialogExcel, //导出
+    dialogImport,
+    dialogBatch,
   },
   data() {
     return {
@@ -334,6 +346,15 @@ export default create({
     this.initFun();
   },
   computed: {
+    dataToolsEnabled() {
+      return this.validData(this.tableOption.dataToolsBtn, config.dataToolsBtn);
+    },
+    batchEditEnabled() {
+      return this.dataToolsEnabled && this.validData(this.tableOption.batchEditBtn, config.batchEditBtn);
+    },
+    queryViewEnabled() {
+      return this.dataToolsEnabled && this.validData(this.tableOption.queryViewBtn, config.queryViewBtn);
+    },
     columnVirtualizeOption() {
       return this.columnOption.map((ele) => {
         return {
@@ -599,6 +620,7 @@ export default create({
         "setCurrentRow",
         "clearFilter",
         "clearSort",
+        "sort",
       ]);
     },
     initTableMethods(methods) {
@@ -811,10 +833,14 @@ export default create({
     },
     //筛选回调用
     filterChange(filters) {
+      this.captureQueryFilters(filters);
+      if (this.queryViewApplying) return;
       this.$emit("filter-change", filters);
     },
     // 排序回调
     sortChange(val) {
+      this.captureQuerySort(val);
+      if (this.queryViewApplying) return;
       this.$emit("sort-change", val);
     },
     // 行双击
@@ -965,6 +991,13 @@ export default create({
     },
     getPropRef(prop) {
       return this.$refs.dialogForm.$refs.tableForm.getPropRef(prop);
+    },
+    rowImport() {
+      return this.$refs.dialogImport?.handleShow();
+    },
+    rowBatchEdit() {
+      if (!this.batchEditEnabled) return;
+      return this.$refs.dialogBatch?.handleShow();
     },
     handleFormModelValue(value) {
       if (!isModelEqual(value, this.tableForm)) {
