@@ -1,4 +1,4 @@
-import { detailDataType, getAsVal } from 'utils/util';
+import { deepClone, detailDataType, getAsVal } from 'utils/util';
 import { validatenull } from 'utils/validate';
 import { DIC_PROPS } from 'global/variable';
 
@@ -59,17 +59,24 @@ export const getRowDicRequests = (
   return requests;
 };
 
-function getDataType(list: Record<string, any>[] = [], props: Record<string, any> = {}, type: any) {
+export const normalizeDicData = (
+  list: Record<string, any>[] = [],
+  props: Record<string, any> = {},
+  type?: any,
+) => {
   const valueKey = props.value || DIC_PROPS.value;
   const childrenKey = props.children || DIC_PROPS.children;
-  list.forEach((ele) => {
-    ele[valueKey] = detailDataType(ele[valueKey], type);
-    if (ele[childrenKey]) getDataType(ele[childrenKey], props, type);
+  if (!Array.isArray(list)) return list;
+  return list.map((ele) => {
+    const item = { ...ele, [valueKey]: detailDataType(ele[valueKey], type) };
+    if (Array.isArray(ele[childrenKey])) {
+      item[childrenKey] = normalizeDicData(ele[childrenKey], props, type);
+    }
+    return item;
   });
-  return list;
-}
+};
 
-function getResData(data: any, props: Record<string, any>, dataType: any) {
+function getResData(data: any, props: Record<string, any>) {
   const bind = props.res;
   let res = data;
   const deep = data.data;
@@ -78,7 +85,6 @@ function getResData(data: any, props: Record<string, any>, dataType: any) {
   } else if (deep) {
     res = Array.isArray(deep) ? deep : [deep];
   }
-  if (dataType) res = getDataType(res, props, dataType);
   return res;
 }
 
@@ -151,6 +157,8 @@ export const loadDic = async (option: Record<string, any>, safe: any, rowScoped 
           props: ele.props,
           dataType: ele.dataType,
           query: ele.dicQuery,
+          form: safe.tableForm || safe.form || {},
+          value: (safe.tableForm || safe.form || {})[prop],
         },
         safe,
       ).then((data) => ({ prop, data })),
@@ -180,17 +188,19 @@ export const loadLocalDic = (option: Record<string, any>) => {
           tasks.push(
             Promise.resolve(dicResult).then((res: any[]) => ({
               prop,
-              data: getDataType(res, ele.props, ele.dataType),
+              data: normalizeDicData(res, ele.props, ele.dataType),
             })),
           );
         } else {
-          columnData[prop] = getDataType(dicResult, ele.props, ele.dataType);
+          columnData[prop] = normalizeDicData(dicResult, ele.props, ele.dataType);
         }
       } catch (error) {
         tasks.push(Promise.reject(error));
       }
     } else if (dic instanceof Array) {
-      columnData[prop] = getDataType(dic, ele.props, ele.dataType);
+      columnData[prop] = normalizeDicData(dic, ele.props, ele.dataType);
+    } else if (Object.prototype.hasOwnProperty.call(optionData, prop)) {
+      columnData[prop] = normalizeDicData(optionData[prop], ele.props, ele.dataType);
     }
   });
 
@@ -224,7 +234,10 @@ export const sendDic = (params: Record<string, any>, safe: any) => {
   query = column.dicQuery || query || {};
   formatter = column.dicFormatter || formatter;
   props = column.props || props || {};
+  dataType = column.dataType === undefined ? dataType : column.dataType;
   if (!url) return Promise.resolve([]);
+  // Request templates and formatters must observe the same form snapshot.
+  form = deepClone(form);
 
   const list = url.match(/[^\{\}]+(?=\})/g) || [];
   list.forEach((ele: string) => {
@@ -253,27 +266,23 @@ export const sendDic = (params: Record<string, any>, safe: any) => {
     return { data };
   };
 
+  const requestConfig = Object.assign(
+    { url, method, headers: getKey(headers) },
+    getData(),
+  );
+
   return Promise.resolve()
     .then(() =>
-      safe.$axios(
-        Object.assign(
-          {
-            url,
-            method,
-            headers: getKey(headers),
-          },
-          getData(),
-        ),
-      ),
+      safe.$axios(requestConfig),
     )
-    .then((res: any) => {
+    .then(async (res: any) => {
       let currentList: any[] = [];
       res = res.data || {};
       if (typeof formatter === 'function') {
-        currentList = formatter(res, form);
+        currentList = await formatter(res, form);
       } else {
-        currentList = getResData(res, props, dataType);
+        currentList = getResData(res, props);
       }
-      return currentList;
+      return normalizeDicData(currentList, props, dataType);
     });
 };

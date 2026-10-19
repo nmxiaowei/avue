@@ -1,6 +1,6 @@
 import {
   sendDic, loadDic, loadCascaderDic, loadLocalDic,
-  getRowDicRequests, isRowDicColumn,
+  getRowDicRequests, isRowDicColumn, normalizeDicData,
 } from 'core/dic';
 import { DIC_PROPS } from 'global/variable';
 import slot from 'core/slot';
@@ -9,6 +9,7 @@ import { validateOption, warnOption } from 'core/option';
 interface DicRequestState {
   active: Set<string>;
   sequence: Record<string, number>;
+  revision: Record<string, number>;
   unmounted: boolean;
 }
 
@@ -20,6 +21,7 @@ const getDicRequestState = (safe: object) => {
     state = {
       active: new Set(),
       sequence: {},
+      revision: {},
       unmounted: false,
     };
     dicRequestStates.set(safe, state);
@@ -125,7 +127,7 @@ export default function (name: string) {
         const globOption = this.deepClone(this.$AVUE[`${name}Option`]);
         const option = {
           ...globOption,
-          ...this.option,
+          ...this.deepClone(this.option),
         };
         this.tableOption = option;
         const componentName =
@@ -153,13 +155,22 @@ export default function (name: string) {
         }
       },
       updateDic(this: any, prop: string, list?: any[]) {
+        if (this.validatenull(prop)) return this.handleLoadDic();
         const column = this.findObject(this.propOption, prop);
         if (!column) return Promise.resolve(null);
+        // Invalidate every older load source for this column, without dropping
+        // unrelated columns from a pending batch.
+        this.invalidateDicRequest(`update:${prop}`, prop);
+        const revision = getDicRequestState(this).revision[prop];
         const useRowDic = this.rowDicColumns.has(prop);
         const formatter = column.dicFormatter;
         const callback = (currentList: any[], useFormatter = true) => {
-          if (useFormatter && typeof formatter === 'function') {
-            this.DIC[prop] = formatter(currentList, this.tableForm || this.form);
+          if (getDicRequestState(this).revision[prop] !== revision) return;
+          if (useFormatter) {
+            const formatted = currentList.length && typeof formatter === 'function'
+              ? formatter(currentList, this.tableForm || this.form)
+              : currentList;
+            this.DIC[prop] = normalizeDicData(formatted, column.props, column.dataType);
           } else {
             this.DIC[prop] = currentList;
           }
@@ -168,10 +179,7 @@ export default function (name: string) {
             this.rowDicOverrides[prop] = this.DIC[prop];
           }
         };
-        if (this.validatenull(list) && this.validatenull(prop)) {
-          return this.handleLoadDic();
-        }
-        if (this.validatenull(list) && !this.validatenull(column.dicUrl)) {
+        if (list === undefined && !this.validatenull(column.dicUrl)) {
           if (useRowDic) {
             return this.handleLoadRowDic();
           }
@@ -189,28 +197,37 @@ export default function (name: string) {
           return Promise.resolve(list || []);
         }
       },
-      handleSetDic(list: Record<string, any>, res: Record<string, any> = {}) {
+      handleSetDic(
+        this: any,
+        list: Record<string, any>,
+        res: Record<string, any> = {},
+        revisions?: Record<string, number>,
+      ) {
         Object.keys(res).forEach((ele) => {
+          if (revisions && (revisions[ele] || 0) !==
+            (getDicRequestState(this).revision[ele] || 0)) return;
           list[ele] = res[ele];
         });
       },
       handleLocalDic(this: any) {
+        const revisions = { ...getDicRequestState(this).revision };
         const localDic = loadLocalDic(this.resultOption);
         this.handleSetDic(this.DIC, localDic.data);
         return this.runDicRequest(
           'local-dic',
           () => localDic.pending,
           (result: Record<string, any>) => {
-            this.handleSetDic(this.DIC, result);
+            this.handleSetDic(this.DIC, result, revisions);
           },
         );
       },
       handleLoadDic(this: any) {
+        const revisions = { ...getDicRequestState(this).revision };
         return this.runDicRequest(
           'dic',
           () => loadDic(this.resultOption, this, this.rowDicColumns.size > 0),
           (result: Record<string, any>) => {
-            this.handleSetDic(this.DIC, result);
+            this.handleSetDic(this.DIC, result, revisions);
           },
         );
       },
@@ -225,6 +242,7 @@ export default function (name: string) {
         return column.parentProp ? cascader : cascader || this.DIC[column.prop];
       },
       handleLoadRowDic(this: any, requests = this.rowDicRequests) {
+        const revisions = { ...getDicRequestState(this).revision };
         // Drop the previous page immediately; late responses are guarded by runDicRequest.
         this.rowDIC = new Map();
         this.rowDicOverrides = {};
@@ -242,6 +260,8 @@ export default function (name: string) {
           (result: any[]) => {
             const dictionaries = new Map();
             result.forEach(({ form, column, data }) => {
+              if ((revisions[column.prop] || 0) !==
+                (getDicRequestState(this).revision[column.prop] || 0)) return;
               if (!dictionaries.has(form)) dictionaries.set(form, {});
               dictionaries.get(form)[column.prop] = data;
             });
@@ -250,13 +270,14 @@ export default function (name: string) {
         );
       },
       handleLoadCascaderDic(this: any) {
+        const revisions = { ...getDicRequestState(this).revision };
         return this.runDicRequest(
           'cascader',
           () => loadCascaderDic(this.propOption, this),
           (result: Record<string, any>) => {
             Object.keys(result).forEach((index) => {
               if (!this.cascaderDIC[index]) this.cascaderDIC[index] = {};
-              this.handleSetDic(this.cascaderDIC[index], result[index]);
+              this.handleSetDic(this.cascaderDIC[index], result[index], revisions);
             });
           },
         );
@@ -266,27 +287,55 @@ export default function (name: string) {
         params: Record<string, any>,
         requestType = 'manual',
       ) {
-        return this.runDicRequest(requestType, () => sendDic(params, this));
+        const column = params.column || {};
+        const form = params.form || this.tableForm || this.form || {};
+        const prop = column.prop || params.name;
+        const revision = getDicRequestState(this).revision[prop] || 0;
+        const requestParams = this.deepClone({
+          ...params,
+          form,
+          value: params.value === undefined ? form[column.parentProp || prop] : params.value,
+          dataType: params.dataType === undefined ? column.dataType : params.dataType,
+        });
+        // Capture the form and column configuration before another model update.
+        return this.runDicRequest(
+          requestType,
+          () => sendDic(requestParams, this),
+          undefined,
+          () => !prop || (getDicRequestState(this).revision[prop] || 0) === revision,
+        );
+      },
+      invalidateDicRequest(this: any, requestType: string, prop?: string) {
+        const state = getDicRequestState(this);
+        state.sequence[requestType] = (state.sequence[requestType] || 0) + 1;
+        if (prop) state.revision[prop] = (state.revision[prop] || 0) + 1;
+        state.active.forEach((token) => {
+          if (token.startsWith(`${requestType}:`)) state.active.delete(token);
+        });
+        if (!state.unmounted) this.dicLoading = state.active.size > 0;
       },
       runDicRequest(
         this: any,
         requestType: string,
         request: () => Promise<any>,
         apply?: (result: any) => void,
+        isValid?: () => boolean,
       ) {
         const state = getDicRequestState(this);
-        const requestId = (state.sequence[requestType] || 0) + 1;
+        if (state.unmounted) return Promise.resolve(null);
+        this.invalidateDicRequest(requestType);
+        const requestId = state.sequence[requestType];
         const token = `${requestType}:${requestId}`;
-        state.sequence[requestType] = requestId;
         state.active.add(token);
         this.dicLoading = true;
         this.dicError = null;
 
         const isCurrent = () =>
-          !state.unmounted && state.sequence[requestType] === requestId;
+          !state.unmounted && state.sequence[requestType] === requestId &&
+          (!isValid || isValid());
 
         return Promise.resolve()
-          .then(request)
+          .then(() => isCurrent() ? request() : null)
           .then((result) => {
             if (!isCurrent()) return null;
             if (apply) apply(result);
