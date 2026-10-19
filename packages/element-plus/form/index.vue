@@ -415,10 +415,11 @@ export default create({
     },
     dynamicOption() {
       let list = [];
-      this.propOption.forEach((ele) => {
-        if (ele.type == "dynamic" && this.vaildDisplay(ele)) {
-          list.push(ele);
-        }
+      this.columnOption.forEach((group, index) => {
+        if (!this.vaildDisplay(group) || !this.isGroupShow(group, index, this.isVerifyAll)) return;
+        group.column.forEach((ele) => {
+          if (ele.type == "dynamic" && this.vaildDisplay(ele)) list.push(ele);
+        });
       });
       return list;
     },
@@ -936,43 +937,72 @@ export default create({
         });
       });
     },
-    validate(callback) {
-      this.$refs.form.validate((valid, msg) => {
-        let dynamicList = [];
-        let dynamicName = [];
-        let dynamicError = {};
-        this.dynamicOption.forEach((ele) => {
-          let isForm = ele.children.type === "form";
-          dynamicName.push(ele.prop);
-          if (isForm) {
-            if (
-              !this.validatenull(this.$refs[ele.prop][0].$refs.temp.$refs.main)
-            ) {
-              this.$refs[ele.prop][0].$refs.temp.$refs.main.forEach((ele) => {
-                dynamicList.push(ele.validateCellForm());
-              });
-            }
-          } else {
-            dynamicList.push(
-              this.$refs[ele.prop][0].$refs.temp.$refs.main.validateCellForm()
-            );
-          }
-        });
-        Promise.all(dynamicList).then((res) => {
-          res.forEach((error, index) => {
-            if (!this.validatenull(error)) {
-              dynamicError[dynamicName[index]] = error;
-            }
-          });
-          let result = Object.assign(dynamicError, msg);
-          if (this.validatenull(result)) {
-            this.show();
-            callback && callback(true, this.hide, result);
-          } else {
-            callback && callback(false, this.hide, result);
-          }
-        });
+    async validate(callback) {
+      // Tab switches and v-if updates must finish before collecting child refs.
+      await this.$nextTick();
+      if (this.formUnmounted) return;
+      const active = this.activeName;
+      const current = () => !this.formUnmounted && (this.isVerifyAll || this.activeName === active);
+      const failure = (error) => {
+        if (error && error.fields) return cloneModel(error.fields);
+        if (error && typeof error === "object" && !(error instanceof Error) && !error.message) return cloneModel(error);
+        return { _error: [{ message: String(error?.message || error || "Validation failed") }] };
+      };
+      const parent = await new Promise((resolve) => {
+        const done = (valid, errors) => resolve({ valid, errors: errors || {} });
+        try {
+          const pending = this.$refs.form.validate(done);
+          if (pending && typeof pending.catch === "function") pending.catch(error => done(false, failure(error)));
+        } catch (error) {
+          done(false, failure(error));
+        }
       });
+      if (!current()) return;
+      const tasks = [];
+      const enqueue = (prop, child, rowIndex) => {
+        tasks.push(Promise.resolve().then(() => {
+          if (!child || typeof child.validateCellForm !== "function") throw new Error(`Dynamic form "${prop}" is unavailable`);
+          return child.validateCellForm();
+        }).catch(failure).then(errors => ({ prop, rowIndex, errors })));
+      };
+      this.dynamicOption.forEach((column) => {
+        if (this.$slots[column.prop]) return;
+        const wrapper = this.$refs[column.prop];
+        const field = Array.isArray(wrapper) ? wrapper[0] : wrapper;
+        const main = field?.$refs.temp?.$refs.main;
+        if (column.children?.type === "form") {
+          const rows = Array.isArray(main) ? main : main ? [main] : [];
+          rows.forEach((child, index) => {
+            const rowIndex = Number.isInteger(child.tableData?.index) ? child.tableData.index : index;
+            enqueue(column.prop, child, rowIndex);
+          });
+          if (!rows.length && this.form[column.prop]?.length) enqueue(column.prop);
+        } else enqueue(column.prop, main);
+      });
+      const results = await Promise.all(tasks);
+      if (!current()) return;
+      const result = cloneModel(parent.errors);
+      results.forEach(({ prop, rowIndex, errors }) => {
+        if (this.validatenull(errors)) return;
+        let fields = cloneModel(errors);
+        if (rowIndex !== undefined) {
+          fields = {};
+          Object.keys(errors).forEach((key) => {
+            const path = `${rowIndex}.${key}`;
+            const issues = Array.isArray(errors[key]) ? errors[key] : [errors[key]];
+            fields[path] = issues.map(issue => ({
+              ...(issue && typeof issue === "object" ? cloneModel(issue) : { message: String(issue) }),
+              field: `${prop}.${path}`, rowIndex,
+            }));
+          });
+        }
+        const previous = result[prop];
+        result[prop] = { ...(Array.isArray(previous) ? { _self: previous } : previous), ...fields };
+      });
+      const valid = parent.valid && this.validatenull(result);
+      if (valid) this.show();
+      callback && callback(valid, this.hide, result);
+      return valid;
     },
     resetForm(reset = true) {
       if (reset) {
