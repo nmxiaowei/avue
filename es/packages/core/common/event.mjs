@@ -1,13 +1,15 @@
-/*! Avue.js v3.9.5 | (c) 2017-2026 Smallwei | Released under the MIT License. */
+/*! Avue.js v3.10.0 | (c) 2017-2026 Smallwei | Released under the MIT License. */
 import { initVal } from '../../../src/core/dataformat.mjs';
+import { cloneModel, isModelEqual } from '../../../src/core/model.mjs';
 import { findNode } from '../../../src/utils/util.mjs';
 
 function event () {
     return {
         methods: {
             bindEvent(name, params) {
-                const item = findNode(this.dic, this.props, this.text);
-                params = Object.assign(params, { column: this.column, dic: this.dic, item }, this.tableData);
+                const dic = typeof this.getDicData === 'function' ? this.getDicData() : this.dic;
+                const item = findNode(dic, this.props, this.text);
+                params = Object.assign(params, { column: this.column, dic, item }, this.tableData);
                 if (typeof this[name] === 'function') {
                     if (name == 'change') {
                         if (this.column.cell != true) {
@@ -22,7 +24,10 @@ function event () {
             },
             initVal() {
                 this.stringMode = typeof this.modelValue == 'string';
-                this.text = initVal(this.modelValue, this);
+                const value = initVal(this.modelValue, this);
+                if (!isModelEqual(this.text, value)) {
+                    this.text = cloneModel(value);
+                }
             },
             getLabelText(item) {
                 if (this.validatenull(item))
@@ -52,8 +57,8 @@ function event () {
                         result = value.join(this.separator);
                     }
                 }
-                this.bindEvent('change', { value: result });
-                this.$emit('update:modelValue', result);
+                this.bindEvent('change', { value: cloneModel(result) });
+                this.$emit('update:modelValue', cloneModel(result));
             },
         },
     };

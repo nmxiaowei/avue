@@ -1,4 +1,4 @@
-/*! Avue.js v3.9.5 | (c) 2017-2026 Smallwei | Released under the MIT License. */
+/*! Avue.js v3.10.0 | (c) 2017-2026 Smallwei | Released under the MIT License. */
 import { validatenull } from '../utils/validate.mjs';
 import { getAsVal, detailDataType, getPasswordChar, getDicValue } from '../utils/util.mjs';
 import { MULTIPLE_LIST, ARRAY_VALUE_LIST, DIC_SPLIT, DATE_LIST, DIC_SHOW_SPLIT } from '../global/variable.mjs';
@@ -25,9 +25,7 @@ const detail = (row = {}, column = {}, option = {}, dic = []) => {
                         result = result.split(separator || DIC_SPLIT);
                     }
                 }
-                result.forEach((ele, index) => {
-                    result[index] = detailDataType(ele, column.dataType);
-                });
+                result = result.map((ele) => detailDataType(ele, column.dataType));
             }
             else {
                 result = detailDataType(result, column.dataType);

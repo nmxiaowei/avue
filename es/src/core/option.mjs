@@ -1,4 +1,4 @@
-/*! Avue.js v3.9.5 | (c) 2017-2026 Smallwei | Released under the MIT License. */
+/*! Avue.js v3.10.0 | (c) 2017-2026 Smallwei | Released under the MIT License. */
 import { DATE_LIST, SELECT_LIST } from '../global/variable.mjs';
 
 const warned = new Set();
@@ -55,10 +55,10 @@ const normalizeColumn = (column, path, warnings) => {
     }
     if (isObject(column)) {
         return Object.keys(column).map((prop) => ({
-            item: {
+            item: isObject(column[prop]) ? {
                 ...column[prop],
                 prop: column[prop].prop || prop,
-            },
+            } : column[prop],
             path: `${path}.${prop}`,
         }));
     }
@@ -119,10 +119,10 @@ const visitColumns = (column, path, warnings, propMap) => {
                 message: `未知字段类型 "${item.type}"，请确认是否已注册自定义组件`,
             });
         }
-        if (item.dicData !== undefined && !Array.isArray(item.dicData)) {
+        if (item.dicData !== undefined && !Array.isArray(item.dicData) && typeof item.dicData !== 'function') {
             warnings.push({
                 path: `${itemPath}.dicData`,
-                message: 'dicData 应为数组',
+                message: 'dicData 应为数组或返回数组的函数（支持异步返回）',
             });
         }
         if (item.rules !== undefined && !Array.isArray(item.rules)) {

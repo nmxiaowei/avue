@@ -1,4 +1,4 @@
-/*! Avue.js v3.9.5 | (c) 2017-2026 Smallwei | Released under the MIT License. */
+/*! Avue.js v3.10.0 | (c) 2017-2026 Smallwei | Released under the MIT License. */
 import { resolveComponent, openBlock, createBlock, normalizeClass, withCtx, renderSlot, createElementBlock, toDisplayString } from 'vue';
 
 const _hoisted_1 = { key: 1 };
@@ -8,7 +8,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
 
   return (openBlock(), createBlock(_component_el_cascader, {
     ref: "cascader",
-    options: _ctx.dic,
+    options: _ctx.netDic,
     class: normalizeClass(_ctx.b()),
     onClick: _ctx.handleClick,
     onChange: _ctx.handleValueChange,

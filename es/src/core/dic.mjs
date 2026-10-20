@@ -1,9 +1,14 @@
-/*! Avue.js v3.9.5 | (c) 2017-2026 Smallwei | Released under the MIT License. */
-import { getAsVal, detailDataType } from '../utils/util.mjs';
+/*! Avue.js v3.10.0 | (c) 2017-2026 Smallwei | Released under the MIT License. */
+import { deepClone, detailDataType, getAsVal } from '../utils/util.mjs';
 import { validatenull } from '../utils/validate.mjs';
 import { DIC_PROPS } from '../global/variable.mjs';
 
 const key = 'key';
+const settleDic = (task, prop, onError) => task.catch((error) => {
+    if (onError)
+        onError(error, prop);
+    return null;
+});
 const getDicTemplateKeys = (column) => {
     const values = [
         column.dicUrl,
@@ -52,17 +57,20 @@ const getRowDicRequests = (columns = [], rows = [], childrenKey = DIC_PROPS.chil
         visit(rows);
     return requests;
 };
-function getDataType(list = [], props = {}, type) {
+const normalizeDicData = (list = [], props = {}, type) => {
     const valueKey = props.value || DIC_PROPS.value;
     const childrenKey = props.children || DIC_PROPS.children;
-    list.forEach((ele) => {
-        ele[valueKey] = detailDataType(ele[valueKey], type);
-        if (ele[childrenKey])
-            getDataType(ele[childrenKey], props, type);
+    if (!Array.isArray(list))
+        return list;
+    return list.map((ele) => {
+        const item = { ...ele, [valueKey]: detailDataType(ele[valueKey], type) };
+        if (Array.isArray(ele[childrenKey])) {
+            item[childrenKey] = normalizeDicData(ele[childrenKey], props, type);
+        }
+        return item;
     });
-    return list;
-}
-function getResData(data, props, dataType) {
+};
+function getResData(data, props) {
     const bind = props.res;
     let res = data;
     const deep = data.data;
@@ -72,11 +80,9 @@ function getResData(data, props, dataType) {
     else if (deep) {
         res = Array.isArray(deep) ? deep : [deep];
     }
-    if (dataType)
-        res = getDataType(res, props, dataType);
     return res;
 }
-const loadCascaderDic = async (columnOption = [], safe) => {
+const loadCascaderDic = async (columnOption = [], safe, onError) => {
     const columnList = columnOption.filter((ele) => ele.parentProp);
     const tasks = [];
     (safe.data || []).forEach((form, index) => {
@@ -88,7 +94,7 @@ const loadCascaderDic = async (columnOption = [], safe) => {
                 tasks.push(Promise.resolve({ prop: column.prop, data: [], index }));
                 return;
             }
-            tasks.push(sendDic({
+            tasks.push(settleDic(sendDic({
                 url: column.dicUrl,
                 props: column.props,
                 method: column.dicMethod,
@@ -98,19 +104,21 @@ const loadCascaderDic = async (columnOption = [], safe) => {
                 dataType: column.dataType,
                 form,
                 value,
-            }, safe).then((data) => ({ prop: column.prop, data, index })));
+            }, safe).then((data) => ({ prop: column.prop, data, index })), column.prop, onError));
         });
     });
     const result = {};
     const data = await Promise.all(tasks);
     data.forEach((item) => {
+        if (!item)
+            return;
         if (!result[item.index])
             result[item.index] = {};
         result[item.index][item.prop] = item.data;
     });
     return result;
 };
-const loadDic = async (option, safe, rowScoped = false) => {
+const loadDic = async (option, safe, rowScoped = false, onError) => {
     let notList = [];
     const tasks = [];
     const column = option.column || [];
@@ -122,7 +130,7 @@ const loadDic = async (option, safe, rowScoped = false) => {
         const flag = ele.dicFlag === false || ele.lazy === true || notList.includes(prop);
         if (!url || parentProp || flag || (rowScoped && isRowDicColumn(ele)))
             return;
-        tasks.push(sendDic({
+        tasks.push(settleDic(sendDic({
             url,
             method: ele.dicMethod,
             headers: ele.dicHeaders,
@@ -130,16 +138,20 @@ const loadDic = async (option, safe, rowScoped = false) => {
             props: ele.props,
             dataType: ele.dataType,
             query: ele.dicQuery,
-        }, safe).then((data) => ({ prop, data })));
+            form: safe.tableForm || safe.form || {},
+            value: (safe.tableForm || safe.form || {})[prop],
+        }, safe).then((data) => ({ prop, data })), prop, onError));
     });
     const result = {};
     const data = await Promise.all(tasks);
     data.forEach((item) => {
+        if (!item)
+            return;
         result[item.prop] = item.data;
     });
     return result;
 };
-const loadLocalDic = (option) => {
+const loadLocalDic = (option, onError) => {
     const columnData = {};
     const optionData = option.dicData || {};
     const tasks = [];
@@ -150,27 +162,32 @@ const loadLocalDic = (option) => {
             try {
                 const dicResult = dic(ele);
                 if (dicResult && typeof dicResult.then === 'function') {
-                    tasks.push(Promise.resolve(dicResult).then((res) => ({
+                    tasks.push(settleDic(Promise.resolve(dicResult).then((res) => ({
                         prop,
-                        data: getDataType(res, ele.props, ele.dataType),
-                    })));
+                        data: normalizeDicData(res, ele.props, ele.dataType),
+                    })), prop, onError));
                 }
                 else {
-                    columnData[prop] = getDataType(dicResult, ele.props, ele.dataType);
+                    columnData[prop] = normalizeDicData(dicResult, ele.props, ele.dataType);
                 }
             }
             catch (error) {
-                tasks.push(Promise.reject(error));
+                tasks.push(settleDic(Promise.reject(error), prop, onError));
             }
         }
         else if (dic instanceof Array) {
-            columnData[prop] = getDataType(dic, ele.props, ele.dataType);
+            columnData[prop] = normalizeDicData(dic, ele.props, ele.dataType);
+        }
+        else if (Object.prototype.hasOwnProperty.call(optionData, prop)) {
+            columnData[prop] = normalizeDicData(optionData[prop], ele.props, ele.dataType);
         }
     });
     return {
         data: { ...optionData, ...columnData },
         pending: Promise.all(tasks).then((items) => {
             return items.reduce((result, item) => {
+                if (!item)
+                    return result;
                 result[item.prop] = item.data;
                 return result;
             }, {});
@@ -185,8 +202,11 @@ const sendDic = (params, safe) => {
     query = column.dicQuery || query || {};
     formatter = column.dicFormatter || formatter;
     props = column.props || props || {};
+    dataType = column.dataType === undefined ? dataType : column.dataType;
     if (!url)
         return Promise.resolve([]);
+    // Request templates and formatters must observe the same form snapshot.
+    form = deepClone(form);
     const list = url.match(/[^\{\}]+(?=\})/g) || [];
     list.forEach((ele) => {
         let result = ele === key ? value : form[ele];
@@ -214,23 +234,20 @@ const sendDic = (params, safe) => {
             return { params: data };
         return { data };
     };
+    const requestConfig = Object.assign({ url, method, headers: getKey(headers) }, getData());
     return Promise.resolve()
-        .then(() => safe.$axios(Object.assign({
-        url,
-        method,
-        headers: getKey(headers),
-    }, getData())))
-        .then((res) => {
+        .then(() => safe.$axios(requestConfig))
+        .then(async (res) => {
         let currentList = [];
         res = res.data || {};
         if (typeof formatter === 'function') {
-            currentList = formatter(res, form);
+            currentList = await formatter(res, form);
         }
         else {
-            currentList = getResData(res, props, dataType);
+            currentList = getResData(res, props);
         }
-        return currentList;
+        return normalizeDicData(currentList, props, dataType);
     });
 };
 
-export { getRowDicRequests, isRowDicColumn, loadCascaderDic, loadDic, loadLocalDic, sendDic };
+export { getRowDicRequests, isRowDicColumn, loadCascaderDic, loadDic, loadLocalDic, normalizeDicData, sendDic };

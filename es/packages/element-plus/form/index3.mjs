@@ -1,4 +1,4 @@
-/*! Avue.js v3.9.5 | (c) 2017-2026 Smallwei | Released under the MIT License. */
+/*! Avue.js v3.10.0 | (c) 2017-2026 Smallwei | Released under the MIT License. */
 import { resolveComponent, openBlock, createElementBlock, normalizeStyle, normalizeClass, createVNode, withModifiers, withCtx, Fragment, renderList, createBlock, createSlots, withDirectives, resolveDynamicComponent, createElementVNode, renderSlot, mergeProps, toDisplayString, createCommentVNode, vShow, createTextVNode, normalizeProps, guardReactiveProps } from 'vue';
 
 const _hoisted_1 = ["innerHTML"];
@@ -194,8 +194,8 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
                                                     disabled: _ctx.getDisabled(column),
                                                     enter: _ctx.tableOption.enter,
                                                     size: _ctx.size,
-                                                    modelValue: _ctx.form[column.prop],
-                                                    "onUpdate:modelValue": $event => ((_ctx.form[column.prop]) = $event),
+                                                    "model-value": _ctx.form[column.prop],
+                                                    "onUpdate:modelValue": $event => (_ctx.setFieldValue(column, $event)),
                                                     onEnter: _ctx.submit,
                                                     "column-slot": _ctx.columnSlot,
                                                     onChange: $event => (_ctx.propChange(item.column, column))
@@ -217,7 +217,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
                                                         ])
                                                       }
                                                     })
-                                                  ]), 1040 /* FULL_PROPS, DYNAMIC_SLOTS */, ["column", "box-type", "dic", "props", "propsHttp", "render", "row", "clearValidate", "table-data", "readonly", "disabled", "enter", "size", "modelValue", "onUpdate:modelValue", "onEnter", "column-slot", "onChange"]))
+                                                  ]), 1040 /* FULL_PROPS, DYNAMIC_SLOTS */, ["column", "box-type", "dic", "props", "propsHttp", "render", "row", "clearValidate", "table-data", "readonly", "disabled", "enter", "size", "model-value", "onUpdate:modelValue", "onEnter", "column-slot", "onChange"]))
                                             ])
                                           ]),
                                           _: 2 /* DYNAMIC */

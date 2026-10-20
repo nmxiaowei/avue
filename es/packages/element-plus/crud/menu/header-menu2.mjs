@@ -1,4 +1,4 @@
-/*! Avue.js v3.9.5 | (c) 2017-2026 Smallwei | Released under the MIT License. */
+/*! Avue.js v3.10.0 | (c) 2017-2026 Smallwei | Released under the MIT License. */
 import create from '../../../../src/core/create.mjs';
 import locale from '../../../../src/core/locale.mjs';
 import '../../../../src/plugin/logs/index.mjs';
@@ -8,10 +8,14 @@ import 'lodash-es/get.js';
 import 'lodash-es/set.js';
 import 'lodash-es/cloneDeep.js';
 import config from '../config.mjs';
+import './query-views.mjs';
+import { markRaw } from 'vue';
+import script$1 from './query-views2.mjs';
 
 var script = create({
   name: "crud",
   mixins: [locale],
+  components: { queryViews: script$1 },
   directives: {
     permission
   },
@@ -20,6 +24,7 @@ var script = create({
     return {
       dateCreate: false,
       printLoading: false,
+      printInstance: null,
       shortcuts: [
         {
           text: this.t('date.t'),
@@ -58,6 +63,9 @@ var script = create({
       }
     }
   },
+  beforeUnmount () {
+    this.printInstance?.close();
+  },
   methods: {
     //日期组件回调
     dateChange (val) {
@@ -77,14 +85,20 @@ var script = create({
     },
     rowPrint () {
       if (this.printLoading) return
+      this.printInstance?.close();
       this.printLoading = true;
+      const printOptions = this.crud.tableOption.printOptions || {};
       try {
-        this.$Print(this.crud.$refs.table, {
+        const instance = this.$Print(this.crud.$refs.table, {
           title: this.crud.tableOption.title,
           hiddenColumnLabels: [this.crud.tableOption.menuTitle || this.t('crud.menu')],
-          onReady: () => { this.printLoading = false; },
-          onError: () => { this.printLoading = false; }
+          ...printOptions,
+          onReady: () => { this.printLoading = false; printOptions.onReady?.(); },
+          onError: (error) => { this.printLoading = false; printOptions.onError?.(error); },
+          onClose: () => { this.printLoading = false; this.printInstance = null; printOptions.onClose?.(); }
         });
+        this.printInstance = instance && instance.state !== 'closed' ? markRaw(instance) : null;
+        return instance
       } catch {
         this.printLoading = false;
       }

@@ -1,10 +1,10 @@
-/*! Avue.js v3.9.5 | (c) 2017-2026 Smallwei | Released under the MIT License. */
+/*! Avue.js v3.10.0 | (c) 2017-2026 Smallwei | Released under the MIT License. */
 import components from './ui/index.mjs';
 import { version } from './version.mjs';
 import * as axios$1 from '../_virtual/axios.mjs';
 import axios$2 from '../_virtual/axios.mjs';
 import { validatenull } from './utils/validate.mjs';
-import { randomId, findObject, loadScript, downFile, findNode, findArray, validData, setPx, isJson, dataURLtoFile, deepClone } from './utils/util.mjs';
+import { randomId, findObject, downFile, findNode, findArray, validData, setPx, isJson, dataURLtoFile, deepClone } from './utils/util.mjs';
 import contextmenu from '../packages/core/directive/contextmenu.mjs';
 import $Export from './plugin/export/index.mjs';
 import $Watermark from './plugin/watermark/index.mjs';
@@ -86,6 +86,7 @@ import '../packages/data/notice/index.mjs';
 import '../packages/data/task/index.mjs';
 import '../packages/data/list/index.mjs';
 import '../packages/data/dashboard/index.mjs';
+import { loadScript } from './utils/load-script.mjs';
 export { default as Arrays } from '../packages/element-plus/array/index2.mjs';
 export { default as Article } from '../packages/element-plus/article/index2.mjs';
 export { default as Captcha } from '../packages/element-plus/captcha/index2.mjs';

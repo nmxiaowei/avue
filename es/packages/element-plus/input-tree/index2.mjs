@@ -1,8 +1,10 @@
-/*! Avue.js v3.9.5 | (c) 2017-2026 Smallwei | Released under the MIT License. */
+/*! Avue.js v3.10.0 | (c) 2017-2026 Smallwei | Released under the MIT License. */
 import create from '../../../src/core/create.mjs';
 import props from '../../core/common/props.mjs';
 import event from '../../core/common/event.mjs';
 import { DIC_PROPS } from '../../../src/global/variable.mjs';
+import { cloneModel } from '../../../src/core/model.mjs';
+import { findNode } from '../../../src/utils/util.mjs';
 
 var script = create({
   name: "input-tree",
@@ -11,6 +13,8 @@ var script = create({
     return {
       netDic: [],
       loading: false,
+      lazyRevision: 0,
+      lazyUnmounted: false,
     };
   },
   props: {
@@ -69,49 +73,43 @@ var script = create({
   watch: {
     dic: {
       handler (val) {
-        this.netDic = val;
+        this.lazyRevision++;
+        this.netDic = cloneModel(Array.isArray(val) ? val : []);
       },
-      immediate: true
-    },
-    netDic: {
-      handler () {
-        this.init();
-      },
-      immediate: true
+      immediate: true,
+      deep: true
     },
   },
   computed: {
     keysList () {
-      return this.multiple ? this.text : [this.text || '']
+      return this.multiple ? this.text : [this.text ?? '']
     },
     treeProps () {
+      const disabled = this.props.disabled || DIC_PROPS.disabled;
       return Object.assign(this.deepClone(DIC_PROPS), this.props, {
-        isLeaf: this.leafKey
+        isLeaf: this.leafKey,
+        disabled: (data, node) => {
+          const original = typeof disabled === 'function' ? disabled(data, node) : data[disabled];
+          const children = data[this.childrenKey];
+          const isParent = (Array.isArray(children) && children.length > 0) ||
+            data[this.leafKey] === false || (node && node.isLeaf === false);
+          return Boolean(original || (!this.parent && isParent));
+        }
       })
     }
   },
+  beforeUnmount () {
+    this.lazyUnmounted = true;
+    this.lazyRevision++;
+  },
   methods: {
-    handleTextValue (value) {
-      this.init();
+    getDicData () {
+      return this.netDic;
     },
     getHalfList () {
       let list = this.$refs.tree.getCheckedNodes(false, true);
       list = list.map(ele => ele[this.valueKey]);
       return list;
-    },
-    init () {
-      this.disabledParentNode(this.dic, this.parent);
-    },
-    disabledParentNode (dic, parent) {
-      dic.forEach(ele => {
-        const children = ele[this.childrenKey];
-        if (!this.validatenull(children)) {
-          if (!parent) {
-            ele.disabled = true;
-          }
-          this.disabledParentNode(children, parent);
-        }
-      });
     },
     checkChange (checkedNodes, checkedKeys, halfCheckedNodes, halfCheckedKeys) {
       if (typeof this.checked === "function") this.checked(checkedNodes, checkedKeys, halfCheckedNodes, halfCheckedKeys);
@@ -120,18 +118,22 @@ var script = create({
       if (typeof this.nodeClick === "function") this.nodeClick(data, node, nodeComp);
     },
     handleLoad (node, resolve) {
-      let callback = (list) => {
-        let findDic = (list, value, children) => {
-          list.forEach(ele => {
-            if (ele[this.valueKey] == value) {
-              ele[this.childrenKey] = children;
-            } else if (ele[this.childrenKey]) {
-              findDic(ele[this.childrenKey]);
-            }
-          });
-        };
-        findDic(this.netDic, node.key, list);
-        resolve(list);
+      const revision = this.lazyRevision;
+      let settled = false;
+      const callback = (list) => {
+        if (settled) return;
+        settled = true;
+        const children = cloneModel(Array.isArray(list) ? list : []);
+        this.$nextTick(() => {
+          if (this.lazyUnmounted || revision !== this.lazyRevision) return;
+          if (node.level === 0) {
+            this.netDic = children;
+          } else {
+            const target = findNode(this.netDic, this.props, node.key);
+            if (target) target[this.childrenKey] = children;
+          }
+          resolve(children);
+        });
       };
       this.treeLoad && this.treeLoad(node, callback);
     }

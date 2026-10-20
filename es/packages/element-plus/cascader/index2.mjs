@@ -1,11 +1,16 @@
-/*! Avue.js v3.9.5 | (c) 2017-2026 Smallwei | Released under the MIT License. */
+/*! Avue.js v3.10.0 | (c) 2017-2026 Smallwei | Released under the MIT License. */
 import create from '../../../src/core/create.mjs';
 import props from '../../core/common/props.mjs';
 import event from '../../core/common/event.mjs';
+import { cloneModel } from '../../../src/core/model.mjs';
+import { findNode } from '../../../src/utils/util.mjs';
 
 var script = create({
   name: "cascader",
   mixins: [props(), event()],
+  data() {
+    return { netDic: [], lazyRevision: 0, lazyUnmounted: false };
+  },
   props: {
     clearValidate: Function,
     effect: {
@@ -59,6 +64,16 @@ var script = create({
       type: String,
     },
   },
+  watch: {
+    dic: {
+      handler(value) {
+        this.lazyRevision++;
+        this.netDic = cloneModel(Array.isArray(value) ? value : []);
+      },
+      immediate: true,
+      deep: true,
+    },
+  },
   computed: {
     allProps() {
       return {
@@ -74,18 +89,22 @@ var script = create({
         leaf: this.leafKey,
         lazy: this.lazy,
         lazyLoad: (node, resolve) => {
-          let callback = (list) => {
-            let findDic = (list, value, children) => {
-              list.forEach((ele) => {
-                if (ele[this.valueKey] == value) {
-                  ele[this.childrenKey] = children;
-                } else if (ele[this.childrenKey]) {
-                  findDic(ele[this.childrenKey]);
-                }
-              });
-            };
-            findDic(this.dic, node[this.valueKey], list);
-            resolve(list);
+          const revision = this.lazyRevision;
+          let settled = false;
+          const callback = (list) => {
+            if (settled) return;
+            settled = true;
+            const children = cloneModel(Array.isArray(list) ? list : []);
+            this.$nextTick(() => {
+              if (this.lazyUnmounted || revision !== this.lazyRevision) return;
+              if (node.root || node.level === 0) {
+                this.netDic = children;
+              } else {
+                const target = findNode(this.netDic, this.props, node.value);
+                if (target) target[this.childrenKey] = children;
+              }
+              resolve(children);
+            });
           };
           this.lazyLoad && this.lazyLoad(node, callback);
         },
@@ -95,7 +114,14 @@ var script = create({
   },
   created() {},
   mounted() {},
+  beforeUnmount() {
+    this.lazyUnmounted = true;
+    this.lazyRevision++;
+  },
   methods: {
+    getDicData() {
+      return this.netDic;
+    },
     handleValueChange(val) {
       setTimeout(() => {
         if (!this.validatenull(val) && this.rules && this.clearValidate) {

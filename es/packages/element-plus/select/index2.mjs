@@ -1,4 +1,4 @@
-/*! Avue.js v3.9.5 | (c) 2017-2026 Smallwei | Released under the MIT License. */
+/*! Avue.js v3.10.0 | (c) 2017-2026 Smallwei | Released under the MIT License. */
 import packages from '../../../src/core/packages.mjs';
 import create from '../../../src/core/create.mjs';
 import props from '../../core/common/props.mjs';
@@ -6,6 +6,7 @@ import event from '../../core/common/event.mjs';
 import locale from '../../../src/core/locale.mjs';
 import { sendDic } from '../../../src/core/dic.mjs';
 import { DIC_SPLIT } from '../../../src/global/variable.mjs';
+import { cloneModel, isModelEqual } from '../../../src/core/model.mjs';
 
 var script = create({
   name: "select",
@@ -87,8 +88,29 @@ var script = create({
       },
       immediate: true,
     },
+    text: {
+      handler() { this.updateCheckState(); },
+      deep: true,
+    },
+    netDic: {
+      handler() { this.updateCheckState(); },
+      deep: true,
+    },
+    valueKey() { this.updateCheckState(); },
+    disabledKey() { this.updateCheckState(); },
+    groupsKey() { this.updateCheckState(); },
+    multiple() { this.updateCheckState(); },
   },
   computed: {
+    isGroup() {
+      return this.netDic.some(item => Array.isArray(item[this.groupsKey]));
+    },
+    checkableOptions() {
+      const options = this.isGroup
+        ? this.netDic.reduce((list, group) => group[this.disabledKey] ? list : list.concat(group[this.groupsKey] || []), [])
+        : this.netDic;
+      return options.filter(item => !item[this.disabledKey]);
+    },
     classNameKey() {
       return this.props.className || "className";
     },
@@ -110,7 +132,7 @@ var script = create({
     this.sortable = null;
   },
   methods: {
-    handleModelValue(val) {
+    handleModelValue() {
       if (!this.validatenull(this.text)) {
         if (this.remote && !this.created) {
           this.created = true;
@@ -119,17 +141,15 @@ var script = create({
           );
         }
       }
-      if (this.multiple) {
-        if (this.text.length == 0) {
-          this.checked = false;
-          this.indeterminate = false;
-        } else if (this.text.length == this.netDic.length) {
-          this.checked = true;
-          this.indeterminate = false;
-        } else {
-          this.indeterminate = true;
-        }
-      }
+      this.updateCheckState();
+    },
+    updateCheckState() {
+      if (!this.multiple) return;
+      const selected = Array.isArray(this.text) ? this.text : [];
+      const available = this.checkableOptions;
+      const count = available.filter(item => selected.some(value => isModelEqual(value, item[this.valueKey]))).length;
+      this.checked = available.length > 0 && count === available.length;
+      this.indeterminate = count > 0 && count < available.length;
     },
     setSort() {
       if (!window.Sortable) {
@@ -142,8 +162,19 @@ var script = create({
       this.sortable = window.Sortable.create(el, {
         animation: 100,
         onEnd: (evt) => {
-          const targetRow = this.modelValue.splice(evt.oldIndex, 1)[0];
-          this.modelValue.splice(evt.newIndex, 0, targetRow);
+          const { oldIndex, newIndex } = evt || {};
+          if (
+            !Array.isArray(this.text) ||
+            !Number.isInteger(oldIndex) ||
+            !Number.isInteger(newIndex) ||
+            oldIndex < 0 || newIndex < 0 ||
+            oldIndex >= this.text.length || newIndex >= this.text.length ||
+            oldIndex === newIndex
+          ) return;
+          const values = [...this.text];
+          const [targetRow] = values.splice(oldIndex, 1);
+          values.splice(newIndex, 0, targetRow);
+          this.text = values;
         },
       });
     },
@@ -175,14 +206,17 @@ var script = create({
         });
     },
     checkChange(val) {
-      this.text = [];
-      this.checked = val;
-      this.indeterminate = false;
+      const selected = Array.isArray(this.text) ? cloneModel(this.text) : [];
+      const values = this.checkableOptions.map(item => item[this.valueKey]);
       if (val) {
-        this.text = this.netDic
-          .filter((ele) => !ele[this.disabledKey])
-          .map((ele) => ele[this.valueKey]);
+        values.forEach(value => {
+          if (!selected.some(item => isModelEqual(item, value))) selected.push(cloneModel(value));
+        });
+        this.text = selected;
+      } else {
+        this.text = selected.filter(value => !values.some(item => isModelEqual(item, value)));
       }
+      this.updateCheckState();
     },
     handleremoveTag(tagValue) {
       if (this.removeTag && typeof this.removeTag === 'function') {

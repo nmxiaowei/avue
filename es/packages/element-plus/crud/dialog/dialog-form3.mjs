@@ -1,4 +1,4 @@
-/*! Avue.js v3.9.5 | (c) 2017-2026 Smallwei | Released under the MIT License. */
+/*! Avue.js v3.10.0 | (c) 2017-2026 Smallwei | Released under the MIT License. */
 import { resolveComponent, resolveDirective, openBlock, createBlock, resolveDynamicComponent, mergeProps, withCtx, withDirectives, createSlots, renderList, renderSlot, normalizeProps, guardReactiveProps, createElementVNode, normalizeClass, createTextVNode, toDisplayString, createCommentVNode, createVNode } from 'vue';
 
 const _hoisted_1 = { class: "el-dialog__title" };
@@ -30,7 +30,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         "body-class": _ctx.crud.tableOption.bodyClass,
         "footer-class": _ctx.crud.tableOption.footerClass,
         modelValue: _ctx.boxVisible,
-        "onUpdate:modelValue": _cache[2] || (_cache[2] = $event => ((_ctx.boxVisible) = $event))
+        "onUpdate:modelValue": _cache[1] || (_cache[1] = $event => ((_ctx.boxVisible) = $event))
       }, _ctx.params, { "before-close": _ctx.hide }), {
         header: withCtx(() => [
           createElementVNode("div", {
@@ -54,10 +54,10 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         ]),
         default: withCtx(() => [
           withDirectives((openBlock(), createBlock(_component_avue_form, mergeProps({
-            modelValue: _ctx.crud.tableForm,
-            "onUpdate:modelValue": _cache[0] || (_cache[0] = $event => ((_ctx.crud.tableForm) = $event)),
+            "model-value": _ctx.crud.tableForm,
+            "onUpdate:modelValue": _ctx.handleModelValue,
             status: _ctx.disabled,
-            "onUpdate:status": _cache[1] || (_cache[1] = $event => ((_ctx.disabled) = $event)),
+            "onUpdate:status": _cache[0] || (_cache[0] = $event => ((_ctx.disabled) = $event)),
             ref: "tableForm",
             onChange: _ctx.handleChange,
             onSubmit: _ctx.handleSubmit,
@@ -79,7 +79,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
                 ])
               }
             })
-          ]), 1040 /* FULL_PROPS, DYNAMIC_SLOTS */, ["modelValue", "status", "onChange", "onSubmit", "onResetChange", "onTabClick", "onError", "element-loading-text", "element-loading-spinner", "element-loading-svg", "element-loading-background", "option"])), [
+          ]), 1040 /* FULL_PROPS, DYNAMIC_SLOTS */, ["model-value", "onUpdate:modelValue", "status", "onChange", "onSubmit", "onResetChange", "onTabClick", "onError", "element-loading-text", "element-loading-spinner", "element-loading-svg", "element-loading-background", "option"])), [
             [_directive_loading, _ctx.loading]
           ]),
           createElementVNode("span", {

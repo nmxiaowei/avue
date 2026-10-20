@@ -1,8 +1,9 @@
-/*! Avue.js v3.9.5 | (c) 2017-2026 Smallwei | Released under the MIT License. */
+/*! Avue.js v3.10.0 | (c) 2017-2026 Smallwei | Released under the MIT License. */
 import locale from '../../../src/core/locale.mjs';
 import create from '../../../src/core/create.mjs';
 import props from '../../core/common/props.mjs';
 import event from '../../core/common/event.mjs';
+import { isModelEqual, cloneModel } from '../../../src/core/model.mjs';
 
 var script = create({
   name: "checkbox",
@@ -23,14 +24,19 @@ var script = create({
     };
   },
   watch: {
-    dic () {
-      this.handleCheckChange();
+    dic: {
+      handler () { this.handleCheckChange(); },
+      deep: true
     },
     text: {
-      handler (val) {
+      handler () {
         this.handleCheckChange();
-      }
+      },
+      deep: true
     },
+    valueKey () { this.handleCheckChange(); },
+    disabledKey () { this.handleCheckChange(); },
+    all () { this.handleCheckChange(); },
   },
   created () { },
   mounted () { },
@@ -38,15 +44,25 @@ var script = create({
     handleCheckAll (val) {
       if (!this.all) return
       const availableOptions = this.dic.filter(item => !item[this.disabledKey]);
-      this.text = val ? availableOptions.map(ele => ele[this.valueKey]) : [];
-      this.isIndeterminate = false;
+      const selected = Array.isArray(this.text) ? cloneModel(this.text) : [];
+      const values = availableOptions.map(item => item[this.valueKey]);
+      if (val) {
+        values.forEach(value => {
+          if (!selected.some(item => isModelEqual(item, value))) selected.push(cloneModel(value));
+        });
+        this.text = selected;
+      } else {
+        this.text = selected.filter(value => !values.some(item => isModelEqual(item, value)));
+      }
+      this.handleCheckChange();
     },
     handleCheckChange () {
-      let value = this.text;
       if (!this.all) return
-      const availableCount = this.dic.filter(item => !item[this.disabledKey]).length;
-      let checkedCount = value.length;
-      this.checkAll = checkedCount === availableCount;
+      const selected = Array.isArray(this.text) ? this.text : [];
+      const available = this.dic.filter(item => !item[this.disabledKey]);
+      const availableCount = available.length;
+      const checkedCount = available.filter(item => selected.some(value => isModelEqual(value, item[this.valueKey]))).length;
+      this.checkAll = availableCount > 0 && checkedCount === availableCount;
       this.isIndeterminate = checkedCount > 0 && checkedCount < availableCount;
     }
   }

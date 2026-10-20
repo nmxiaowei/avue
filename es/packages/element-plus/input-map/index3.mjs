@@ -1,8 +1,10 @@
-/*! Avue.js v3.9.5 | (c) 2017-2026 Smallwei | Released under the MIT License. */
+/*! Avue.js v3.10.0 | (c) 2017-2026 Smallwei | Released under the MIT License. */
 import { resolveComponent, openBlock, createElementBlock, normalizeClass, createVNode, withCtx, createElementVNode, createCommentVNode, createBlock, createTextVNode, toDisplayString } from 'vue';
 
 const _hoisted_1 = { key: 0 };
-const _hoisted_2 = { class: "avue-dialog__footer" };
+const _hoisted_2 = ["id"];
+const _hoisted_3 = ["id"];
+const _hoisted_4 = { class: "avue-dialog__footer" };
 
 function render(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_el_input = resolveComponent("el-input");
@@ -48,7 +50,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
                   }, [
                     createVNode(_component_el_input, {
                       class: normalizeClass(_ctx.b('content-input')),
-                      id: "map__input",
+                      id: _ctx.mapInputId,
                       size: _ctx.size,
                       onClear: _ctx.clear,
                       readonly: _ctx.disabled,
@@ -56,23 +58,23 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
                       "onUpdate:modelValue": _cache[0] || (_cache[0] = $event => ((_ctx.formattedAddress) = $event)),
                       clearable: "",
                       placeholder: _ctx.t('map.searchPlaceholder')
-                    }, null, 8 /* PROPS */, ["class", "size", "onClear", "readonly", "modelValue", "placeholder"]),
+                    }, null, 8 /* PROPS */, ["class", "id", "size", "onClear", "readonly", "modelValue", "placeholder"]),
                     createElementVNode("div", {
                       class: normalizeClass(_ctx.b('content-box'))
                     }, [
                       createElementVNode("div", {
-                        id: "map__container",
+                        id: _ctx.mapContainerId,
                         class: normalizeClass(_ctx.b('content-container')),
                         tabindex: "0"
-                      }, null, 2 /* CLASS */),
+                      }, null, 10 /* CLASS, PROPS */, _hoisted_2),
                       createElementVNode("div", {
-                        id: "map__result",
+                        id: _ctx.mapResultId,
                         class: normalizeClass(_ctx.b('content-result'))
-                      }, null, 2 /* CLASS */)
+                      }, null, 10 /* CLASS, PROPS */, _hoisted_3)
                     ], 2 /* CLASS */)
                   ], 2 /* CLASS */))
                 : createCommentVNode("v-if", true),
-              createElementVNode("span", _hoisted_2, [
+              createElementVNode("span", _hoisted_4, [
                 (!(_ctx.disabled || _ctx.readonly))
                   ? (openBlock(), createBlock(_component_el_button, {
                       key: 0,

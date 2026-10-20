@@ -1,4 +1,4 @@
-/*! Avue.js v3.9.5 | (c) 2017-2026 Smallwei | Released under the MIT License. */
+/*! Avue.js v3.10.0 | (c) 2017-2026 Smallwei | Released under the MIT License. */
 import { resolveComponent, resolveDirective, openBlock, createElementBlock, normalizeClass, createBlock, resolveDynamicComponent, normalizeStyle, withCtx, createTextVNode, toDisplayString, createCommentVNode, createVNode, createSlots, renderSlot, normalizeProps, guardReactiveProps, renderList, createElementVNode, withDirectives } from 'vue';
 
 function render(_ctx, _cache, $props, $setup, $data, $options) {
@@ -17,6 +17,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_dialog_excel = resolveComponent("dialog-excel");
   const _component_dialog_column = resolveComponent("dialog-column");
   const _component_dialog_filter = resolveComponent("dialog-filter");
+  const _component_dialog_import = resolveComponent("dialog-import");
   const _directive_loading = resolveDirective("loading");
 
   return (openBlock(), createElementBlock("div", {
@@ -311,7 +312,13 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
     ]), 1536 /* NEED_PATCH, DYNAMIC_SLOTS */),
     createVNode(_component_dialog_excel, { ref: "dialogExcel" }, null, 512 /* NEED_PATCH */),
     createVNode(_component_dialog_column, { ref: "dialogColumn" }, null, 512 /* NEED_PATCH */),
-    createVNode(_component_dialog_filter, { ref: "dialogFilter" }, null, 512 /* NEED_PATCH */)
+    createVNode(_component_dialog_filter, { ref: "dialogFilter" }, null, 512 /* NEED_PATCH */),
+    (_ctx.tableOption.importBtn)
+      ? (openBlock(), createBlock(_component_dialog_import, {
+          key: 1,
+          ref: "dialogImport"
+        }, null, 512 /* NEED_PATCH */))
+      : createCommentVNode("v-if", true)
   ], 2 /* CLASS */))
 }
 

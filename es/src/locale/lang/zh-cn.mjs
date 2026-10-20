@@ -1,5 +1,10 @@
-/*! Avue.js v3.9.5 | (c) 2017-2026 Smallwei | Released under the MIT License. */
+/*! Avue.js v3.10.0 | (c) 2017-2026 Smallwei | Released under the MIT License. */
+import crudImport from '../messages/crud-import.mjs';
+import queryView from '../messages/query-view.mjs';
+import printPreview from '../messages/print-preview.mjs';
+
 var defaultLang = {
+    printPreview: printPreview['zh-cn'],
     common: {
         submitBtn: '确定',
         cancelBtn: '取消',
@@ -219,6 +224,8 @@ var defaultLang = {
         }
     },
     crud: {
+        import: crudImport['zh-cn'],
+        queryView: queryView['zh-cn'],
         excel: {
             name: '文件名',
             type: '数据范围',
