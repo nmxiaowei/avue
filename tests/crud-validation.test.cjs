@@ -4,16 +4,15 @@ const { createSourceLoader } = require('./helpers/source-loader.cjs');
 const load = createSourceLoader();
 const { getCrudDataColumns, validateCrudRow } = load('src/core/crud-validation.ts');
 
-test('data operations use writable grouped leaves and preserve mode-specific exclusions', () => {
+test('imports use writable grouped leaves and preserve add-specific exclusions', () => {
   const columns = [
     { children: [{ prop: 'name', rules: [{ required: true }] }, { prop: 'locked', readonly: true }] },
     { disabled: true, children: [{ prop: 'blocked' }] },
     { prop: 'onAdd', editDisabled: true }, { prop: 'onEdit', addDisabled: true },
-    { prop: 'noImport', import: false }, { prop: 'noBatch', batchEdit: false },
+    { prop: 'noImport', import: false },
     { prop: 'files', type: 'upload' }, { prop: 'custom', component: 'custom-input' },
   ];
-  assert.deepEqual(getCrudDataColumns(columns, 'import').map(column => column.prop), ['name', 'onAdd', 'noBatch']);
-  assert.deepEqual(getCrudDataColumns(columns, 'batch').map(column => column.prop), ['name', 'onEdit', 'noImport']);
+  assert.deepEqual(getCrudDataColumns(columns, 'import').map(column => column.prop), ['name', 'onAdd']);
   const result = getCrudDataColumns(columns, 'import');
   result[0].rules[0].required = false;
   assert.equal(columns[0].children[0].rules[0].required, true);

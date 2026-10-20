@@ -433,18 +433,16 @@ test('Excel 数字日期序号正确处理 1900 年前两月，拒绝虚构的�
   }
 });
 
-test('共享字段筛选尊重组限制、renderForm 和 Form 的显隐优先级', () => {
+test('导入字段筛选尊重组限制、renderForm 和 Form 的显隐优先级', () => {
   const columns = [
     { label: '只读组', readonly: true, children: [{ prop: 'readonlyChild' }] },
     { label: '不可导入组', import: false, children: [{ prop: 'importChild' }] },
-    { label: '不可批量组', batchEdit: false, children: [{ prop: 'batchChild' }] },
     { prop: 'rendered', renderForm: () => null },
     { prop: 'addHidden', addDisplay: false }, { prop: 'editHidden', editDisplay: false },
     { prop: 'explicitVisible', display: true, addDisplay: false, editDisplay: false },
     { prop: 'explicitHidden', display: false, addDisplay: true, editDisplay: true },
   ];
-  assert.deepEqual(getCrudDataColumns(columns, 'import').map(column => column.prop), ['batchChild', 'editHidden', 'explicitVisible']);
-  assert.deepEqual(getCrudDataColumns(columns, 'batch').map(column => column.prop), ['importChild', 'addHidden', 'explicitVisible']);
+  assert.deepEqual(getCrudDataColumns(columns, 'import').map(column => column.prop), ['editHidden', 'explicitVisible']);
 });
 
 test('真实导入向导从原始列树继承组限制，而非从展平 propOption 丢失限制', async t => {

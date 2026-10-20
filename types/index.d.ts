@@ -2,14 +2,12 @@ import type { App, Component, Plugin } from "vue";
 
 type AnyRecord = Record<string, any>;
 
-export type AvueCrudRowKey = string | number | boolean;
 export interface AvueCrudDataColumn<Row extends AnyRecord = AnyRecord> extends AnyRecord {
   prop?: keyof Row & string | string;
   children?: AvueCrudDataColumn<Row>[];
   label?: string;
   bind?: string;
   import?: boolean;
-  batchEdit?: boolean;
   rules?: AnyRecord[];
 }
 export interface AvueCrudFieldIssue {
@@ -34,25 +32,6 @@ export interface AvueCrudImportOptions<Row extends AnyRecord = AnyRecord> {
   transform?: (row: Row, context: AvueCrudImportContext) => Row | void | Promise<Row | void>;
   validate?: (row: Row, context: AvueCrudImportContext) => boolean | string | AvueCrudFieldIssue[] | void | Promise<boolean | string | AvueCrudFieldIssue[] | void>;
 }
-export interface AvueCrudBatchContext<Row extends AnyRecord = AnyRecord> {
-  batchId: string;
-  rowKey: string;
-  attempt: number;
-  keys: AvueCrudRowKey[];
-  fields: string[];
-  originals: Row[];
-}
-export interface AvueCrudBatchResult {
-  failures?: Array<{ key: AvueCrudRowKey; message?: string }>;
-}
-export interface AvueCrudBatchEditOptions {
-  /** Maximum concurrent row validators. Defaults to 4. */
-  validationConcurrency?: number;
-}
-export interface AvueCrudBatchSuccessContext<Row extends AnyRecord = AnyRecord> extends AvueCrudBatchContext<Row> {
-  successfulKeys: AvueCrudRowKey[];
-  failedKeys: AvueCrudRowKey[];
-}
 export interface AvueCrudQueryView {
   version: 1;
   id: string;
@@ -67,14 +46,11 @@ export interface AvueCrudQueryView {
   pageSize?: number;
 }
 export interface AvueCrudFeatureOptions<Row extends AnyRecord = AnyRecord> {
-  /** Show batch editing and query views together. Defaults to true. */
+  /** Show query view tools. Defaults to true. */
   dataToolsBtn?: boolean;
   importBtn?: boolean;
   importOptions?: AvueCrudImportOptions<Row>;
   importMethod?: (rows: Row[], context: AvueCrudImportContext) => any | Promise<any>;
-  batchEditBtn?: boolean;
-  batchEditOptions?: AvueCrudBatchEditOptions;
-  batchEditMethod?: (rows: Row[], patch: Partial<Row> & AnyRecord, context: AvueCrudBatchContext<Row>) => void | AvueCrudBatchResult | Promise<void | AvueCrudBatchResult>;
   queryViewBtn?: boolean;
   /** Include the user or tenant identifier when views must be isolated. */
   queryViewKey?: string;
@@ -84,7 +60,6 @@ export interface AvueCrudFeatureOptions<Row extends AnyRecord = AnyRecord> {
 }
 export interface AvueCrudFeatureInstance {
   rowImport(): any;
-  rowBatchEdit(): any;
   queryViews: AvueCrudQueryView[];
   activeQueryViewId: string;
   queryViewLoading: boolean;

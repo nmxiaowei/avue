@@ -1,5 +1,4 @@
 import crudImport from '../messages/crud-import';
-import crudBatch from '../messages/crud-batch';
 import queryView from '../messages/query-view';
 
 export default {
@@ -223,7 +222,6 @@ export default {
   },
   crud: {
     import: crudImport.zh,
-    batch: crudBatch.zh,
     queryView: queryView.zh,
     excel: {
       name: '文件名',

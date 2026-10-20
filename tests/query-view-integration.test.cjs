@@ -278,7 +278,6 @@ test('data tools and query views are enabled by default through the real CRUD op
   assert.equal(Object.hasOwn(form.config.value, 'queryViewBtn'), false);
   assert.equal(form.vm.dataToolsEnabled, true);
   assert.equal(form.vm.queryViewEnabled, true);
-  assert.equal(form.vm.batchEditEnabled, true);
   const saved = await form.vm.saveQueryView('Default enabled');
   assert.ok(saved);
   assert.equal(await form.vm.applyQueryView(saved.id), true);
@@ -289,12 +288,11 @@ test('the data tools master switch suppresses query views even when the individu
   let reads = 0;
   let writes = 0;
   const form = await mountQueryViews({ option: { dataToolsBtn: false, queryViewBtn: true,
-    batchEditBtn: true, queryViewKey: 'disabled',
+    queryViewKey: 'disabled',
     queryViewLoad: () => { reads++; return []; }, queryViewSave: () => { writes++; } } });
   t.after(() => form.unmount());
   assert.equal(form.vm.dataToolsEnabled, false);
   assert.equal(form.vm.queryViewEnabled, false);
-  assert.equal(form.vm.batchEditEnabled, false);
   assert.equal(await form.vm.saveQueryView('Disabled'), null);
   assert.equal(await form.vm.reloadQueryViews(), null);
   assert.equal(await form.vm.resetQueryView(), false);
@@ -326,11 +324,9 @@ test('runtime master-switch changes discard old loads, allow re-enabling and ret
   assert.ok(saved);
   assert.equal(await form.vm.applyQueryView(saved.id), true);
   form.config.value.queryViewBtn = false;
-  form.config.value.batchEditBtn = false;
   await flush(16);
   assert.equal(form.vm.dataToolsEnabled, true);
   assert.equal(form.vm.queryViewEnabled, false);
-  assert.equal(form.vm.batchEditEnabled, false);
   const queries = form.events.filter(event => event[0] === 'search-change').length;
   assert.equal(await form.vm.applyQueryView(saved.id), false);
   assert.equal(form.events.filter(event => event[0] === 'search-change').length, queries);

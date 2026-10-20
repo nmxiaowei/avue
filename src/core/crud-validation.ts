@@ -16,20 +16,18 @@ const COMPLEX_TYPES = new Set([
   'input-map', 'map', 'tree', 'cascader',
 ]);
 
-// Group headers are presentation only. Data operations use their writable leaves.
-export const getCrudDataColumns = (columns: Column[] | Record<string, Column> = [], mode: 'import' | 'batch') => {
+// Group headers are presentation only. Imports use their writable leaves.
+export const getCrudDataColumns = (columns: Column[] | Record<string, Column> = [], _mode: 'import') => {
   const result: Column[] = [];
   const seen = new Set<string>();
   const visit = (input: Column[] | Record<string, Column>) => {
     const list = Array.isArray(input) ? input : Object.keys(input || {}).map((prop) => ({ ...input[prop], prop: input[prop]?.prop || prop }));
     list.forEach((column) => {
       if (!column || typeof column !== 'object') return;
-      const prefix = mode === 'import' ? 'add' : 'edit';
-      const display = validatenull(column.display) ? column[`${prefix}Display`] : column.display;
+      const display = validatenull(column.display) ? column.addDisplay : column.display;
       if (column.disabled === true || column.readonly === true || column.detail === true ||
-          display === false || column[`${prefix}Disabled`] === true ||
-          column[`${prefix}Readonly`] === true || column[`${prefix}Detail`] === true ||
-          column[mode === 'import' ? 'import' : 'batchEdit'] === false) return;
+          display === false || column.addDisabled === true ||
+          column.addReadonly === true || column.addDetail === true || column.import === false) return;
       if (Array.isArray(column.children)) {
         visit(column.children);
         return;

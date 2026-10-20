@@ -1,5 +1,5 @@
 <template>
-  <div :class="[b('header'), { 'avue-crud__header--data-operations': crud.queryViewEnabled || crud.tableOption.importBtn || crud.batchEditEnabled }]">
+  <div :class="[b('header'), { 'avue-crud__header--data-operations': crud.queryViewEnabled || crud.tableOption.importBtn }]">
     <div :class="b('left')"
          v-if="validData(crud.tableOption.menuLeft,true)">
       <el-button type="primary"
@@ -123,15 +123,6 @@
                    :size="crud.size"
                    @click="crud.handleGridShow()"
                    v-permission="crud.getPermission('gridBtn')"></el-button>
-      </el-tooltip>
-      <el-tooltip :content="t('crud.batch.title')" placement="top" v-if="crud.batchEditEnabled">
-        <el-button :icon="crud.getBtnIcon('batchEditBtn')"
-                   :aria-label="t('crud.batch.title')"
-                   circle
-                   :size="crud.size"
-                   :disabled="crud.btnDisabled || !crud.selectLen"
-                   v-permission="crud.getPermission('batchEditBtn')"
-                   @click="crud.rowBatchEdit"></el-button>
       </el-tooltip>
       <query-views v-if="crud.queryViewEnabled"
                    v-permission="crud.getPermission('queryViewBtn')"></query-views>

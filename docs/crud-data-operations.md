@@ -1,6 +1,6 @@
-# CRUD 数据导入、命名视图与批量编辑
+# CRUD 数据导入与命名视图
 
-批量编辑和命名视图默认在右侧工具栏显示图标入口，由 `dataToolsBtn` 统一控制；文件导入通过独立的 `importBtn` 按需开启。完整的内存数据示例见 [联合示例](../examples/element-plus/crud/data-operations.html)。示例中的导入会新增记录，批量修改会更新成功记录，查询、排序和分页都会作用于显示结果。
+命名视图默认在右侧工具栏显示图标入口，由 `dataToolsBtn` 控制；文件导入通过独立的 `importBtn` 按需开启。完整的内存数据示例见 [联合示例](../examples/element-plus/crud/data-operations.html)。示例中的导入会新增记录，查询、排序和分页都会作用于显示结果。
 
 ## 开启功能
 
@@ -14,7 +14,6 @@
   :data="rows"
   @search-change="searchChange"
   @import-success="importSuccess"
-  @batch-success="batchSuccess"
 />
 ```
 
@@ -22,12 +21,11 @@
 const option = {
   importBtn: true,
   dataToolsBtn: true,
-  selection: true,
   rowKey: 'id',
   // 业务表、租户、用户分别隔离，不要在多用户应用中共用固定值。
   queryViewKey: `customers:${tenantId}:${userId}`,
   column: [
-    { label: '编号', prop: 'id', readonly: true, import: false, batchEdit: false },
+    { label: '编号', prop: 'id', readonly: true, import: false },
     { label: '姓名', prop: 'name', search: true, rules: [{ required: true, message: '请输入姓名' }] },
     { label: '城市', prop: 'city', bind: 'profile.city' },
   ],
@@ -37,15 +35,13 @@ const option = {
 | 选项 | 默认值 | 用途 |
 | --- | --- | --- |
 | `importBtn` | `false` | 显示文件导入向导 |
-| `dataToolsBtn` | `true` | 统一控制右侧“批量编辑”和“查询视图”图标及对应功能 |
+| `dataToolsBtn` | `true` | 控制右侧“查询视图”图标及对应功能 |
 | `queryViewBtn` | `true` | 总开关开启时，显示“查询视图”图标；点击后在浮层中管理视图 |
-| `batchEditBtn` | `true` | 总开关开启时，显示“批量编辑”图标；需配置 `selection: true` 并选中记录后使用 |
 | 列 `import` | 未禁用 | 设置 `false` 后，该列不能成为导入目标 |
-| 列 `batchEdit` | 未禁用 | 设置 `false` 后，该列不能参与批量编辑 |
 
-设置 `dataToolsBtn: false` 会同时隐藏两个图标，停止查询视图功能并关闭批量编辑弹窗；不会影响独立的导入开关。总开关开启时，仍可通过 `queryViewBtn: false` 或 `batchEditBtn: false` 单独关闭其中一项。单项设为 `true` 不会覆盖关闭的总开关。
+设置 `dataToolsBtn: false` 会隐藏查询视图图标并停止查询视图功能；不会影响独立的导入开关。总开关开启时，仍可通过 `queryViewBtn: false` 关闭查询视图。单项设为 `true` 不会覆盖关闭的总开关。
 
-启用相应功能后，也可通过 CRUD 实例的 `rowImport()`、`rowBatchEdit()` 打开对应弹窗。
+启用导入后，也可通过 CRUD 实例的 `rowImport()` 打开导入弹窗。
 
 ## Excel 导入向导
 
@@ -119,86 +115,19 @@ function submitImport(rows, done, fail, context) {
 | `mapping` | `{ source, target }[]`，原始表头与目标 `prop` |
 | `rowNumber` | 仅转换和校验 hook 提供，原始工作表中的 1 起始行号 |
 
-## 批量编辑
-
-配置 `selection: true` 并勾选待处理记录后，点击右侧工具栏的“批量编辑”图标打开弹窗。没有选中记录时，该图标不可用。
-
-批量编辑只处理打开弹窗时 `tableSelect` 中的选中记录，并保留独立原始快照。用户先选择要修改的字段：预览中未选择的字段保持快照原值，选中字段的显式空值用于清空；补丁编辑器会保留空值，不受全局 Form `filterNull` 配置影响。
-
-`rowKey` 对应的字段必须存在且唯一，不允许批量修改。支持字符串、有限数字和布尔值，`0`、`false` 是有效标识；`1` 与 `'1'` 严格区分。缺失、空字符串或重复标识会阻止本批次操作。
-
-预览会将 patch 合入每条原始记录，并针对**全部可写批量字段**执行列 `rules`/`required` 校验。因此，规则可通过 async-validator 的 `source` 参数读取当前行未修改的字段，未选中的必填字段缺失也会阻止提交。补丁编辑器自身不执行整行校验。
-
-逐行校验默认最多同时处理 **4 行**，可以通过 `batchEditOptions.validationConcurrency` 调整。正数向下取整且至少为 1；非正数、非数字和非有限值使用默认值。这个限制按行计算，每行内部仍遵循 async-validator 的字段校验行为。
-
-```ts
-option.batchEditOptions = { validationConcurrency: 4 };
-```
-
-关闭、重新打开弹窗、组件卸载或校验配置失效后，旧队列停止启动后续行校验，并忽略旧结果；已经启动的业务 `asyncValidator` Promise 不会被强制中断。
-
-批量补丁编辑器不执行列 `control` 或跨字段 `cascader` 联动，也不会逐条记录请求不同的联动字典。它使用当前已经加载的字典快照，让同一个修改值应用于选中记录。各行依赖条件不同的场景，应通过完整行 `validator`/`asyncValidator` 和业务提交校验处理；需要逐行展示不同控件或联动选项时，应使用单条编辑流程。
-
-`bind` 写入嵌套目标并保留其兄弟字段。例如修改 `profile.city` 不会移除 `profile.note`；数组和 Date 值保留类型。传给提交方的 `rows` 是以打开弹窗时的快照生成的完整合并结果，`patch` 仅包含选中字段的值，以及它们对应的嵌套绑定路径。期间刷新父级 `data` 不会自动替换本批次快照。
-
-业务提交应按 `context.fields` 的列定义，将 `patch[prop]` 写入**当前记录**：有 `bind` 时仅写入绑定路径，否则写入 `prop`。不要用完整快照替换后来更新的记录，也不要浅合并嵌套 patch，否则可能覆盖未选字段或嵌套兄弟字段。可使用 `context.originals` 中的版本号进行乐观锁校验，并在服务端原子地检查版本、更新选中字段及递增版本；记录已删除或版本不同应按主键返回失败。
-
-联合示例为初始和导入记录分配 `version: 1`，仅对成功项递增版本；显示数据从当前嵌套路径重新生成别名。演示中的临时保存失败可直接重试，版本冲突则应关闭弹窗、刷新数据并重新选择记录。示例的路径工具仅处理它实际使用的点分对象路径；业务存在数组或带引号的绑定路径时，应使用与列定义一致的路径解析工具。
-
-### 批量提交方式与重试
-
-```ts
-option.batchEditMethod = async (rows, patch, context) => {
-  const result = await customerService.batchUpdate(rows, patch, context);
-  await reloadRows();
-  // 无 failures 表示全成功；失败 key 必须保留原行主键类型。
-  return { failures: result.failures }; // [{ key: 12, message: '记录已被他人修改' }]
-};
-```
-
-或者省略方法，使用 `batch-submit(rows, patch, done, fail, context)`：
-
-```ts
-function submitBatch(rows, patch, done, fail, context) {
-  customerService.batchUpdate(rows, patch, context)
-    .then(async result => { await reloadRows(); done(result); })
-    .catch(fail);
-}
-```
-
-- `done()` 或 Promise 成功返回不含 `failures` 的结果：全部成功并关闭弹窗。
-- `done({ failures: [{ key, message }] })`：仅保留失败记录，成功记录移出本批次。只要已有成功记录，就锁定修改内容；再次提交只重试失败记录。
-- `fail(error)` 或 Promise 拒绝：保留本次待提交记录供重试。
-- 失败列表含未知、重复或类型不符的 key：提示响应格式问题并保留全部待提交记录。应先核对服务端结果，避免重复执行已经成功的业务操作。
-
-`batchEditMethod` 优先于事件监听；事件模式必须调用 `done`/`fail`，返回 Promise 本身不会替代回调。多次完成回调及过期回调会忽略。
-
-| `context` 字段 | 含义 |
-| --- | --- |
-| `batchId` | 本次打开弹窗创建的批次标识，失败重试保持不变 |
-| `rowKey` | 主键字段名 |
-| `attempt` | 从 1 开始的提交次数 |
-| `keys` | 本次实际提交的主键，重试仅含失败项 |
-| `fields` | 本批次选中的字段 `prop` |
-| `originals` | 本次实际提交记录对应的原始快照 |
-
-当本次有成功记录时触发 `batch-success(result, context)`，事件的 context 另含 `successfulKeys`、`failedKeys`。全部失败不会触发成功事件。业务负责更新成功项或重新加载数据；组件始终不会直接修改父级 `data`。
-
-弹窗打开期间，可写字段、规则、绑定路径、相关字典或字典属性变化会使旧预览失效，需要重新选择字段并预览。若本批次已经部分成功、正在提交或主键字段发生变化，则停止当前批次：核对业务保存结果后，关闭弹窗并重新选择待处理记录。不会把已成功记录放回当前待提交列表。
-
-导入和批量编辑的提交载荷均与内部状态隔离。重复点击、关闭弹窗、重新打开和卸载后，旧异步结果不会继续更新当前界面。关闭弹窗不等同于取消业务已发出的服务端请求，服务端仍应保证操作的幂等性。
+导入的提交载荷与内部状态隔离。重复点击、关闭弹窗、重新打开和卸载后，旧异步结果不会继续更新当前界面。关闭弹窗不等同于取消业务已发出的服务端请求，服务端仍应保证操作的幂等性。
 
 ## 可写字段范围
 
-两种数据操作会从原始列树递归读取分组中的叶子列，并排除 `readonly: true`、`disabled: true`、`detail: true` 等不可写配置。导入额外尊重 `addReadonly`、`addDisabled`、`addDetail`；批量编辑尊重对应 `edit*` 配置。组级只读、禁用、模式开关 `import: false` / `batchEdit: false` 等限制也作用于全部子列，不能通过展平后的叶子列绕过。
+导入会从原始列树递归读取分组中的叶子列，并排除 `readonly: true`、`disabled: true`、`detail: true` 等不可写配置，同时尊重 `addReadonly`、`addDisabled`、`addDetail`。组级只读、禁用和 `import: false` 等限制也作用于全部子列，不能通过展平后的叶子列绕过。
 
-显隐与 Form 一致：`display` 非空时优先使用它；仅当其为 `undefined`、`null` 或空字符串时，才使用导入的 `addDisplay` 或批量编辑的 `editDisplay`。最终显示值为 `false` 时排除该列及其子列。例如 `display: true, editDisplay: false` 仍可参与批量编辑，单独设置 `editDisplay: false` 则不可参与。
+显隐与 Form 一致：`display` 非空时优先使用它；仅当其为 `undefined`、`null` 或空字符串时，才使用 `addDisplay`。最终显示值为 `false` 时排除该列及其子列。例如 `display: true, addDisplay: false` 仍可参与导入，单独设置 `addDisplay: false` 则不可参与。
 
-当前不支持导入/批量编辑上传、动态子表、树、级联选择、表格选择、地图、图片及自定义 `component`/`render`/`renderForm` 等复杂控件，自定义表单不会自动退化成普通文本框。批量编辑还排除主键字段。普通输入、数字、日期和已加载字典的选择类控件适用；需要特殊转换的导入字段可使用 `transform`，但它不会让被排除的控件自动获得完整交互支持。
+当前不支持导入上传、动态子表、树、级联选择、表格选择、地图、图片及自定义 `component`/`render`/`renderForm` 等复杂控件，自定义表单不会自动退化成普通文本框。普通输入、数字、日期和已加载字典的选择类控件适用；需要特殊转换的导入字段可使用 `transform`，但它不会让被排除的控件自动获得完整交互支持。
 
 ## 命名视图
 
-命名视图的入口是右侧工具栏中的单个“查询视图”图标按钮，与“批量编辑”使用统一的工具栏风格。点击图标打开浮层，在其中选择已有视图、输入名称、新建或覆盖保存、重命名、删除和恢复默认设置；这些操作控件不占用外部工具栏。
+命名视图的入口是右侧工具栏中的单个“查询视图”图标按钮。点击图标打开浮层，在其中选择已有视图、输入名称、新建或覆盖保存、重命名、删除和恢复默认设置；这些操作控件不占用外部工具栏。
 
 视图保存搜索模型、排序、列筛选、列显隐/顺序/宽度和每页条数，不保存业务数据。切换视图将页码恢复为 1，清理上一视图多余的查询字段，并触发一次正常的 `search-change`。
 
@@ -270,12 +199,11 @@ option.queryViewSave = async (views, key) => {
 import type {
   AvueCrudDataColumn, AvueCrudFeatureOptions, AvueCrudFeatureInstance,
   AvueCrudImportOptions, AvueCrudImportContext, AvueCrudFieldIssue,
-  AvueCrudBatchEditOptions, AvueCrudBatchContext, AvueCrudBatchSuccessContext, AvueCrudBatchResult, AvueCrudRowKey,
   AvueCrudQueryView,
 } from '@smallwei/avue';
 ```
 
-`AvueCrudFeatureOptions<Row>` 描述三组新增 option；`AvueCrudDataColumn<Row>` 包含列开关；`AvueCrudImportOptions<Row>` 和批量 context 可绑定业务行类型。`AvueCrudBatchEditOptions` 声明逐行校验并发配置，`AvueCrudBatchSuccessContext<Row>` 额外声明成功和失败主键。`AvueCrudFeatureInstance` 包含公开的方法、视图列表、`queryViewLoading`/`queryViewApplying` 和 `queryViewSort`/`queryViewFilters` 状态。
+`AvueCrudFeatureOptions<Row>` 描述导入与查询视图 option；`AvueCrudDataColumn<Row>` 包含列开关；`AvueCrudImportOptions<Row>` 和 `AvueCrudImportContext` 可绑定业务行类型。`AvueCrudFeatureInstance` 包含公开的方法、视图列表、`queryViewLoading`/`queryViewApplying` 和 `queryViewSort`/`queryViewFilters` 状态。
 
 ESM 应用沿用现有 Avue、Vue 和 Element Plus 安装方式。Excel 解析/导出仍需要项目已有的 XLSX 支持（浏览器环境下提供 `window.XLSX`），`$Export.excel` 通过浏览器下载生成的文件。联合示例沿用已有 Excel 页的资源配置，加载 `examples/cdn/xlsx/xlsx.full.min.js` 和 `examples/cdn/filesaver/FileSaver.min.js`，没有新增外部 CDN 或业务服务地址。
 
@@ -283,4 +211,4 @@ ESM 应用沿用现有 Avue、Vue 和 Element Plus 安装方式。Excel 解析/�
 
 运行 `pnpm examples:dev` 后访问 `/examples/element-plus/crud/data-operations.html`。该静态页与其他示例一致，引用本地 `dist/avue.js`；浏览器包需要包含本次功能才能展示新增入口。
 
-`tests/crud-demo.test.cjs` 直接提取并执行联合示例的真实内联脚本，检查本地资源路径，并验证版本分配、选中路径更新、未选字段保留、删除/版本冲突和部分失败重试。它不加载浏览器控件；真实文件选择、下载、控件交互和服务端接口联调仍需在对应环境验收。
+`tests/crud-demo.test.cjs` 直接提取并执行联合示例的真实内联脚本，检查本地资源路径，并验证导入记录的唯一编号分配和绑定字段保留。它不加载浏览器控件；真实文件选择、下载、控件交互和服务端接口联调仍需在对应环境验收。

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>CRUD 导入、视图与批量编辑</title>
+    <title>CRUD 数据导入与查询视图</title>
     <script src="../../cdn/vue/vue.global.min.js"></script>
     <script src="../../cdn/sortable/Sortable.min.js"></script>
     <link rel="stylesheet" href="../../cdn/element-plus/index.css" />
@@ -22,7 +22,7 @@
       .intro { color: #606266; line-height: 1.8; }
       .demo-bar { margin: 16px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
       .demo-bar .el-button + .el-button { margin-left: 0; }
-      .demo-hints { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+      .demo-hints { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
       .demo-hints article { padding: 14px; border: 1px solid #e4e7ed; border-radius: 6px; background: #fafcff; }
       .demo-hints h2 { margin: 0 0 8px; font-size: 15px; }
       .demo-hints p { margin: 0; color: #606266; font-size: 13px; line-height: 1.7; }
@@ -35,16 +35,14 @@
   </head>
   <body>
     <div id="app" class="demo-wrap" v-cloak>
-      <h1>导入、视图与批量编辑</h1>
-      <p class="intro">用一份客户清单体验数据导入、保存常用查询和批量修改。所有记录仅保存在当前页面，刷新后恢复；已保存的视图会留在当前浏览器。</p>
+      <h1>数据导入与查询视图</h1>
+      <p class="intro">用一份客户清单体验数据导入和保存常用查询。所有记录仅保存在当前页面，刷新后恢复；已保存的视图会留在当前浏览器。</p>
       <div class="demo-hints">
         <article><h2>1. 导入清单</h2><p>下载示例模板后点击“导入”。确认字段对应关系，预览并校验后提交。可清空姓名或填写负数，体验逐行错误提示。</p></article>
         <article><h2>2. 保存常用视图</h2><p>查询“停用”，调整金额排序、每页条数或列设置，再点击右侧“查询视图”图标，在浮层中保存或切换视图。切换时观察下方搜索次数，每次只增加一次。</p></article>
-        <article><h2>3. 批量修改</h2><p>勾选多条记录后，点击右侧“批量编辑”图标修改城市或状态。修改城市后，地址备注仍然保留。开启下方演示开关可体验失败记录重试。</p></article>
       </div>
       <div class="demo-bar">
         <el-button type="primary" :loading="exporting" @click="downloadTemplate">下载示例模板</el-button>
-        <el-switch v-model="failOnce" active-text="演示首条保存失败一次"></el-switch>
         <el-tag>全部 {{ records.length }} 条</el-tag>
         <el-tag type="info">符合条件 {{ page.total }} 条</el-tag>
         <el-tag type="success">已执行搜索 {{ searchCount }} 次</el-tag>
@@ -63,7 +61,6 @@
         @filter-change="handleFilter"
         @refresh-change="loadRows"
         @import-success="handleImportSuccess"
-        @batch-success="handleBatchSuccess"
         @query-view-change="handleViewChange"
       ></avue-crud>
       <section class="demo-log" aria-live="polite">
@@ -87,19 +84,10 @@
       const present = value => value !== "" && value !== null && value !== undefined;
       // This example uses dot-separated object bindings such as profile.city.
       const readPath = (record, path) => path.split(".").reduce((value, key) => value == null ? undefined : value[key], record);
-      const writePath = (record, path, value) => {
-        const keys = path.split(".");
-        const last = keys.pop();
-        const target = keys.reduce((parent, key) => {
-          if (!parent[key] || typeof parent[key] !== "object") parent[key] = {};
-          return parent[key];
-        }, record);
-        target[last] = copy(value);
-      };
       const initialRows = () => ["张三", "李四", "王五", "赵六", "陈晨", "林悦", "周宁", "吴桐", "郑明", "孙雅", "许清", "何安"].map((name, index) => {
         const city = ["杭州", "上海", "苏州"][index % 3];
-        const note = "地址备注 " + (index + 1) + "：修改城市时保留";
-        return { id: index, version: 1, name, amount: index * 5, limit: index % 2 ? 100 : 60,
+        const note = "地址备注 " + (index + 1);
+        return { id: index, name, amount: index * 5, limit: index % 2 ? 100 : 60,
           joinedAt: "2026-10-" + String(index + 1).padStart(2, "0"), status: index % 2,
           enabled: index % 3 !== 0, city, addressNote: note, profile: { city, note } };
       });
@@ -107,18 +95,16 @@
         data() {
           return {
             form: {}, search: {}, activeSearch: {}, sort: null, filters: {}, data: [],
-            records: initialRows(), nextId: 12, exporting: false, failOnce: true,
-            failedBatches: new Set(), searchCount: 0, logId: 1,
-            log: [{ id: 0, text: "请选择任一流程开始体验。开启失败演示后，每批次首次保存会保留首条记录供重试。" }],
+            records: initialRows(), nextId: 12, exporting: false, searchCount: 0, logId: 1,
+            log: [{ id: 0, text: "下载示例模板体验导入，或设置查询条件并保存常用视图。" }],
             page: { total: 12, currentPage: 1, pageSize: 5, pageSizes: [5, 10, 20] },
             option: {
               importBtn: true, dataToolsBtn: true,
               queryViewKey: DEMO_VIEW_KEY, queryViewStorage: "localStorage",
-              selection: true, rowKey: "id", border: true, stripe: true,
+              rowKey: "id", border: true, stripe: true,
               columnBtn: true, refreshBtn: true, addBtn: false, menu: false,
               searchMenuSpan: 6, labelWidth: 100,
               importMethod: (rows, context) => this.importRows(rows, context),
-              batchEditMethod: (rows, patch, context) => this.batchRows(rows, patch, context),
               importOptions: {
                 maxRows: 1000,
                 maxFileSize: 10 * 1024 * 1024,
@@ -129,15 +115,14 @@
                   return row;
                 },
               },
-              batchEditOptions: { validationConcurrency: 4 },
               column: [
-                { label: "编号", prop: "id", width: 80, readonly: true, import: false, batchEdit: false },
+                { label: "编号", prop: "id", width: 80, readonly: true, import: false },
                 { label: "姓名", prop: "name", minWidth: 110, search: true, sortable: "custom",
                   rules: [{ required: true, message: "请填写姓名" }] },
                 { label: "金额", prop: "amount", type: "number", min: 0, minWidth: 110, sortable: "custom",
                   rules: [{ type: "number", required: true, min: 0, message: "金额必须是大于或等于 0 的数字" },
                     { validator(rule, value, callback, source) { callback(value > source.limit ? new Error("金额不能超过本条记录的额度上限") : undefined); } }] },
-                { label: "额度上限", prop: "limit", type: "number", width: 110, readonly: true, import: false, batchEdit: false },
+                { label: "额度上限", prop: "limit", type: "number", width: 110, readonly: true, import: false },
                 { label: "加入日期", prop: "joinedAt", type: "date", valueFormat: "YYYY-MM-DD", format: "YYYY-MM-DD", width: 130, sortable: "custom", required: true },
                 { label: "状态", prop: "status", type: "select", dataType: "number", search: true, width: 110,
                   dicData: [{ label: "停用", value: 0 }, { label: "启用", value: 1 }], required: true,
@@ -145,7 +130,7 @@
                 { label: "允许通知", prop: "enabled", type: "select", dataType: "boolean", search: true, width: 110,
                   dicData: [{ label: "否", value: false }, { label: "是", value: true }], required: true },
                 { label: "城市", prop: "city", bind: "profile.city", minWidth: 110, search: true, required: true },
-                { label: "地址备注", prop: "addressNote", bind: "profile.note", minWidth: 220, readonly: true, import: false, batchEdit: false },
+                { label: "地址备注", prop: "addressNote", bind: "profile.note", minWidth: 220, readonly: true, import: false },
               ],
             },
           };
@@ -218,7 +203,6 @@
             const inserted = rows.map(row => {
               const record = copy(row);
               record.id = this.nextId++;
-              record.version = 1;
               record.addressNote = record.profile.note;
               return record;
             });
@@ -229,46 +213,6 @@
           },
           handleImportSuccess(rows) {
             this.$message.success("已导入 " + rows.length + " 条记录，可清空查询查看全部数据。");
-          },
-          async batchRows(rows, patch, context) {
-            const fields = context.fields.map(prop => this.option.column.find(column =>
-              column.prop === prop && prop !== context.rowKey && column.batchEdit !== false && !column.readonly));
-            if (fields.some(column => !column)) throw new Error("部分字段已不可修改，请刷新后重新选择。");
-            const failFirst = this.failOnce && !this.failedBatches.has(context.batchId);
-            this.failedBatches.add(context.batchId);
-            const failures = [];
-            const updates = new Map();
-            const currentRows = new Map(this.records.map(row => [row[context.rowKey], row]));
-            const originals = new Map(context.originals.map(row => [row[context.rowKey], row]));
-            rows.forEach((row, index) => {
-              const key = row[context.rowKey];
-              const current = currentRows.get(key);
-              const original = originals.get(key);
-              if (!current) {
-                failures.push({ key, message: "记录已删除，请关闭弹窗并刷新列表。" });
-              } else if (!original || !Number.isInteger(original.version) || current.version !== original.version) {
-                failures.push({ key, message: "记录已被修改，请关闭弹窗并重新选择记录。" });
-              } else if (failFirst && index === 0) {
-                failures.push({ key, message: "本次演示暂未保存，请点击重试。" });
-              } else {
-                // Merge only selected paths into the latest row; rows contains
-                // preview snapshots and must not replace current business data.
-                const updated = copy(current);
-                fields.forEach(column => {
-                  if (column.bind) writePath(updated, column.bind, patch[column.prop]);
-                  else updated[column.prop] = copy(patch[column.prop]);
-                });
-                updated.version = current.version + 1;
-                updates.set(key, updated);
-              }
-            });
-            this.records = this.records.map(row => updates.has(row[context.rowKey]) ? updates.get(row[context.rowKey]) : row);
-            this.loadRows();
-            this.addLog("第 " + context.attempt + " 次保存：提交 " + rows.length + " 条，成功 " + updates.size + " 条，失败 " + failures.length + " 条。");
-            return { failures };
-          },
-          handleBatchSuccess(result, context) {
-            this.$message.success("已保存 " + context.successfulKeys.length + " 条记录。");
           },
           handleViewChange(view) {
             // Applying a view already invokes handleSearch once.

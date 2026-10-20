@@ -199,7 +199,6 @@
     <dialog-column ref="dialogColumn"></dialog-column>
     <dialog-filter ref="dialogFilter"></dialog-filter>
     <dialog-import v-if="tableOption.importBtn" ref="dialogImport"></dialog-import>
-    <dialog-batch v-if="batchEditEnabled" ref="dialogBatch"></dialog-batch>
   </div>
 </template>
 <script>
@@ -218,7 +217,6 @@ import dialogFilter from "./dialog/dialog-filter";
 import dialogForm from "./dialog/dialog-form";
 import dialogExcel from "./dialog/dialog-excel";
 import dialogImport from "./dialog/dialog-import";
-import dialogBatch from "./dialog/dialog-batch";
 import queryView from "packages/element-plus/crud/query-view";
 import column from "./column/column";
 import columnMenu from "./column/column-menu";
@@ -286,8 +284,6 @@ export default create({
     "column-state-reset",
     "import-submit",
     "import-success",
-    "batch-submit",
-    "batch-success",
     "query-view-change",
   ],
   directives: {
@@ -312,7 +308,6 @@ export default create({
     dialogForm, //分页
     dialogExcel, //导出
     dialogImport,
-    dialogBatch,
   },
   data() {
     return {
@@ -348,9 +343,6 @@ export default create({
   computed: {
     dataToolsEnabled() {
       return this.validData(this.tableOption.dataToolsBtn, config.dataToolsBtn);
-    },
-    batchEditEnabled() {
-      return this.dataToolsEnabled && this.validData(this.tableOption.batchEditBtn, config.batchEditBtn);
     },
     queryViewEnabled() {
       return this.dataToolsEnabled && this.validData(this.tableOption.queryViewBtn, config.queryViewBtn);
@@ -994,10 +986,6 @@ export default create({
     },
     rowImport() {
       return this.$refs.dialogImport?.handleShow();
-    },
-    rowBatchEdit() {
-      if (!this.batchEditEnabled) return;
-      return this.$refs.dialogBatch?.handleShow();
     },
     handleFormModelValue(value) {
       if (!isModelEqual(value, this.tableForm)) {
