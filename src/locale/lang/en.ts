@@ -1,7 +1,9 @@
 import crudImport from '../messages/crud-import';
 import queryView from '../messages/query-view';
+import printPreview from '../messages/print-preview';
 
 export default {
+  printPreview: printPreview.en,
   common: {
     submitBtn: 'Confirm',
     cancelBtn: 'Cancel',

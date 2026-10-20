@@ -138,6 +138,7 @@ import permission from 'common/directive/permission';
 import { validData, getAsVal } from "utils/util";
 import config from "../config";
 import queryViews from "./query-views";
+import { markRaw } from "vue";
 export default create({
   name: "crud",
   mixins: [locale],
@@ -150,6 +151,7 @@ export default create({
     return {
       dateCreate: false,
       printLoading: false,
+      printInstance: null,
       shortcuts: [
         {
           text: this.t('date.t'),
@@ -188,6 +190,9 @@ export default create({
       }
     }
   },
+  beforeUnmount () {
+    this.printInstance?.close()
+  },
   methods: {
     //日期组件回调
     dateChange (val) {
@@ -207,14 +212,20 @@ export default create({
     },
     rowPrint () {
       if (this.printLoading) return
+      this.printInstance?.close()
       this.printLoading = true
+      const printOptions = this.crud.tableOption.printOptions || {}
       try {
-        this.$Print(this.crud.$refs.table, {
+        const instance = this.$Print(this.crud.$refs.table, {
           title: this.crud.tableOption.title,
           hiddenColumnLabels: [this.crud.tableOption.menuTitle || this.t('crud.menu')],
-          onReady: () => { this.printLoading = false },
-          onError: () => { this.printLoading = false }
+          ...printOptions,
+          onReady: () => { this.printLoading = false; printOptions.onReady?.() },
+          onError: (error) => { this.printLoading = false; printOptions.onError?.(error) },
+          onClose: () => { this.printLoading = false; this.printInstance = null; printOptions.onClose?.() }
         })
+        this.printInstance = instance && instance.state !== 'closed' ? markRaw(instance) : null
+        return instance
       } catch {
         this.printLoading = false
       }

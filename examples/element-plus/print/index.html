@@ -1,57 +1,170 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Avue Print</title>
-    <script src="../../cdn/axios/axios.js"></script>
+    <title>Avue 打印预览</title>
     <script src="../../cdn/vue/vue.global.min.js"></script>
     <link rel="stylesheet" href="../../cdn/element-plus/index.css" />
     <script src="../../cdn/element-plus/index.full.min.js"></script>
+    <script src="../../cdn/element-plus/icons-vue.js"></script>
+    <script src="../../cdn/element-plus/locale/zh-cn.min.js"></script>
     <link rel="stylesheet" href="../../../dist/index.css" />
     <script src="../../../dist/avue.js"></script>
     <style>
-      body { margin: 0; padding: 24px; background: #f5f7fa; font-family: Arial, "Microsoft YaHei", sans-serif; }
-      #app { max-width: 820px; margin: 0 auto; }
-      .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
-      #test { padding: 28px; border-radius: 10px; background: #fff; box-shadow: 0 8px 24px rgb(15 23 42 / 6%); }
-      .no-print { color: #909399; font-size: 13px; }
+      [v-cloak] { display: none; }
+      body { margin: 0; background: #f5f7fa; color: #303133; font-family: Arial, "Microsoft YaHei", sans-serif; }
+      .print-demo { max-width: 1120px; margin: 0 auto; padding: 32px 24px; }
+      .print-demo h1 { margin: 0 0 10px; font-size: 26px; line-height: 1.5; }
+      .print-demo__intro { margin: 0; color: #606266; font-size: 14px; line-height: 1.8; }
+      .print-demo__steps { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 22px 0 26px; padding: 0; list-style: none; color: #606266; font-size: 14px; }
+      .print-demo__steps li { display: flex; align-items: center; gap: 8px; }
+      .print-demo__steps span { display: inline-flex; align-items: center; justify-content: center; width: 25px; height: 25px; border-radius: 50%; background: #e8f2ff; color: #409eff; font-weight: 600; }
+      .print-demo__panel { margin-bottom: 20px; padding: 24px; border: 1px solid #e4e7ed; border-radius: 8px; background: #fff; }
+      .print-demo__heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 10px; }
+      .print-demo__heading h2 { margin: 0; font-size: 18px; line-height: 1.5; }
+      .print-demo__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+      .print-demo__actions .el-button { margin: 0; }
+      .print-demo__caption { margin: 0 0 20px; color: #909399; font-size: 13px; line-height: 1.8; }
+      .print-demo__voucher { max-width: 520px; }
+      .print-demo__voucher .el-form { width: 100%; }
+      .print-demo__voucher .el-form-item:last-child { margin-bottom: 0; }
+      .print-demo__notice { margin: 18px 0 0; color: #909399; font-size: 13px; line-height: 1.8; }
+      .print-demo__status { min-height: 22px; margin: 8px 0 0; color: #606266; font-size: 13px; line-height: 1.7; }
+      @media (max-width: 767px) {
+        .print-demo { padding: 20px 12px; }
+        .print-demo h1 { font-size: 22px; }
+        .print-demo__panel { padding: 16px; }
+        .print-demo__heading { align-items: flex-start; }
+        .print-demo__steps { gap: 10px 16px; }
+      }
     </style>
   </head>
   <body>
-    <div id="app">
-      <div class="toolbar">
-        <el-button type="primary" @click="handlePrint">打印凭证</el-button>
-        <el-button @click="handlePrintAll">打印整个示例</el-button>
-      </div>
-      <section id="test">
-        <h2>授权确认单</h2>
-        <p>打印会克隆目标节点，页面中的输入值和选中状态不会被改写。</p>
-        <el-form label-width="88px" style="max-width: 460px">
-          <el-form-item label="申请人"><el-input v-model="name"></el-input></el-form-item>
-          <el-form-item label="授权状态"><el-switch v-model="approved" active-text="已通过" inactive-text="待确认"></el-switch></el-form-item>
-        </el-form>
-        <p class="no-print">这条说明带有 no-print，不会出现在打印结果中。</p>
+    <main id="app" class="print-demo" v-cloak>
+      <header class="no-print">
+        <h1>打印预览</h1>
+        <p class="print-demo__intro">先查看实际内容，调整纸张、方向、边距、字号和标题，确认后再打印。表格还可以选择需要打印的列。</p>
+        <ol class="print-demo__steps" aria-label="打印步骤">
+          <li><span>1</span>预览内容</li>
+          <li><span>2</span>调整设置</li>
+          <li><span>3</span>确认打印</li>
+        </ol>
+      </header>
+
+      <section class="print-demo__panel" aria-label="表格打印示例">
+        <div class="print-demo__heading no-print">
+          <h2>表格打印</h2>
+          <div class="print-demo__actions">
+            <el-button type="primary" @click="handleTablePrint()">打印预览</el-button>
+            <el-button @click="handleTablePrint(false)">直接打印</el-button>
+          </div>
+        </div>
+        <p class="print-demo__caption no-print">使用真实 Avue CRUD。右侧工具栏的打印按钮也会进入预览；可在预览中取消“备注”等不需要的列。</p>
+        <avue-crud ref="crud" :option="tableOption" :data="rows"></avue-crud>
       </section>
-    </div>
-  </body>
-  <script>
-    const app = Vue.createApp({
-      data() { return { name: "Avue 用户", approved: true }; },
-      methods: {
-        print(target) {
-          this.$Print(target, {
-            documentTitle: "授权确认单",
-            onReady: () => this.$message.success("打印内容已准备完成"),
-            onError: (error) => this.$message.error(error.message),
-          });
+
+      <section class="print-demo__panel" aria-label="表单打印示例">
+        <div class="print-demo__heading no-print">
+          <h2>授权确认单</h2>
+          <el-button type="primary" plain @click="handleVoucherPrint">预览凭证</el-button>
+        </div>
+        <p class="print-demo__caption no-print">修改下面的申请人和授权状态，再打开预览，打印内容会保留当前填写的值。</p>
+        <section id="print-voucher" class="print-demo__voucher">
+          <el-form label-width="88px">
+            <el-form-item label="申请人"><el-input v-model="name"></el-input></el-form-item>
+            <el-form-item label="授权状态"><el-switch v-model="approved" active-text="已通过" inactive-text="待确认"></el-switch></el-form-item>
+            <el-form-item label="申请说明"><el-input v-model="description" type="textarea" :rows="3"></el-input></el-form-item>
+          </el-form>
+          <p class="print-demo__notice no-print">这条说明带有 no-print，不会出现在打印结果中。</p>
+        </section>
+      </section>
+      <p class="print-demo__status no-print" role="status" aria-live="polite">{{ status }}</p>
+    </main>
+    <script>
+      const app = Vue.createApp({
+        data() {
+          return {
+            name: "Avue 用户",
+            approved: true,
+            description: "授权财务部核对本月费用报销记录。",
+            status: "点击“打印预览”，调整完成后点击预览中的“打印”。",
+            printInstance: null,
+            rows: [
+              { id: "BX202610001", date: "2026-10-08", name: "张三", department: "市场部", category: "差旅费", amount: 1860, remark: "上海客户拜访" },
+              { id: "BX202610002", date: "2026-10-10", name: "李四", department: "研发部", category: "办公费", amount: 328, remark: "办公耗材采购" },
+              { id: "BX202610003", date: "2026-10-12", name: "王五", department: "财务部", category: "培训费", amount: 980, remark: "财务业务培训" },
+              { id: "BX202610004", date: "2026-10-15", name: "赵六", department: "市场部", category: "交通费", amount: 156, remark: "市内交通" },
+              { id: "BX202610005", date: "2026-10-18", name: "孙七", department: "行政部", category: "办公费", amount: 620, remark: "会议物料采购" },
+            ],
+            tableOption: {
+              title: "费用报销明细",
+              border: true,
+              stripe: true,
+              index: true,
+              indexLabel: "序号",
+              rowKey: "id",
+              addBtn: false,
+              menu: false,
+              refreshBtn: false,
+              columnBtn: false,
+              searchBtn: false,
+              dataToolsBtn: false,
+              printBtn: true,
+              printOptions: { paperSize: "A4", orientation: "landscape", margin: 12, fontSize: 12 },
+              column: [
+                { label: "单据编号", prop: "id", minWidth: 150 },
+                { label: "报销日期", prop: "date", minWidth: 120 },
+                { label: "申请人", prop: "name", width: 90 },
+                { label: "部门", prop: "department", width: 90 },
+                { label: "费用类型", prop: "category", width: 100 },
+                { label: "金额（元）", prop: "amount", align: "right", minWidth: 110, formatter: row => row.amount.toFixed(2) },
+                { label: "备注", prop: "remark", minWidth: 160 },
+              ],
+            },
+          };
         },
-        handlePrint() { this.print("#test"); },
-        handlePrintAll() { this.print("#app"); },
-      },
-    });
-    app.use(ElementPlus);
-    app.use(AVUE);
-    app.mount("#app");
-  </script>
+        beforeUnmount() {
+          this.printInstance?.close();
+        },
+        methods: {
+          openPrint(target, options) {
+            this.printInstance?.close();
+            this.status = "正在准备打印内容…";
+            this.printInstance = Vue.markRaw(this.$Print(target, {
+              ...options,
+              onReady: () => { this.status = options.preview === false ? "打印内容已准备完成。" : "预览已就绪，可以调整设置。"; },
+              onBeforePrint: () => { this.status = "正在打开浏览器打印窗口，请确认打印机及份数。"; },
+              onAfterPrint: () => { this.status = "浏览器打印窗口已关闭。"; },
+              onClose: () => { this.printInstance = null; },
+              onError: error => { this.status = error.message; this.$message.error(error.message); },
+            }));
+          },
+          handleTablePrint(preview = true) {
+            this.openPrint(this.$refs.crud.$refs.table, {
+              preview,
+              title: "费用报销明细",
+              documentTitle: "费用报销明细",
+              paperSize: "A4",
+              orientation: "landscape",
+              margin: 12,
+              fontSize: 12,
+            });
+          },
+          handleVoucherPrint() {
+            this.openPrint("#print-voucher", {
+              title: "授权确认单",
+              documentTitle: "授权确认单",
+              paperSize: "A4",
+              orientation: "portrait",
+            });
+          },
+        },
+      });
+      Object.keys(ElementPlusIconsVue).forEach(name => app.component(name, ElementPlusIconsVue[name]));
+      app.use(ElementPlus, { locale: ElementPlusLocaleZhCn });
+      app.use(AVUE);
+      app.mount("#app");
+    </script>
+  </body>
 </html>

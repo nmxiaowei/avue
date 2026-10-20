@@ -46,6 +46,8 @@ export interface AvueCrudQueryView {
   pageSize?: number;
 }
 export interface AvueCrudFeatureOptions<Row extends AnyRecord = AnyRecord> {
+  /** Options passed to the built-in print button. */
+  printOptions?: AvuePrintOptions;
   /** Show query view tools. Defaults to true. */
   dataToolsBtn?: boolean;
   importBtn?: boolean;
@@ -225,13 +227,41 @@ export interface AvueWatermarkInstance {
 }
 
 export interface AvuePrintOptions extends AnyRecord {
+  /** Open the adjustable preview first. Set false to print directly. Defaults to true. */
+  preview?: boolean;
   noPrint?: string;
   documentTitle?: string;
+  title?: string;
+  showTitle?: boolean;
+  paperSize?: 'A4' | 'A3' | 'Letter';
+  orientation?: 'portrait' | 'landscape';
+  /** Page margin in millimeters, from 0 to 40. Defaults to 12. */
+  margin?: number;
+  /** Print font size in pixels, from 8 to 24. Defaults to 12. */
+  fontSize?: number;
+  /** Original zero-based leaf column indexes of a printable table. */
+  columnIndexes?: number[];
+  hiddenColumnLabels?: string[];
+  emptyText?: string;
   timeout?: number;
   onReady?: () => void;
   onBeforePrint?: () => void;
   onAfterPrint?: () => void;
+  onClose?: () => void;
   onError?: (error: Error) => void;
+}
+
+export interface AvuePrintInstance {
+  /** Returns false while content is loading, printing, or already closed. */
+  print(): boolean;
+  close(): void;
+}
+
+export type AvuePrintTarget = string | HTMLElement | { $el: HTMLElement };
+
+export interface AvuePrintFactory {
+  (dom: AvuePrintTarget, options?: AvuePrintOptions): AvuePrintInstance;
+  new (dom: AvuePrintTarget, options?: AvuePrintOptions): AvuePrintInstance;
 }
 
 export interface AvueExcelPlugin {
@@ -244,7 +274,7 @@ export interface AvuePluginExports extends AvueUtilityExports {
   $DialogForm: AvueDialogFormFactory;
   $ImagePreview: AvueImagePreviewFactory;
   $Export: AvueExcelPlugin;
-  $Print: (dom: string | HTMLElement | { $el: HTMLElement }, options?: AvuePrintOptions) => any;
+  $Print: AvuePrintFactory;
   $Clipboard: (options: AvueClipboardOptions) => Promise<void>;
   $Watermark: (option?: AvueWatermarkOptions) => AvueWatermarkInstance;
   $Log: any;
@@ -340,7 +370,7 @@ export function install(app: App, options?: AvueInstallOptions): void;
 export const $DialogForm: AvueDialogFormFactory;
 export const $ImagePreview: AvueImagePreviewFactory;
 export const $Export: AvueExcelPlugin;
-export const $Print: (dom: string | HTMLElement | { $el: HTMLElement }, options?: AvuePrintOptions) => any;
+export const $Print: AvuePrintFactory;
 export const $Clipboard: (options: AvueClipboardOptions) => Promise<void>;
 export const $Watermark: (option?: AvueWatermarkOptions) => AvueWatermarkInstance;
 export const $Log: any;
@@ -436,7 +466,7 @@ declare module "@vue/runtime-core" {
     $DialogForm: AvueDialogFormOpener;
     $ImagePreview: AvueImagePreviewOpener;
     $Export: AvueExcelPlugin;
-    $Print: (dom: string | HTMLElement | { $el: HTMLElement }, options?: AvuePrintOptions) => any;
+    $Print: AvuePrintFactory;
     $Clipboard: (options: AvueClipboardOptions) => Promise<void>;
     $Watermark: (option?: AvueWatermarkOptions) => AvueWatermarkInstance;
     $Log: any;
