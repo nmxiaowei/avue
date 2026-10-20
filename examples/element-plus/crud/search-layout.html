@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CRUD 搜索布局方案对比</title>
+    <script src="../../cdn/vue/vue.global.min.js"></script>
+    <link rel="stylesheet" href="../../cdn/element-plus/index.css" />
+    <script src="../../cdn/element-plus/index.full.min.js"></script>
+    <script src="../../cdn/element-plus/icons-vue.js"></script>
+    <script src="../../cdn/element-plus/locale/zh-cn.min.js"></script>
+    <link rel="stylesheet" href="../../../dist/index.css" />
+    <script src="../../../dist/avue.js"></script>
+    <style>
+      [v-cloak] { display: none; }
+      body { margin: 0; background: #f5f7fa; color: #303133; font-family: Arial, "Microsoft YaHei", sans-serif; }
+      .search-layout-demo { max-width: 1240px; margin: 0 auto; padding: 32px 24px; }
+      .search-layout-demo h1 { margin: 0 0 12px; font-size: 24px; line-height: 1.5; }
+      .search-layout-demo__intro { margin: 0 0 24px; color: #606266; line-height: 1.8; }
+      .search-layout-demo__tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+      .search-layout-demo__tabs .el-button { margin: 0; }
+      .search-layout-demo__panel { padding: 24px; border: 1px solid #e4e7ed; border-radius: 8px; background: #fff; }
+      .search-layout-demo__heading { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 8px; }
+      .search-layout-demo__heading h2 { margin: 0; font-size: 18px; }
+      .search-layout-demo__caption { margin: 0 0 24px; color: #606266; line-height: 1.8; }
+      .search-layout-demo__result { min-height: 24px; margin-top: 12px; color: #909399; font-size: 13px; line-height: 1.6; }
+      .search-layout-demo__details { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; margin-top: 24px; }
+      .search-layout-demo__details h3 { margin: 0 0 12px; font-size: 15px; }
+      .search-layout-demo__details p { margin: 0 0 12px; color: #606266; font-size: 14px; line-height: 1.8; }
+      .search-layout-demo__details pre { margin: 0; padding: 16px; border-radius: 6px; background: #eef2f6; color: #303133; font-size: 13px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+      .search-layout-demo__details code { font-family: Consolas, monospace; }
+      @media (max-width: 767px) {
+        .search-layout-demo { padding: 20px 12px; }
+        .search-layout-demo h1 { font-size: 21px; }
+        .search-layout-demo__panel { padding: 16px; }
+        .search-layout-demo__details { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="app" class="search-layout-demo" v-cloak>
+      <h1>搜索区布局方案对比</h1>
+      <p class="search-layout-demo__intro">当前截图只有两项筛选，优先使用“紧凑同行”。下面直接使用现有 Avue CRUD，切换方案即可比较真实布局与对应配置。</p>
+      <nav class="search-layout-demo__tabs" aria-label="搜索布局方案">
+        <el-button v-for="item in layouts" :key="item.id" :type="layout === item.id ? 'primary' : 'default'"
+                   :aria-pressed="layout === item.id" @click="layout = item.id">{{ item.name }}</el-button>
+      </nav>
+      <section class="search-layout-demo__panel" aria-label="实际组件预览">
+        <div class="search-layout-demo__heading">
+          <h2>{{ current.title }}</h2>
+          <el-tag :type="layout === 'compact' ? 'success' : 'info'">{{ current.scope }}</el-tag>
+        </div>
+        <p class="search-layout-demo__caption">{{ current.description }}</p>
+        <avue-crud :key="layout" v-model:search="search" :option="option" :data="rows"
+                   @search-change="handleSearch" @search-reset="resetSearch" @search-icon-change="expanded = $event"></avue-crud>
+        <div class="search-layout-demo__result" role="status">{{ message }}</div>
+      </section>
+      <section class="search-layout-demo__details" aria-label="方案配置与适用范围">
+        <div>
+          <h3>对应的现有配置</h3>
+          <pre><code>{{ configText }}</code></pre>
+        </div>
+        <div>
+          <h3>落地方式</h3>
+          <p>{{ current.reason }}</p>
+          <p>手机端使用全局 <code>searchXsSpan: 24</code> 和 <code>searchMenuXsSpan: 24</code>，字段与操作区自动分行。</p>
+          <p>这里保持左右标签。若改为标签在上、按钮对齐输入框底部，需要补充局部布局样式。筛选项里的“自定义搜索内容”属于悬浮提示，与栅格占行无关。</p>
+          <p>本页只使用当前已有配置；没有增加或假设新的 <code>searchLayout</code>、<code>searchSm</code>、<code>searchMd</code> 配置。</p>
+        </div>
+      </section>
+    </main>
+    <script>
+      const layouts = [
+        {
+          id: 'compact', name: '紧凑同行 · 推荐', title: '两个字段，操作紧随其后', scope: '2～3 项常用筛选',
+          description: '字段和搜索、清空处于同一行，避免操作区另占一行。当前两个字段各占 8 格，操作区占 8 格。',
+          reason: '适合截图中的姓名、网络字典。保留标签与输入框在同一水平线，搜索操作紧跟字段；三个字段时可改为字段各 6 格、操作区 6 格。',
+          config: { searchSpan: 8, searchMenuSpan: 8, searchMenuPosition: 'left' },
+        },
+        {
+          id: 'separate', name: '多条件分区', title: '筛选条件成组，操作独立靠右', scope: '4 项及以上筛选',
+          description: '每行三个字段，搜索、清空固定放在独立底行右侧。字段增减时不需要猜测剩余列宽。',
+          reason: '条件较多时更稳定。searchMenuSpan: 24 明确让操作区独占一行，searchMenuPosition: right 避免按钮散落在中间。',
+          config: { searchSpan: 8, searchMenuSpan: 24, searchMenuPosition: 'right' },
+        },
+        {
+          id: 'collapse', name: '折叠高级条件', title: '先呈现常用条件，再按需展开', scope: '常用条件少、总条件多',
+          description: '先展示姓名、网络字典和状态，点击展开查看其他条件；操作区始终保留在底部右侧。',
+          reason: '使用已有 searchIcon 和 searchIndex，配合 searchOrder 确定常用项顺序。操作区单独占 24 格，展开后仍保持对齐。',
+          config: { searchSpan: 8, searchMenuSpan: 24, searchMenuPosition: 'right', searchIcon: true, searchIndex: 3 },
+        },
+      ];
+      const records = [
+        { id: 1, name: '张三', dic: '北京', status: '已审核', department: '财务部', year: '2020', quarter: '第一季度' },
+        { id: 2, name: '李四', dic: '上海', status: '待审核', department: '采购部', year: '2019', quarter: '第二季度' },
+        { id: 3, name: '王五', dic: '杭州', status: '已审核', department: '财务部', year: '2018', quarter: '第一季度' },
+      ];
+      const choices = values => values.map(value => ({ label: value, value }));
+      const columns = [
+        { label: '姓名', prop: 'name', type: 'select', dicData: choices(['张三', '李四', '王五']) },
+        { label: '网络字典', prop: 'dic', type: 'select', dicData: choices(['北京', '上海', '杭州']) },
+        { label: '状态', prop: 'status', type: 'select', dicData: choices(['已审核', '待审核']) },
+        { label: '部门', prop: 'department', type: 'select', dicData: choices(['财务部', '采购部']) },
+        { label: '年度', prop: 'year', type: 'select', dicData: choices(['2020', '2019', '2018']) },
+        { label: '季度', prop: 'quarter', type: 'select', dicData: choices(['第一季度', '第二季度']) },
+      ];
+      const sharedSearchConfig = {
+        searchGutter: 20, searchLabelWidth: 80, searchLabelPosition: 'right',
+        searchSize: 'default', searchXsSpan: 24, searchMenuXsSpan: 24,
+      };
+      const app = Vue.createApp({
+        data() {
+          return { layouts, layout: 'compact', search: {}, rows: [...records], expanded: false, message: '选择条件后可实际搜索或清空。示例字典和数据均保存在当前页面。' };
+        },
+        computed: {
+          current() { return layouts.find(item => item.id === this.layout); },
+          option() {
+            return {
+              header: false, menu: false, page: false, border: false, stripe: true,
+              dataToolsBtn: false, importBtn: false, addBtn: false, editBtn: false, delBtn: false,
+              ...sharedSearchConfig, ...this.current.config,
+              column: columns.map((column, index) => ({
+                ...column, search: this.layout !== 'compact' || index < 2, searchOrder: columns.length - index,
+                hide: index >= 3,
+              })),
+            };
+          },
+          configText() { return JSON.stringify({ ...this.current.config, ...sharedSearchConfig }, null, 2); },
+        },
+        watch: {
+          layout() { this.search = {}; this.rows = [...records]; this.expanded = false; this.message = '选择条件后可实际搜索或清空。示例字典和数据均保存在当前页面。'; },
+        },
+        methods: {
+          handleSearch(params, done) {
+            this.rows = records.filter(row => Object.entries(params).every(([key, value]) => value === '' || value == null || row[key] === value));
+            this.message = '已执行搜索，共匹配 ' + this.rows.length + ' 条记录。';
+            if (typeof done === 'function') done();
+          },
+          resetSearch() { this.rows = [...records]; this.message = '已清空条件，恢复全部 ' + records.length + ' 条记录。'; },
+        },
+      });
+      app.use(ElementPlus, { locale: ElementPlusLocaleZhCn });
+      app.use(AVUE);
+      app.mount('#app');
+    </script>
+  </body>
+</html>
