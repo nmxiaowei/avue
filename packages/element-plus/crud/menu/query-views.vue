@@ -1,12 +1,14 @@
 <template>
   <div class="avue-query-views">
-    <el-popover placement="bottom-end" trigger="click" :width="crud.isMobile ? 'calc(100vw - 24px)' : 340">
+    <el-popover placement="bottom-end" trigger="click" :width="crud.isMobile ? 'calc(100vw - 24px)' : 340"
+                :popper-options="{ modifiers: [{ name: 'preventOverflow', options: { padding: 12 } }] }"
+                popper-class="avue-query-views__popover">
       <template #reference>
         <el-button :size="crud.size" :icon="crud.getBtnIcon('queryViewBtn')" circle
                    :title="t('crud.queryView.title')" :aria-label="t('crud.queryView.title')" />
       </template>
       <div class="avue-query-views__editor">
-        <strong>{{ t('crud.queryView.title') }}</strong>
+        <strong class="avue-query-views__title">{{ t('crud.queryView.title') }}</strong>
         <el-select
           :model-value="crud.activeQueryViewId || undefined"
           :placeholder="t('crud.queryView.select')"
@@ -23,19 +25,20 @@
           v-model="name"
           :placeholder="t('crud.queryView.name')"
           :aria-label="t('crud.queryView.name')"
+          :size="crud.size"
           :disabled="busy"
           @keyup.enter="saveNew"
         />
         <div class="avue-query-views__actions">
-          <el-button type="primary" :disabled="busy" @click="saveNew">{{ t('crud.queryView.saveNew') }}</el-button>
-          <el-button :disabled="busy || !active" @click="saveCurrent">{{ t('crud.queryView.update') }}</el-button>
-          <el-button :disabled="busy || !active" @click="rename">{{ t('crud.queryView.rename') }}</el-button>
+          <el-button type="primary" :size="crud.size" :disabled="busy" class="avue-query-views__save" @click="saveNew">{{ t('crud.queryView.saveNew') }}</el-button>
+          <el-button :size="crud.size" :disabled="busy || !active" @click="saveCurrent">{{ t('crud.queryView.update') }}</el-button>
+          <el-button :size="crud.size" :disabled="busy || !active" @click="rename">{{ t('crud.queryView.rename') }}</el-button>
         </div>
-        <div class="avue-query-views__actions">
-          <el-button :size="crud.size" :disabled="busy || !active" @click="crud.removeQueryView(active.id)">
+        <div class="avue-query-views__actions avue-query-views__actions--footer">
+          <el-button type="danger" text :size="crud.size" :disabled="busy || !active" @click="crud.removeQueryView(active.id)">
             {{ t('crud.queryView.remove') }}
           </el-button>
-          <el-button :size="crud.size" :disabled="busy" @click="crud.resetQueryView()">
+          <el-button text :size="crud.size" :disabled="busy" @click="crud.resetQueryView()">
             {{ t('crud.queryView.reset') }}
           </el-button>
         </div>
@@ -72,20 +75,3 @@ export default create({
   },
 });
 </script>
-
-<style scoped>
-.avue-query-views {
-  display: inline-flex;
-  align-items: center;
-  flex: 0 0 auto;
-}
-.avue-query-views__select { width: 100%; }
-.avue-query-views__editor { display: grid; gap: 12px; min-width: 0; }
-.avue-query-views__actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.avue-query-views__actions :deep(.el-button + .el-button) { margin-left: 0; }
-.avue-query-views__status {
-  color: var(--el-color-warning);
-  font-size: 12px;
-  overflow-wrap: anywhere;
-}
-</style>

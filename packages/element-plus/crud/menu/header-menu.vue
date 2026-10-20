@@ -222,36 +222,3 @@ export default create({
   }
 });
 </script>
-
-<style scoped>
-.avue-crud__header--data-operations {
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  overflow: visible;
-}
-.avue-crud__header--data-operations > .avue-crud__left,
-.avue-crud__header--data-operations > .avue-crud__right {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  max-width: 100%;
-  min-width: 0;
-}
-.avue-crud__header--data-operations > .avue-crud__right {
-  margin-left: auto;
-  justify-content: flex-end;
-}
-.avue-crud__header--data-operations :deep(.el-button + .el-button) {
-  margin-left: 0;
-}
-@media (max-width: 768px) {
-  .avue-crud__header--data-operations > .avue-crud__right {
-    flex: 1 1 100%;
-    justify-content: flex-start;
-    margin-left: 0;
-    gap: 4px;
-  }
-}
-</style>

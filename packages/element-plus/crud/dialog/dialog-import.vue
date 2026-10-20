@@ -405,11 +405,3 @@ export default {
   },
 };
 </script>
-
-<style scoped>
-.avue-crud-import > * + * { margin-top: 16px; }
-.avue-crud-import__step { padding: 12px; color: var(--el-color-primary); background: var(--el-fill-color-light); }
-.avue-crud-import__upload { padding: 20px 0; }
-.avue-crud-import__issue { color: var(--el-color-danger); word-break: break-word; }
-.avue-crud-import :deep(.el-select) { width: 100%; }
-</style>
