@@ -149,15 +149,17 @@ function props () {
         watch: {
             text: {
                 handler(val) {
-                    this.handleChange(val);
+                    const changed = this.handleChange(val);
                     this.handleTextValue && this.handleTextValue(val);
+                    return changed;
                 },
                 deep: true,
             },
             modelValue: {
                 handler(val) {
-                    this.initVal();
-                    this.handleModelValue && this.handleModelValue(val);
+                    if (this.initVal() !== false) {
+                        this.handleModelValue && this.handleModelValue(val);
+                    }
                 },
                 deep: true,
             },
@@ -236,6 +238,11 @@ function props () {
         },
         created() {
             this.initVal();
+        },
+        mounted() {
+            // Native controls can validate immediately after emitting their new value.
+            // Publish replacements first, while keeping deep mutations and hooks batched.
+            this.$watch('text', (value) => this.handleChange(value), { flush: 'sync' });
         },
     };
 }

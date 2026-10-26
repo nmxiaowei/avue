@@ -11,7 +11,6 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
     options: _ctx.netDic,
     class: normalizeClass(_ctx.b()),
     onClick: _ctx.handleClick,
-    onChange: _ctx.handleValueChange,
     modelValue: _ctx.text,
     "onUpdate:modelValue": _cache[0] || (_cache[0] = $event => ((_ctx.text) = $event)),
     placeholder: _ctx.placeholder,
@@ -45,7 +44,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
         : (openBlock(), createElementBlock("span", _hoisted_1, toDisplayString(data[_ctx.labelKey]), 1 /* TEXT */))
     ]),
     _: 3 /* FORWARDED */
-  }, 8 /* PROPS */, ["options", "class", "onClick", "onChange", "modelValue", "placeholder", "props", "size", "effect", "virtual-scroll", "fit-input-width", "height", "item-size", "clearable", "show-all-levels", "filterable", "popper-class", "separator", "disabled", "show-checked-strategy", "collapse-tags", "collapse-tags-tooltip", "max-collapse-tags", "onFocus", "onBlur"]))
+  }, 8 /* PROPS */, ["options", "class", "onClick", "modelValue", "placeholder", "props", "size", "effect", "virtual-scroll", "fit-input-width", "height", "item-size", "clearable", "show-all-levels", "filterable", "popper-class", "separator", "disabled", "show-checked-strategy", "collapse-tags", "collapse-tags-tooltip", "max-collapse-tags", "onFocus", "onBlur"]))
 }
 
 export { render };

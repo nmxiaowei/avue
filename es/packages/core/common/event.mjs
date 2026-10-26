@@ -3,8 +3,12 @@ import { initVal } from '../../../src/core/dataformat.mjs';
 import { cloneModel, isModelEqual } from '../../../src/core/model.mjs';
 import { findNode } from '../../../src/utils/util.mjs';
 
+const publishedModels = new WeakMap();
 function event () {
     return {
+        beforeUnmount() {
+            publishedModels.delete(this);
+        },
         methods: {
             bindEvent(name, params) {
                 const dic = typeof this.getDicData === 'function' ? this.getDicData() : this.dic;
@@ -24,6 +28,13 @@ function event () {
             },
             initVal() {
                 this.stringMode = typeof this.modelValue == 'string';
+                const published = publishedModels.get(this);
+                const acknowledged = published && (isModelEqual(published.value, this.modelValue) ||
+                    published.pending.some(value => isModelEqual(value, this.modelValue)));
+                if (acknowledged && !isModelEqual(this.modelValue, this.formatModelValue(this.text))) {
+                    // An acknowledged model may arrive after a newer local deep edit.
+                    return false;
+                }
                 const value = initVal(this.modelValue, this);
                 if (!isModelEqual(this.text, value)) {
                     this.text = cloneModel(value);
@@ -46,7 +57,26 @@ function event () {
             handleClick(event) {
                 this.bindEvent('click', { value: this.modelValue, event });
             },
-            handleChange(value) {
+            emitModelValue(value) {
+                const previous = publishedModels.get(this);
+                if (previous && isModelEqual(previous.value, value))
+                    return;
+                const pending = (previous === null || previous === void 0 ? void 0 : previous.pending) || [];
+                if (previous && !previous.settled)
+                    pending.push(previous.value);
+                const published = { value: cloneModel(value), pending, settled: false };
+                // Record before emitting so reentrant or manually forwarded updates converge.
+                publishedModels.set(this, published);
+                this.$emit('update:modelValue', cloneModel(value));
+                this.$nextTick(() => {
+                    if (publishedModels.get(this) !== published)
+                        return;
+                    published.pending.length = 0;
+                    published.settled = true;
+                });
+                return published;
+            },
+            formatModelValue(value) {
                 let result = value;
                 if (this.isJson) {
                     result = JSON.stringify(value);
@@ -57,8 +87,20 @@ function event () {
                         result = value.join(this.separator);
                     }
                 }
-                this.bindEvent('change', { value: cloneModel(result) });
-                this.$emit('update:modelValue', cloneModel(result));
+                return result;
+            },
+            handleChange(value) {
+                const result = this.formatModelValue(value);
+                const published = this.emitModelValue(result);
+                if (!published)
+                    return;
+                // Form publishes bindings, cascades and its outer model during the Vue flush.
+                // Notify business listeners afterwards, without reporting superseded edits.
+                return this.$nextTick(() => {
+                    if (publishedModels.get(this) !== published)
+                        return;
+                    this.bindEvent('change', { value: cloneModel(published.value) });
+                });
             },
         },
     };

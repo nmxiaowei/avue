@@ -37,15 +37,6 @@ var script = create({
   },
   created() {},
   mounted() {},
-  methods: {
-    handleValueChange(val) {
-      setTimeout(() => {
-        if (!this.validatenull(val) && this.rules && this.clearValidate) {
-          this.clearValidate(this.prop);
-        }
-      });
-    },
-  },
 });
 
 export { script as default };

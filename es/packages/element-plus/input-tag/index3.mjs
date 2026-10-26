@@ -13,7 +13,6 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
     onClick: _ctx.handleClick,
     onFocus: _ctx.handleFocus,
     onBlur: _ctx.handleBlur,
-    onChange: _ctx.handleValueChange,
     placeholder: _ctx.placeholder,
     size: _ctx.size,
     min: _ctx.min,
@@ -55,7 +54,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
           key: "1"
         }
       : undefined
-  ]), 1032 /* PROPS, DYNAMIC_SLOTS */, ["modelValue", "class", "onClick", "onFocus", "onBlur", "onChange", "placeholder", "size", "min", "max", "draggable", "clearable", "readonly", "disabled"]))
+  ]), 1032 /* PROPS, DYNAMIC_SLOTS */, ["modelValue", "class", "onClick", "onFocus", "onBlur", "placeholder", "size", "min", "max", "draggable", "clearable", "readonly", "disabled"]))
 }
 
 export { render };

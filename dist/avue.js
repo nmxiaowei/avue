@@ -21697,15 +21697,17 @@
       watch: {
         text: {
           handler: function handler(val) {
-            this.handleChange(val);
+            var changed = this.handleChange(val);
             this.handleTextValue && this.handleTextValue(val);
+            return changed;
           },
           deep: true
         },
         modelValue: {
           handler: function handler(val) {
-            this.initVal();
-            this.handleModelValue && this.handleModelValue(val);
+            if (this.initVal() !== false) {
+              this.handleModelValue && this.handleModelValue(val);
+            }
           },
           deep: true
         }
@@ -21785,12 +21787,26 @@
       },
       created: function created() {
         this.initVal();
+      },
+      mounted: function mounted() {
+        var _this2 = this;
+        // Native controls can validate immediately after emitting their new value.
+        // Publish replacements first, while keeping deep mutations and hooks batched.
+        this.$watch('text', function (value) {
+          return _this2.handleChange(value);
+        }, {
+          flush: 'sync'
+        });
       }
     };
   }
 
+  var publishedModels = new WeakMap();
   function event () {
     return {
+      beforeUnmount: function beforeUnmount() {
+        publishedModels["delete"](this);
+      },
       methods: {
         bindEvent: function bindEvent(name, params) {
           var dic = typeof this.getDicData === 'function' ? this.getDicData() : this.dic;
@@ -21812,7 +21828,16 @@
           this.$emit(name, params);
         },
         initVal: function initVal$1() {
+          var _this = this;
           this.stringMode = typeof this.modelValue == 'string';
+          var published = publishedModels.get(this);
+          var acknowledged = published && (isModelEqual(published.value, this.modelValue) || published.pending.some(function (value) {
+            return isModelEqual(value, _this.modelValue);
+          }));
+          if (acknowledged && !isModelEqual(this.modelValue, this.formatModelValue(this.text))) {
+            // An acknowledged model may arrive after a newer local deep edit.
+            return false;
+          }
           var value = initVal(this.modelValue, this);
           if (!isModelEqual(this.text, value)) {
             this.text = cloneModel(value);
@@ -21843,7 +21868,28 @@
             event: event
           });
         },
-        handleChange: function handleChange(value) {
+        emitModelValue: function emitModelValue(value) {
+          var _this2 = this;
+          var previous = publishedModels.get(this);
+          if (previous && isModelEqual(previous.value, value)) return;
+          var pending = (previous === null || previous === void 0 ? void 0 : previous.pending) || [];
+          if (previous && !previous.settled) pending.push(previous.value);
+          var published = {
+            value: cloneModel(value),
+            pending: pending,
+            settled: false
+          };
+          // Record before emitting so reentrant or manually forwarded updates converge.
+          publishedModels.set(this, published);
+          this.$emit('update:modelValue', cloneModel(value));
+          this.$nextTick(function () {
+            if (publishedModels.get(_this2) !== published) return;
+            published.pending.length = 0;
+            published.settled = true;
+          });
+          return published;
+        },
+        formatModelValue: function formatModelValue(value) {
           var result = value;
           if (this.isJson) {
             result = JSON.stringify(value);
@@ -21853,10 +21899,21 @@
               result = value.join(this.separator);
             }
           }
-          this.bindEvent('change', {
-            value: cloneModel(result)
+          return result;
+        },
+        handleChange: function handleChange(value) {
+          var _this3 = this;
+          var result = this.formatModelValue(value);
+          var published = this.emitModelValue(result);
+          if (!published) return;
+          // Form publishes bindings, cascades and its outer model during the Vue flush.
+          // Notify business listeners afterwards, without reporting superseded edits.
+          return this.$nextTick(function () {
+            if (publishedModels.get(_this3) !== published) return;
+            _this3.bindEvent('change', {
+              value: cloneModel(published.value)
+            });
           });
-          this.$emit('update:modelValue', cloneModel(result));
         }
       }
     };
@@ -25976,14 +26033,6 @@
       getDicData: function getDicData() {
         return this.netDic;
       },
-      handleValueChange: function handleValueChange(val) {
-        var _this2 = this;
-        setTimeout(function () {
-          if (!_this2.validatenull(val) && _this2.rules && _this2.clearValidate) {
-            _this2.clearValidate(_this2.prop);
-          }
-        });
-      },
       getCheckedNodes: function getCheckedNodes() {
         var leafOnly = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : false;
         return this.$refs.cascader.getCheckedNodes(leafOnly);
@@ -26001,7 +26050,6 @@
       options: _ctx.netDic,
       "class": vue.normalizeClass(_ctx.b()),
       onClick: _ctx.handleClick,
-      onChange: _ctx.handleValueChange,
       modelValue: _ctx.text,
       "onUpdate:modelValue": _cache[0] || (_cache[0] = function ($event) {
         return _ctx.text = $event;
@@ -26037,7 +26085,7 @@
         }) : (vue.openBlock(), vue.createElementBlock("span", _hoisted_1$G, vue.toDisplayString(data[_ctx.labelKey]), 1 /* TEXT */))];
       }),
       _: 3 /* FORWARDED */
-    }, 8 /* PROPS */, ["options", "class", "onClick", "onChange", "modelValue", "placeholder", "props", "size", "effect", "virtual-scroll", "fit-input-width", "height", "item-size", "clearable", "show-all-levels", "filterable", "popper-class", "separator", "disabled", "show-checked-strategy", "collapse-tags", "collapse-tags-tooltip", "max-collapse-tags", "onFocus", "onBlur"]);
+    }, 8 /* PROPS */, ["options", "class", "onClick", "modelValue", "placeholder", "props", "size", "effect", "virtual-scroll", "fit-input-width", "height", "item-size", "clearable", "show-all-levels", "filterable", "popper-class", "separator", "disabled", "show-checked-strategy", "collapse-tags", "collapse-tags-tooltip", "max-collapse-tags", "onFocus", "onBlur"]);
   }
 
   script$T.render = render$T;
@@ -27029,17 +27077,7 @@
       }
     },
     created: function created() {},
-    mounted: function mounted() {},
-    methods: {
-      handleValueChange: function handleValueChange(val) {
-        var _this = this;
-        setTimeout(function () {
-          if (!_this.validatenull(val) && _this.rules && _this.clearValidate) {
-            _this.clearValidate(_this.prop);
-          }
-        });
-      }
-    }
+    mounted: function mounted() {}
   });
 
   var _hoisted_1$C = {
@@ -27056,7 +27094,6 @@
       onClick: _ctx.handleClick,
       onFocus: _ctx.handleFocus,
       onBlur: _ctx.handleBlur,
-      onChange: _ctx.handleValueChange,
       placeholder: _ctx.placeholder,
       size: _ctx.size,
       min: _ctx.min,
@@ -27094,7 +27131,7 @@
         }, vue.toDisplayString(_ctx.suffix), 1 /* TEXT */)];
       }),
       key: "1"
-    } : undefined]), 1032 /* PROPS, DYNAMIC_SLOTS */, ["modelValue", "class", "onClick", "onFocus", "onBlur", "onChange", "placeholder", "size", "min", "max", "draggable", "clearable", "readonly", "disabled"]);
+    } : undefined]), 1032 /* PROPS, DYNAMIC_SLOTS */, ["modelValue", "class", "onClick", "onFocus", "onBlur", "placeholder", "size", "min", "max", "draggable", "clearable", "readonly", "disabled"]);
   }
 
   script$N.render = render$N;
@@ -28134,7 +28171,7 @@
     },
     methods: {
       handleChange: function handleChange(value) {
-        this.$emit("update:modelValue", value);
+        return this.emitModelValue(value);
       },
       handleNativeChange: function handleNativeChange(value) {
         this.bindEvent("change", {
