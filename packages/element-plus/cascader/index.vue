@@ -4,7 +4,6 @@
     :options="netDic"
     :class="b()"
     @click="handleClick"
-    @change="handleValueChange"
     v-model="text"
     :placeholder="placeholder"
     :props="allProps"
@@ -156,13 +155,6 @@ export default create({
   methods: {
     getDicData() {
       return this.netDic;
-    },
-    handleValueChange(val) {
-      setTimeout(() => {
-        if (!this.validatenull(val) && this.rules && this.clearValidate) {
-          this.clearValidate(this.prop);
-        }
-      });
     },
     getCheckedNodes(leafOnly = false) {
       return this.$refs.cascader.getCheckedNodes(leafOnly);

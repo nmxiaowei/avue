@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>颜色选择器必填校验</title>
+    <script src="../../cdn/vue/vue.global.min.js"></script>
+    <link rel="stylesheet" href="../../cdn/element-plus/index.css" />
+    <script src="../../cdn/element-plus/index.full.min.js"></script>
+    <script src="../../cdn/element-plus/icons-vue.js"></script>
+    <script src="../../cdn/element-plus/locale/zh-cn.min.js"></script>
+    <link rel="stylesheet" href="../../../dist/index.css" />
+    <script src="../../../dist/avue.js"></script>
+    <style>
+      body { margin: 0; padding: 32px 20px; color: #303133; font: 14px/1.7 Arial, "Microsoft YaHei", sans-serif; background: #f5f7fa; }
+      main { max-width: 720px; margin: auto; padding: 24px; border: 1px solid #e4e7ed; border-radius: 8px; background: #fff; }
+      h1 { margin: 0 0 8px; font-size: 22px; }
+      p { color: #606266; }
+      pre { padding: 12px; overflow-wrap: anywhere; white-space: pre-wrap; background: #f5f7fa; }
+    </style>
+  </head>
+  <body>
+    <main id="app">
+      <h1>颜色选择器必填校验</h1>
+      <p>首次选择颜色并点击“确定”，或手工输入颜色，必填提示应消失；清空后应重新提示必填。支持透明度颜色。</p>
+      <avue-form ref="form" v-model="model" :option="option" @submit="submit"></avue-form>
+      <p role="status" aria-live="polite">{{ status }}</p>
+      <pre aria-label="当前表单值">{{ JSON.stringify(model, null, 2) }}</pre>
+    </main>
+    <script>
+      const app = Vue.createApp({
+        data() {
+          return {
+            model: { bjysh: '' },
+            status: '请先选择背景颜色。',
+            option: {
+              labelWidth: 100,
+              emptyBtn: false,
+              column: [{ label: '背景颜色', prop: 'bjysh', type: 'color', colorFormat: 'hex', dataType: 'string', span: 24,
+                rules: [{ required: true, message: '请选择背景颜色', trigger: ['change', 'blur'] }] }],
+            },
+          };
+        },
+        methods: {
+          submit(form, done) { this.status = '校验通过：' + form.bjysh; done(); },
+        },
+      });
+      Object.keys(ElementPlusIconsVue).forEach(name => app.component(name, ElementPlusIconsVue[name]));
+      app.use(ElementPlus, { locale: ElementPlusLocaleZhCn });
+      app.use(AVUE);
+      app.mount('#app');
+    </script>
+  </body>
+</html>
