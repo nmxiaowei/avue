@@ -1,4 +1,4 @@
-/*! Avue.js v3.9.5 | (c) 2017-2026 Smallwei | Released under the MIT License. */
+/*! Avue.js v3.10.0 | (c) 2017-2026 Smallwei | Released under the MIT License. */
 (function (global, factory) {
   typeof exports === 'object' && typeof module !== 'undefined' ? module.exports = factory(require('vue'), require('element-plus'), require('axios'), require('@element-plus/icons-vue')) :
   typeof define === 'function' && define.amd ? define(['vue', 'element-plus', 'axios', '@element-plus/icons-vue'], factory) :
@@ -551,7 +551,7 @@
     return sfc;
   }
 
-  var script$1o = create({
+  var script$1r = create({
     name: "count-up",
     props: {
       animation: {
@@ -665,15 +665,15 @@
     }
   });
 
-  function render$1o(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$1r(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("span", null, vue.toDisplayString(_ctx.end), 1 /* TEXT */);
   }
 
-  script$1o.render = render$1o;
-  script$1o.__file = "packages/element-plus/count-up/index.vue";
+  script$1r.render = render$1r;
+  script$1r.__file = "packages/element-plus/count-up/index.vue";
 
-  function ownKeys$p(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-  function _objectSpread$p(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$p(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$p(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+  function ownKeys$y(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+  function _objectSpread$y(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$y(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$y(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
   var propsDefault = {
     title: "title",
     meta: "meta",
@@ -682,7 +682,7 @@
   };
   var allowedTags$2 = new Set(["A", "B", "BLOCKQUOTE", "BR", "CODE", "DEL", "DIV", "EM", "FIGCAPTION", "FIGURE", "H1", "H2", "H3", "H4", "H5", "H6", "HR", "I", "IMG", "LI", "MARK", "OL", "P", "PRE", "S", "SMALL", "SPAN", "STRONG", "SUB", "SUP", "TABLE", "TBODY", "TD", "TH", "THEAD", "TR", "UL"]);
   var dangerousTags = new Set(["EMBED", "FORM", "IFRAME", "OBJECT", "SCRIPT", "STYLE"]);
-  var script$1n = create({
+  var script$1q = create({
     name: "article",
     emits: ["image-click", "link-click", "preview-open", "preview-close"],
     props: {
@@ -731,7 +731,7 @@
     },
     computed: {
       fieldProps: function fieldProps() {
-        return _objectSpread$p(_objectSpread$p(_objectSpread$p({}, propsDefault), this.option && this.option.props || {}), this.props || {});
+        return _objectSpread$y(_objectSpread$y(_objectSpread$y({}, propsDefault), this.option && this.option.props || {}), this.props || {});
       },
       titleKey: function titleKey() {
         return this.fieldProps.title;
@@ -901,11 +901,11 @@
     }
   });
 
-  var _hoisted_1$Y = {
+  var _hoisted_1$$ = {
     key: 0
   };
-  var _hoisted_2$I = ["innerHTML"];
-  function render$1n(_ctx, _cache, $props, $setup, $data, $options) {
+  var _hoisted_2$L = ["innerHTML"];
+  function render$1q(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_image_viewer = vue.resolveComponent("el-image-viewer");
     return vue.openBlock(), vue.createElementBlock("article", {
       "class": vue.normalizeClass([_ctx.b(), {
@@ -929,7 +929,7 @@
       }, 8 /* PROPS */, ["class"])) : vue.createCommentVNode("v-if", true), _ctx.meta || _ctx.showInfo && _ctx.hasBody ? (vue.openBlock(), vue.createElementBlock("div", {
         key: 1,
         "class": vue.normalizeClass(_ctx.b('meta'))
-      }, [_ctx.meta ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_1$Y, vue.toDisplayString(_ctx.meta), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true), _ctx.showInfo && _ctx.hasBody ? (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
+      }, [_ctx.meta ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_1$$, vue.toDisplayString(_ctx.meta), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true), _ctx.showInfo && _ctx.hasBody ? (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
         key: 1
       }, [_ctx.meta ? (vue.openBlock(), vue.createElementBlock("span", {
         key: 0,
@@ -957,7 +957,7 @@
     }, function () {
       return [vue.createElementVNode("div", {
         innerHTML: _ctx.formattedBody
-      }, null, 8 /* PROPS */, _hoisted_2$I)];
+      }, null, 8 /* PROPS */, _hoisted_2$L)];
     })], 2 /* CLASS */)) : _ctx.$slots.empty ? (vue.openBlock(), vue.createElementBlock("div", {
       key: 3,
       "class": vue.normalizeClass(_ctx.b('empty'))
@@ -976,28 +976,28 @@
     }, null, 8 /* PROPS */, ["url-list", "initial-index", "onClose"])) : vue.createCommentVNode("v-if", true)], 6 /* CLASS, STYLE */);
   }
 
-  script$1n.render = render$1n;
-  script$1n.__file = "packages/element-plus/article/index.vue";
+  script$1q.render = render$1q;
+  script$1q.__file = "packages/element-plus/article/index.vue";
 
-  function _arrayLikeToArray$1(r, a) {
+  function _arrayLikeToArray$3(r, a) {
     (null == a || a > r.length) && (a = r.length);
     for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
     return n;
   }
 
   function _arrayWithoutHoles(r) {
-    if (Array.isArray(r)) return _arrayLikeToArray$1(r);
+    if (Array.isArray(r)) return _arrayLikeToArray$3(r);
   }
 
   function _iterableToArray(r) {
     if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r);
   }
 
-  function _unsupportedIterableToArray$1(r, a) {
+  function _unsupportedIterableToArray$3(r, a) {
     if (r) {
-      if ("string" == typeof r) return _arrayLikeToArray$1(r, a);
+      if ("string" == typeof r) return _arrayLikeToArray$3(r, a);
       var t = {}.toString.call(r).slice(8, -1);
-      return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray$1(r, a) : void 0;
+      return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray$3(r, a) : void 0;
     }
   }
 
@@ -1006,7 +1006,7 @@
   }
 
   function _toConsumableArray(r) {
-    return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray$1(r) || _nonIterableSpread();
+    return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray$3(r) || _nonIterableSpread();
   }
 
   var log = {};
@@ -1134,7 +1134,294 @@
     };
   })();
 
+  var zhCN = {
+    title: 'Excel 导入',
+    upload: '选择文件',
+    mapping: '字段映射',
+    preview: '预览与校验',
+    chooseFile: '选择 Excel 文件',
+    fileHint: '支持 .xlsx、.xls、.csv；请为每一列填写唯一表头。',
+    source: '文件列',
+    sample: '示例值',
+    target: '目标字段',
+    skip: '忽略此列',
+    previous: '上一步',
+    next: '下一步',
+    validate: '校验并预览',
+    cancel: '取消',
+    submit: '确认导入',
+    filename: '文件',
+    worksheet: '工作表',
+    rowNumber: '原始行号',
+    status: '校验结果',
+    valid: '通过',
+    summary: '共 {total} 行，通过 {valid} 行，错误 {invalid} 行。',
+    excludeInvalid: '明确排除错误行，仅导入通过的记录',
+    noColumns: '当前没有允许导入的字段。',
+    readerUnavailable: '文件读取组件暂不可用，请联系管理员。',
+    parseFailed: '文件解析失败，请检查文件与工作表。',
+    noData: '文件中没有可导入的数据行。',
+    emptyHeader: '文件存在空表头，请补全后重新选择文件。',
+    duplicateHeader: '表头“{header}”重复，请改为唯一名称后重新导入。',
+    tooManyRows: '单次最多导入 {max} 行。',
+    fileTooLarge: '文件过大，最多允许 {max}，请选择更小的文件。',
+    invalidMapping: '字段映射已失效，请重新选择目标字段。',
+    duplicateMapping: '同一目标字段不能被重复映射。',
+    mappingRequired: '请至少映射一个字段。',
+    required: '请填写{field}。',
+    invalidNumber: '请输入有效数字。',
+    invalidBoolean: '请输入 true/false、1/0 或是/否。',
+    invalidDate: '日期格式无效。',
+    invalidJson: 'JSON 格式无效。',
+    invalidDictionary: '未找到对应的字典值或名称。',
+    ambiguousDictionary: '字典值或名称存在歧义，请使用明确的字典值。',
+    invalidValue: '字段值无法转换。',
+    dictionaryUnavailable: '字段选项尚未加载或为空，请稍后重新校验。',
+    contextChanged: '字段或选项已变更，请重新校验后再导入。',
+    fileOptionsChanged: '文件读取设置已变更，请重新选择文件。',
+    invalidTransform: '转换函数必须返回一条有效记录。',
+    invalidRow: '记录未通过自定义校验。',
+    validationFailed: '记录校验失败。',
+    noHandler: '导入服务尚未配置，请联系管理员。',
+    submitFailed: '导入失败，请检查错误后重试。'
+  };
+  var crudImport = {
+    'zh-cn': zhCN,
+    zh: {
+      title: 'Excel 匯入',
+      upload: '選擇檔案',
+      mapping: '欄位對應',
+      preview: '預覽與驗證',
+      chooseFile: '選擇 Excel 檔案',
+      fileHint: '支援 .xlsx、.xls、.csv；請為每一欄填寫唯一標題。',
+      source: '檔案欄',
+      sample: '範例值',
+      target: '目標欄位',
+      skip: '忽略此欄',
+      previous: '上一步',
+      next: '下一步',
+      validate: '驗證並預覽',
+      cancel: '取消',
+      submit: '確認匯入',
+      filename: '檔案',
+      worksheet: '工作表',
+      rowNumber: '原始行號',
+      status: '驗證結果',
+      valid: '通過',
+      summary: '共 {total} 行，通過 {valid} 行，錯誤 {invalid} 行。',
+      excludeInvalid: '明確排除錯誤行，僅匯入通過的記錄',
+      noColumns: '目前沒有允許匯入的欄位。',
+      readerUnavailable: '檔案讀取元件暫時無法使用，請聯絡管理員。',
+      parseFailed: '檔案解析失敗，請檢查檔案與工作表。',
+      noData: '檔案中沒有可匯入的資料行。',
+      emptyHeader: '檔案存在空標題，請補全後重新選擇檔案。',
+      duplicateHeader: '標題「{header}」重複，請改為唯一名稱。',
+      tooManyRows: '單次最多匯入 {max} 行。',
+      fileTooLarge: '檔案過大，最多允許 {max}，請選擇較小的檔案。',
+      invalidMapping: '欄位對應已失效，請重新選擇。',
+      duplicateMapping: '同一目標欄位不能重複對應。',
+      mappingRequired: '請至少對應一個欄位。',
+      required: '請填寫{field}。',
+      invalidNumber: '請輸入有效數字。',
+      invalidBoolean: '請輸入 true/false、1/0 或是/否。',
+      invalidDate: '日期格式無效。',
+      invalidJson: 'JSON 格式無效。',
+      invalidDictionary: '找不到對應的字典值或名稱。',
+      ambiguousDictionary: '字典值或名稱有歧義，請使用明確的字典值。',
+      invalidValue: '無法轉換欄位值。',
+      dictionaryUnavailable: '欄位選項尚未載入或為空，請稍後重新驗證。',
+      contextChanged: '欄位或選項已變更，請重新驗證後再匯入。',
+      fileOptionsChanged: '檔案讀取設定已變更，請重新選擇檔案。',
+      invalidTransform: '轉換函數必須回傳有效記錄。',
+      invalidRow: '記錄未通過自訂驗證。',
+      validationFailed: '記錄驗證失敗。',
+      noHandler: '匯入服務尚未設定，請聯絡管理員。',
+      submitFailed: '匯入失敗，請檢查錯誤後重試。'
+    },
+    en: {
+      title: 'Import Excel',
+      upload: 'Select file',
+      mapping: 'Map fields',
+      preview: 'Preview and validate',
+      chooseFile: 'Choose Excel file',
+      fileHint: 'Supports .xlsx, .xls and .csv. Every column needs a unique header.',
+      source: 'Source column',
+      sample: 'Sample',
+      target: 'Target field',
+      skip: 'Ignore column',
+      previous: 'Previous',
+      next: 'Next',
+      validate: 'Validate and preview',
+      cancel: 'Cancel',
+      submit: 'Import',
+      filename: 'File',
+      worksheet: 'Worksheet',
+      rowNumber: 'Source row',
+      status: 'Validation',
+      valid: 'Valid',
+      summary: '{total} rows: {valid} valid, {invalid} invalid.',
+      excludeInvalid: 'Explicitly exclude invalid rows and import valid records only',
+      noColumns: 'No fields are currently available for import.',
+      readerUnavailable: 'The file reader is unavailable. Contact your administrator.',
+      parseFailed: 'Cannot parse this file. Check the file and worksheet.',
+      noData: 'The file contains no data rows.',
+      emptyHeader: 'An empty header was found. Fill it in and select the file again.',
+      duplicateHeader: 'Duplicate header "{header}". Use unique headers.',
+      tooManyRows: 'Import at most {max} rows at a time.',
+      fileTooLarge: 'The file exceeds {max}. Choose a smaller file.',
+      invalidMapping: 'A field mapping is no longer valid. Select the target again.',
+      duplicateMapping: 'A target field cannot be mapped more than once.',
+      mappingRequired: 'Map at least one field.',
+      required: '{field} is required.',
+      invalidNumber: 'Enter a valid number.',
+      invalidBoolean: 'Enter true/false, 1/0 or yes/no.',
+      invalidDate: 'Invalid date.',
+      invalidJson: 'Invalid JSON.',
+      invalidDictionary: 'No matching dictionary value or label.',
+      ambiguousDictionary: 'This dictionary value or label is ambiguous. Use an explicit value.',
+      invalidValue: 'Cannot convert the field value.',
+      dictionaryUnavailable: 'Field options are empty or still loading. Validate again later.',
+      contextChanged: 'Fields or options changed. Validate again before importing.',
+      fileOptionsChanged: 'File reading settings changed. Select the file again.',
+      invalidTransform: 'The transform must return a valid record.',
+      invalidRow: 'Custom validation rejected this record.',
+      validationFailed: 'Row validation failed.',
+      noHandler: 'The import service is not configured. Contact your administrator.',
+      submitFailed: 'Import failed. Review the error and retry.'
+    }
+  };
+
+  var queryView$1 = {
+    'zh-cn': {
+      title: '查询视图',
+      select: '选择查询视图',
+      name: '视图名称',
+      save: '保存视图',
+      saveNew: '保存为新视图',
+      update: '更新当前',
+      rename: '重命名',
+      remove: '删除视图',
+      reset: '恢复默认',
+      invalidName: '请输入视图名称',
+      duplicateName: '已存在同名视图，请使用其他名称',
+      notFound: '该视图已不存在，请重新选择',
+      invalidCache: '视图缓存已损坏，可重新保存',
+      memoryOnly: '当前查询视图仅保存在本次会话',
+      retry: '重试',
+      storageUnavailable: '当前查询视图仅保存在本次会话',
+      loadFailed: '加载视图失败，请重试',
+      saveFailed: '保存视图失败，请重试',
+      applyFailed: '应用视图失败，请重试'
+    },
+    zh: {
+      title: '查詢視圖',
+      select: '選擇查詢視圖',
+      name: '視圖名稱',
+      save: '儲存視圖',
+      saveNew: '儲存為新視圖',
+      update: '更新目前',
+      rename: '重新命名',
+      remove: '刪除視圖',
+      reset: '恢復預設',
+      invalidName: '請輸入視圖名稱',
+      duplicateName: '已有同名視圖，請使用其他名稱',
+      notFound: '該視圖已不存在，請重新選擇',
+      invalidCache: '視圖快取已損壞，可重新儲存',
+      memoryOnly: '目前查詢視圖僅儲存在本次工作階段',
+      retry: '重試',
+      storageUnavailable: '目前查詢視圖僅儲存在本次工作階段',
+      loadFailed: '載入視圖失敗，請重試',
+      saveFailed: '儲存視圖失敗，請重試',
+      applyFailed: '套用視圖失敗，請重試'
+    },
+    en: {
+      title: 'Query views',
+      select: 'Select a query view',
+      name: 'View name',
+      save: 'Save view',
+      saveNew: 'Save as new view',
+      update: 'Update current',
+      rename: 'Rename',
+      remove: 'Delete view',
+      reset: 'Restore defaults',
+      invalidName: 'Enter a view name',
+      duplicateName: 'A view with this name already exists',
+      notFound: 'This view no longer exists. Select another view',
+      invalidCache: 'The view cache is invalid. Save the view again',
+      memoryOnly: 'Query views are kept in this session only',
+      retry: 'Retry',
+      storageUnavailable: 'Query views are kept in this session only',
+      loadFailed: 'Could not load views. Try again',
+      saveFailed: 'Could not save the view. Try again',
+      applyFailed: 'Could not apply the view. Try again'
+    }
+  };
+
+  var printPreview = {
+    'zh-cn': {
+      title: '打印预览',
+      paper: '纸张',
+      orientation: '纸张方向',
+      portrait: '纵向',
+      landscape: '横向',
+      margin: '页边距（mm）',
+      fontSize: '字号（px）',
+      documentTitle: '打印标题',
+      showTitle: '显示标题',
+      columns: '打印列',
+      hint: '打印机、份数与最终分页可在系统打印窗口确认。',
+      zoom: '预览缩放',
+      fit: '适应宽度',
+      retry: '重新加载',
+      loading: '正在准备打印内容…',
+      confirm: '调整完成后点击打印',
+      close: '关闭',
+      print: '打印'
+    },
+    zh: {
+      title: '打印預覽',
+      paper: '紙張',
+      orientation: '紙張方向',
+      portrait: '縱向',
+      landscape: '橫向',
+      margin: '頁邊距（mm）',
+      fontSize: '字號（px）',
+      documentTitle: '打印標題',
+      showTitle: '顯示標題',
+      columns: '打印欄位',
+      hint: '打印機、份數與最終分頁可在系統打印視窗確認。',
+      zoom: '預覽縮放',
+      fit: '適應寬度',
+      retry: '重新載入',
+      loading: '正在準備打印內容…',
+      confirm: '調整完成後點擊打印',
+      close: '關閉',
+      print: '打印'
+    },
+    en: {
+      title: 'Print preview',
+      paper: 'Paper size',
+      orientation: 'Orientation',
+      portrait: 'Portrait',
+      landscape: 'Landscape',
+      margin: 'Margin (mm)',
+      fontSize: 'Font size (px)',
+      documentTitle: 'Print title',
+      showTitle: 'Show title',
+      columns: 'Columns to print',
+      hint: 'Choose the printer, copies, and final pagination in the system print dialog.',
+      zoom: 'Preview zoom',
+      fit: 'Fit to width',
+      retry: 'Reload',
+      loading: 'Preparing print content…',
+      confirm: 'Adjust the settings, then click Print',
+      close: 'Close',
+      print: 'Print'
+    }
+  };
+
   var enLang = {
+    printPreview: printPreview.en,
     common: {
       submitBtn: 'Confirm',
       cancelBtn: 'Cancel',
@@ -1354,6 +1641,8 @@
       }
     },
     crud: {
+      "import": crudImport.en,
+      queryView: queryView$1.en,
       excel: {
         name: 'File Name',
         type: 'Data Scope',
@@ -1429,6 +1718,7 @@
   };
 
   var zhLang = {
+    printPreview: printPreview.zh,
     common: {
       submitBtn: '确定',
       cancelBtn: '取消',
@@ -1648,6 +1938,8 @@
       }
     },
     crud: {
+      "import": crudImport.zh,
+      queryView: queryView$1.zh,
       excel: {
         name: '文件名',
         type: '数据',
@@ -1723,6 +2015,7 @@
   };
 
   var defaultLang = {
+    printPreview: printPreview['zh-cn'],
     common: {
       submitBtn: '确定',
       cancelBtn: '取消',
@@ -1942,6 +2235,8 @@
       }
     },
     crud: {
+      "import": crudImport['zh-cn'],
+      queryView: queryView$1['zh-cn'],
       excel: {
         name: '文件名',
         type: '数据范围',
@@ -5345,7 +5640,7 @@
 
   var DEFAULT_LOCALE = 'zh-cn';
   var RE_NARGS = /(%|)\{([0-9a-zA-Z_]+)\}/g;
-  var format = function format() {
+  var format$1 = function format() {
     var string = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
     for (var _len = arguments.length, args = new Array(_len > 1 ? _len - 1 : 0), _key = 1; _key < _len; _key++) {
       args[_key - 1] = arguments[_key];
@@ -5444,11 +5739,11 @@
     if (typeof i18nHandler === 'function') {
       var translated = i18nHandler.call(this, path, options, currentLang);
       if (translated !== undefined && translated !== null && translated !== path) {
-        return typeof translated === 'string' ? format(translated, options) : translated;
+        return typeof translated === 'string' ? format$1(translated, options) : translated;
       }
     }
     var value = resolveByPath(path, currentLang);
-    if (typeof value === 'string') return format(value, options);
+    if (typeof value === 'string') return format$1(value, options);
     if (value === undefined || value === null) return '';
     return value;
   };
@@ -5551,7 +5846,7 @@
   }
 
   function _slicedToArray(r, e) {
-    return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray$1(r, e) || _nonIterableRest();
+    return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray$3(r, e) || _nonIterableRest();
   }
 
   function validatenull(val) {
@@ -6043,7 +6338,7 @@
   }
 
   var getExports = requireGet();
-  var _get = /*@__PURE__*/getDefaultExportFromCjs(getExports);
+  var get = /*@__PURE__*/getDefaultExportFromCjs(getExports);
 
   var _baseSet;
   var hasRequired_baseSet;
@@ -6150,7 +6445,7 @@
   }
 
   var setExports = requireSet();
-  var _set = /*@__PURE__*/getDefaultExportFromCjs(setExports);
+  var set = /*@__PURE__*/getDefaultExportFromCjs(setExports);
 
   /**
    * A specialized version of `_.forEach` for arrays without support for
@@ -7309,11 +7604,112 @@
   }
 
   var cloneDeepExports = requireCloneDeep();
-  var _cloneDeep = /*@__PURE__*/getDefaultExportFromCjs(cloneDeepExports);
+  var cloneDeep = /*@__PURE__*/getDefaultExportFromCjs(cloneDeepExports);
 
-  function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: true } : { done: false, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = true, u = false; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = true, o = r; }, f: function f() { try { a || null == t["return"] || t["return"](); } finally { if (u) throw o; } } }; }
-  function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
-  function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+  var resources = new WeakMap();
+  var DEFAULT_TIMEOUT = 15000;
+  var absoluteUrl = function absoluteUrl(url) {
+    try {
+      return new URL(url, document.baseURI).href;
+    } catch (_a) {
+      return url;
+    }
+  };
+  /** Concurrent callers wait for the same resource; failed loads may be retried. */
+  function loadScript() {
+    var type = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'js';
+    var url = arguments.length > 1 ? arguments[1] : undefined;
+    var dom = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 'body';
+    var timeout = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : DEFAULT_TIMEOUT;
+    if (typeof document === 'undefined') return Promise.reject(new Error('当前环境无法加载资源。'));
+    if (!url || !url.trim()) return Promise.reject(new TypeError('请提供有效的资源地址。'));
+    var parent = dom === 'head' ? document.getElementsByTagName('head')[0] : document.body;
+    if (!parent) return Promise.reject(new Error('未找到资源挂载节点。'));
+    var isScript = type === 'js';
+    var source = absoluteUrl(url);
+    var key = "".concat(isScript ? 'js' : 'css', ":").concat(source);
+    var entries = resources.get(parent);
+    if (!entries) {
+      entries = new Map();
+      resources.set(parent, entries);
+    }
+    var cached = entries.get(key);
+    if (cached && cached.element.parentNode === parent) return cached.promise;
+    var existing = Array.from(parent.children).find(function (child) {
+      var element = child;
+      if (element.tagName.toLowerCase() !== (isScript ? 'script' : 'link')) return false;
+      if (!isScript && element.rel && element.rel !== 'stylesheet') return false;
+      var address = isScript ? element.src : element.href;
+      return address && absoluteUrl(address) === source;
+    });
+    var element = existing || document.createElement(isScript ? 'script' : 'link');
+    // Keep reuse of externally managed tags compatible. Their creator owns the
+    // readiness contract; presence/async/document.readyState cannot prove it.
+    // Resources started here always use the shared pending promise above.
+    if (existing) {
+      return Promise.resolve();
+    }
+    var resolve;
+    var reject;
+    var promise = new Promise(function (yes, no) {
+      resolve = yes;
+      reject = no;
+    });
+    var entry = {
+      element: element,
+      promise: promise
+    };
+    entries.set(key, entry);
+    var timer;
+    var settled = false;
+    var finish = function finish(error) {
+      if (settled) return;
+      settled = true;
+      if (timer !== undefined) clearTimeout(timer);
+      element.removeEventListener('load', onLoad);
+      element.removeEventListener('error', onError);
+      if (error) {
+        if (entries.get(key) === entry) entries["delete"](key);
+        if (!existing) element.remove();
+        reject(error);
+      } else {
+        resolve();
+      }
+    };
+    var onLoad = function onLoad() {
+      return finish();
+    };
+    var onError = function onError() {
+      return finish(new Error("\u8D44\u6E90\u52A0\u8F7D\u5931\u8D25\uFF1A".concat(url)));
+    };
+    element.addEventListener('load', onLoad);
+    element.addEventListener('error', onError);
+    var wait = Number(timeout);
+    var delay = Number.isFinite(wait) ? wait : DEFAULT_TIMEOUT;
+    if (delay > 0) timer = setTimeout(function () {
+      return finish(new Error("\u8D44\u6E90\u52A0\u8F7D\u8D85\u65F6\uFF1A".concat(url)));
+    }, delay);
+    if (!existing) {
+      try {
+        if (isScript) {
+          element.type = 'text/javascript';
+          element.src = source;
+        } else {
+          element.rel = 'stylesheet';
+          element.type = 'text/css';
+          element.href = source;
+        }
+        parent.appendChild(element);
+      } catch (error) {
+        finish(error instanceof Error ? error : new Error(String(error)));
+      }
+    }
+    return promise;
+  }
+
+  function _createForOfIteratorHelper$2(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray$2(r)) || e) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: true } : { done: false, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = true, u = false; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = true, o = r; }, f: function f() { try { a || null == t["return"] || t["return"](); } finally { if (u) throw o; } } }; }
+  function _unsupportedIterableToArray$2(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray$2(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray$2(r, a) : void 0; } }
+  function _arrayLikeToArray$2(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
   var isMediaType = function isMediaType(url, type) {
     if (validatenull(url)) return;
     if (typeList.audio.test(url) || typeList.audio.test(type) || type == 'audio') {
@@ -7345,46 +7741,14 @@
     var bind = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
     var result = deepClone(obj);
     if (validatenull(bind)) return result;
-    return _get(obj, bind);
+    return get(obj, bind);
   }
   function setAsVal(obj) {
     var bind = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
     var value = arguments.length > 2 ? arguments[2] : undefined;
-    _set(obj, bind, value);
+    set(obj, bind, value);
     return obj;
   }
-  var loadScript = function loadScript() {
-    var type = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'js';
-    var url = arguments.length > 1 ? arguments[1] : undefined;
-    var dom = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 'body';
-    var flag = false;
-    return new Promise(function (resolve) {
-      var head = dom == 'head' ? document.getElementsByTagName('head')[0] : document.body;
-      for (var i = 0; i < head.children.length; i++) {
-        var ele = head.children[i];
-        if ((ele.src || '').indexOf(url) !== -1) {
-          flag = true;
-          resolve();
-        }
-      }
-      if (flag) return;
-      var script;
-      if (type === 'js') {
-        script = document.createElement('script');
-        script.type = 'text/javascript';
-        script.src = url || '';
-      } else {
-        script = document.createElement('link');
-        script.rel = 'stylesheet';
-        script.type = 'text/css';
-        script.href = url || '';
-      }
-      head.appendChild(script);
-      script.onload = function () {
-        resolve();
-      };
-    });
-  };
   function downFile(url, saveName) {
     if (_typeof$1(url) === 'object' && url instanceof Blob) {
       url = URL.createObjectURL(url);
@@ -7400,65 +7764,6 @@
       event.initMouseEvent('click', true, false, window, 0, 0, 0, 0, 0, false, false, false, false, 0, null);
     }
     aLink.dispatchEvent(event);
-  }
-  function extend() {
-    for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
-      args[_key] = arguments[_key];
-    }
-    var target = args[0] || {};
-    var deep = false;
-    var arr = Array.prototype.slice.call(args);
-    var i = 1;
-    var options;
-    var src;
-    var key;
-    var copy;
-    var isArray = false;
-    if (typeof target === 'boolean') {
-      deep = target;
-      i++;
-      target = args[1];
-    }
-    for (; i < arr.length; i++) {
-      if ((options = arr[i]) != null) {
-        for (key in options) {
-          copy = options[key];
-          src = target[key];
-          if (deep && (Object.prototype.toString.call(copy) === '[object Object]' || (isArray = Object.prototype.toString.call(copy) == '[object Array]'))) {
-            if (isArray) {
-              src = Object.prototype.toString.call(src) === '[object Array]' ? src : [];
-            } else {
-              src = Object.prototype.toString.call(src) === '[object Object]' ? src : {};
-            }
-            target[key] = extend(deep, src, copy);
-          } else if (copy !== undefined && copy !== src) {
-            target[key] = copy;
-          }
-        }
-      }
-    }
-    return target;
-  }
-  function createObj(obj, bind) {
-    var list = bind.split('.');
-    var first = list.splice(0, 1)[0];
-    var deep = {};
-    deep[first] = {};
-    if (list.length >= 2) {
-      var start = '{';
-      var end = '}';
-      var result = '';
-      list.forEach(function (ele) {
-        result = "".concat(result).concat(start, "\"").concat(ele, "\":");
-      });
-      result = "".concat(result, "\"\"");
-      for (var i = 0; i < list.length; i++) {
-        result = "".concat(result).concat(end);
-      }
-      deep[first] = JSON.parse(result);
-    }
-    obj = extend(true, obj, deep);
-    return obj;
   }
   function dataURLtoFile(dataurl, filename) {
     var _a;
@@ -7483,7 +7788,7 @@
     };
     var result = _findNode(list, props, value);
     if (result) return result;
-    var _iterator = _createForOfIteratorHelper(list),
+    var _iterator = _createForOfIteratorHelper$2(list),
       _step;
     try {
       for (_iterator.s(); !(_step = _iterator.n()).done;) {
@@ -7537,7 +7842,7 @@
     return false;
   };
   var deepClone = function deepClone(data) {
-    return _cloneDeep(data);
+    return cloneDeep(data);
   };
   var getColumn = function getColumn(column) {
     var columnList = [];
@@ -7591,12 +7896,12 @@
         var arrayResult = [];
         val.forEach(function (arrayVal) {
           var obj = _findNode(dic, props, arrayVal) || {};
-          arrayResult.push(obj[labelKey] || arrayVal);
+          arrayResult.push(validatenull(obj[labelKey]) ? arrayVal : obj[labelKey]);
         });
         result.push(arrayResult);
       } else {
         var obj = _findNode(dic, props, val) || {};
-        result.push(obj[labelKey] || val);
+        result.push(validatenull(obj[labelKey]) ? val : obj[labelKey]);
       }
     });
     return isArray ? result : result.join('');
@@ -7635,7 +7940,7 @@
     var value = arguments.length > 2 ? arguments[2] : undefined;
     var valueKey = props.value || DIC_PROPS$1.value;
     var childrenKey = props.children || DIC_PROPS$1.children;
-    var _iterator2 = _createForOfIteratorHelper(list),
+    var _iterator2 = _createForOfIteratorHelper$2(list),
       _step2;
     try {
       for (_iterator2.s(); !(_step2 = _iterator2.n()).done;) {
@@ -7701,9 +8006,15 @@
     return !validatenull(val) ? val : dafult;
   };
 
-  function ownKeys$o(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-  function _objectSpread$o(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$o(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$o(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+  function ownKeys$x(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+  function _objectSpread$x(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$x(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$x(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
   var key = 'key';
+  var settleDic = function settleDic(task, prop, onError) {
+    return task["catch"](function (error) {
+      if (onError) onError(error, prop);
+      return null;
+    });
+  };
   var getDicTemplateKeys = function getDicTemplateKeys(column) {
     var values = [column.dicUrl].concat(_toConsumableArray(Object.values(column.dicQuery || {})), _toConsumableArray(Object.values(column.dicHeaders || {})));
     var keys = [];
@@ -7734,8 +8045,8 @@
           });
           requests.push({
             form: form,
-            column: _objectSpread$o(_objectSpread$o({}, column), {}, {
-              props: _objectSpread$o({}, column.props)
+            column: _objectSpread$x(_objectSpread$x({}, column), {}, {
+              props: _objectSpread$x({}, column.props)
             }),
             value: value,
             // Track in-place changes to array-valued request parameters as well.
@@ -7749,19 +8060,22 @@
     if (rowColumns.length) _visit(rows);
     return requests;
   };
-  function getDataType() {
+  var _normalizeDicData = function normalizeDicData() {
     var list = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
     var props = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
     var type = arguments.length > 2 ? arguments[2] : undefined;
     var valueKey = props.value || DIC_PROPS$1.value;
     var childrenKey = props.children || DIC_PROPS$1.children;
-    list.forEach(function (ele) {
-      ele[valueKey] = detailDataType(ele[valueKey], type);
-      if (ele[childrenKey]) getDataType(ele[childrenKey], props, type);
+    if (!Array.isArray(list)) return list;
+    return list.map(function (ele) {
+      var item = _objectSpread$x(_objectSpread$x({}, ele), {}, _defineProperty$1({}, valueKey, detailDataType(ele[valueKey], type)));
+      if (Array.isArray(ele[childrenKey])) {
+        item[childrenKey] = _normalizeDicData(ele[childrenKey], props, type);
+      }
+      return item;
     });
-    return list;
-  }
-  function getResData(data, props, dataType) {
+  };
+  function getResData(data, props) {
     var bind = props.res;
     var res = data;
     var deep = data.data;
@@ -7770,13 +8084,13 @@
     } else if (deep) {
       res = Array.isArray(deep) ? deep : [deep];
     }
-    if (dataType) res = getDataType(res, props, dataType);
     return res;
   }
   var loadCascaderDic = /*#__PURE__*/function () {
     var _ref = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime.mark(function _callee() {
       var columnOption,
         safe,
+        onError,
         columnList,
         tasks,
         result,
@@ -7787,6 +8101,7 @@
           case 0:
             columnOption = _args.length > 0 && _args[0] !== undefined ? _args[0] : [];
             safe = _args.length > 1 ? _args[1] : undefined;
+            onError = _args.length > 2 ? _args[2] : undefined;
             columnList = columnOption.filter(function (ele) {
               return ele.parentProp;
             });
@@ -7803,7 +8118,7 @@
                   }));
                   return;
                 }
-                tasks.push(sendDic({
+                tasks.push(settleDic(sendDic({
                   url: column.dicUrl,
                   props: column.props,
                   method: column.dicMethod,
@@ -7819,20 +8134,21 @@
                     data: data,
                     index: index
                   };
-                }));
+                }), column.prop, onError));
               });
             });
             result = {};
-            _context.next = 8;
+            _context.next = 9;
             return Promise.all(tasks);
-          case 8:
+          case 9:
             data = _context.sent;
             data.forEach(function (item) {
+              if (!item) return;
               if (!result[item.index]) result[item.index] = {};
               result[item.index][item.prop] = item.data;
             });
             return _context.abrupt("return", result);
-          case 11:
+          case 12:
           case "end":
             return _context.stop();
         }
@@ -7845,6 +8161,7 @@
   var loadDic = /*#__PURE__*/function () {
     var _ref2 = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime.mark(function _callee2(option, safe) {
       var rowScoped,
+        onError,
         notList,
         tasks,
         column,
@@ -7855,6 +8172,7 @@
         while (1) switch (_context2.prev = _context2.next) {
           case 0:
             rowScoped = _args2.length > 2 && _args2[2] !== undefined ? _args2[2] : false;
+            onError = _args2.length > 3 ? _args2[3] : undefined;
             notList = [];
             tasks = [];
             column = option.column || [];
@@ -7865,31 +8183,34 @@
               notList = notList.concat(ele.cascader || []);
               var flag = ele.dicFlag === false || ele.lazy === true || notList.includes(prop);
               if (!url || parentProp || flag || rowScoped && isRowDicColumn(ele)) return;
-              tasks.push(sendDic({
+              tasks.push(settleDic(sendDic({
                 url: url,
                 method: ele.dicMethod,
                 headers: ele.dicHeaders,
                 formatter: ele.dicFormatter,
                 props: ele.props,
                 dataType: ele.dataType,
-                query: ele.dicQuery
+                query: ele.dicQuery,
+                form: safe.tableForm || safe.form || {},
+                value: (safe.tableForm || safe.form || {})[prop]
               }, safe).then(function (data) {
                 return {
                   prop: prop,
                   data: data
                 };
-              }));
+              }), prop, onError));
             });
             result = {};
-            _context2.next = 8;
+            _context2.next = 9;
             return Promise.all(tasks);
-          case 8:
+          case 9:
             data = _context2.sent;
             data.forEach(function (item) {
+              if (!item) return;
               result[item.prop] = item.data;
             });
             return _context2.abrupt("return", result);
-          case 11:
+          case 12:
           case "end":
             return _context2.stop();
         }
@@ -7899,7 +8220,7 @@
       return _ref2.apply(this, arguments);
     };
   }();
-  var loadLocalDic = function loadLocalDic(option) {
+  var loadLocalDic = function loadLocalDic(option, onError) {
     var columnData = {};
     var optionData = option.dicData || {};
     var tasks = [];
@@ -7910,26 +8231,29 @@
         try {
           var dicResult = dic(ele);
           if (dicResult && typeof dicResult.then === 'function') {
-            tasks.push(Promise.resolve(dicResult).then(function (res) {
+            tasks.push(settleDic(Promise.resolve(dicResult).then(function (res) {
               return {
                 prop: prop,
-                data: getDataType(res, ele.props, ele.dataType)
+                data: _normalizeDicData(res, ele.props, ele.dataType)
               };
-            }));
+            }), prop, onError));
           } else {
-            columnData[prop] = getDataType(dicResult, ele.props, ele.dataType);
+            columnData[prop] = _normalizeDicData(dicResult, ele.props, ele.dataType);
           }
         } catch (error) {
-          tasks.push(Promise.reject(error));
+          tasks.push(settleDic(Promise.reject(error), prop, onError));
         }
       } else if (dic instanceof Array) {
-        columnData[prop] = getDataType(dic, ele.props, ele.dataType);
+        columnData[prop] = _normalizeDicData(dic, ele.props, ele.dataType);
+      } else if (Object.prototype.hasOwnProperty.call(optionData, prop)) {
+        columnData[prop] = _normalizeDicData(optionData[prop], ele.props, ele.dataType);
       }
     });
     return {
-      data: _objectSpread$o(_objectSpread$o({}, optionData), columnData),
+      data: _objectSpread$x(_objectSpread$x({}, optionData), columnData),
       pending: Promise.all(tasks).then(function (items) {
         return items.reduce(function (result, item) {
+          if (!item) return result;
           result[item.prop] = item.data;
           return result;
         }, {});
@@ -7955,7 +8279,10 @@
     query = column.dicQuery || query || {};
     formatter = column.dicFormatter || formatter;
     props = column.props || props || {};
+    dataType = column.dataType === undefined ? dataType : column.dataType;
     if (!url) return Promise.resolve([]);
+    // Request templates and formatters must observe the same form snapshot.
+    form = deepClone(form);
     var list = url.match(/[^\{\}]+(?=\})/g) || [];
     list.forEach(function (ele) {
       var result = ele === key ? value : form[ele];
@@ -7984,22 +8311,45 @@
         data: data
       };
     };
+    var requestConfig = Object.assign({
+      url: url,
+      method: method,
+      headers: getKey(headers)
+    }, getData());
     return Promise.resolve().then(function () {
-      return safe.$axios(Object.assign({
-        url: url,
-        method: method,
-        headers: getKey(headers)
-      }, getData()));
-    }).then(function (res) {
-      var currentList = [];
-      res = res.data || {};
-      if (typeof formatter === 'function') {
-        currentList = formatter(res, form);
-      } else {
-        currentList = getResData(res, props, dataType);
-      }
-      return currentList;
-    });
+      return safe.$axios(requestConfig);
+    }).then(/*#__PURE__*/function () {
+      var _ref3 = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime.mark(function _callee3(res) {
+        var currentList;
+        return _regeneratorRuntime.wrap(function _callee3$(_context3) {
+          while (1) switch (_context3.prev = _context3.next) {
+            case 0:
+              currentList = [];
+              res = res.data || {};
+              if (!(typeof formatter === 'function')) {
+                _context3.next = 8;
+                break;
+              }
+              _context3.next = 5;
+              return formatter(res, form);
+            case 5:
+              currentList = _context3.sent;
+              _context3.next = 9;
+              break;
+            case 8:
+              currentList = getResData(res, props);
+            case 9:
+              return _context3.abrupt("return", _normalizeDicData(currentList, props, dataType));
+            case 10:
+            case "end":
+              return _context3.stop();
+          }
+        }, _callee3);
+      }));
+      return function (_x3) {
+        return _ref3.apply(this, arguments);
+      };
+    }());
   };
 
   var slot = {
@@ -8041,8 +8391,8 @@
     }
   };
 
-  function ownKeys$n(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-  function _objectSpread$n(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$n(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$n(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+  function ownKeys$w(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+  function _objectSpread$w(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$w(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$w(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
   var warned = new Set();
   var KNOWN_TYPES = new Set(['', 'input', 'textarea', 'password', 'phone', 'currency', 'bankCard', 'idCard', 'email', 'code', 'plate', 'ip', 'mac', 'uscc', 'number', 'switch', 'upload', 'img', 'array', 'url', 'dynamic', 'slider', 'rate', 'input-tag', 'tag', 'mention', 'input-table', 'input-tree', 'input-icon', 'input-map', 'input-color', 'input-number', 'input-cron', 'input-otp', 'cron', 'otp', 'title'].concat(_toConsumableArray(DATE_LIST), _toConsumableArray(SELECT_LIST)));
   var isObject = function isObject(value) {
@@ -8060,9 +8410,9 @@
     if (isObject(column)) {
       return Object.keys(column).map(function (prop) {
         return {
-          item: _objectSpread$n(_objectSpread$n({}, column[prop]), {}, {
+          item: isObject(column[prop]) ? _objectSpread$w(_objectSpread$w({}, column[prop]), {}, {
             prop: column[prop].prop || prop
-          }),
+          }) : column[prop],
           path: "".concat(path, ".").concat(prop)
         };
       });
@@ -8124,10 +8474,10 @@
           message: "\u672A\u77E5\u5B57\u6BB5\u7C7B\u578B \"".concat(item.type, "\"\uFF0C\u8BF7\u786E\u8BA4\u662F\u5426\u5DF2\u6CE8\u518C\u81EA\u5B9A\u4E49\u7EC4\u4EF6")
         });
       }
-      if (item.dicData !== undefined && !Array.isArray(item.dicData)) {
+      if (item.dicData !== undefined && !Array.isArray(item.dicData) && typeof item.dicData !== 'function') {
         warnings.push({
           path: "".concat(itemPath, ".dicData"),
-          message: 'dicData 应为数组'
+          message: 'dicData 应为数组或返回数组的函数（支持异步返回）'
         });
       }
       if (item.rules !== undefined && !Array.isArray(item.rules)) {
@@ -8213,15 +8563,755 @@
     });
   };
 
-  function ownKeys$m(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-  function _objectSpread$m(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$m(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$m(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+  /** Used to stand-in for `undefined` hash values. */
+
+  var _setCacheAdd;
+  var hasRequired_setCacheAdd;
+
+  function require_setCacheAdd () {
+  	if (hasRequired_setCacheAdd) return _setCacheAdd;
+  	hasRequired_setCacheAdd = 1;
+  	var HASH_UNDEFINED = '__lodash_hash_undefined__';
+
+  	/**
+  	 * Adds `value` to the array cache.
+  	 *
+  	 * @private
+  	 * @name add
+  	 * @memberOf SetCache
+  	 * @alias push
+  	 * @param {*} value The value to cache.
+  	 * @returns {Object} Returns the cache instance.
+  	 */
+  	function setCacheAdd(value) {
+  	  this.__data__.set(value, HASH_UNDEFINED);
+  	  return this;
+  	}
+
+  	_setCacheAdd = setCacheAdd;
+  	return _setCacheAdd;
+  }
+
+  /**
+   * Checks if `value` is in the array cache.
+   *
+   * @private
+   * @name has
+   * @memberOf SetCache
+   * @param {*} value The value to search for.
+   * @returns {number} Returns `true` if `value` is found, else `false`.
+   */
+
+  var _setCacheHas;
+  var hasRequired_setCacheHas;
+
+  function require_setCacheHas () {
+  	if (hasRequired_setCacheHas) return _setCacheHas;
+  	hasRequired_setCacheHas = 1;
+  	function setCacheHas(value) {
+  	  return this.__data__.has(value);
+  	}
+
+  	_setCacheHas = setCacheHas;
+  	return _setCacheHas;
+  }
+
+  var _SetCache;
+  var hasRequired_SetCache;
+
+  function require_SetCache () {
+  	if (hasRequired_SetCache) return _SetCache;
+  	hasRequired_SetCache = 1;
+  	var MapCache = require_MapCache(),
+  	    setCacheAdd = require_setCacheAdd(),
+  	    setCacheHas = require_setCacheHas();
+
+  	/**
+  	 *
+  	 * Creates an array cache object to store unique values.
+  	 *
+  	 * @private
+  	 * @constructor
+  	 * @param {Array} [values] The values to cache.
+  	 */
+  	function SetCache(values) {
+  	  var index = -1,
+  	      length = values == null ? 0 : values.length;
+
+  	  this.__data__ = new MapCache;
+  	  while (++index < length) {
+  	    this.add(values[index]);
+  	  }
+  	}
+
+  	// Add methods to `SetCache`.
+  	SetCache.prototype.add = SetCache.prototype.push = setCacheAdd;
+  	SetCache.prototype.has = setCacheHas;
+
+  	_SetCache = SetCache;
+  	return _SetCache;
+  }
+
+  /**
+   * A specialized version of `_.some` for arrays without support for iteratee
+   * shorthands.
+   *
+   * @private
+   * @param {Array} [array] The array to iterate over.
+   * @param {Function} predicate The function invoked per iteration.
+   * @returns {boolean} Returns `true` if any element passes the predicate check,
+   *  else `false`.
+   */
+
+  var _arraySome;
+  var hasRequired_arraySome;
+
+  function require_arraySome () {
+  	if (hasRequired_arraySome) return _arraySome;
+  	hasRequired_arraySome = 1;
+  	function arraySome(array, predicate) {
+  	  var index = -1,
+  	      length = array == null ? 0 : array.length;
+
+  	  while (++index < length) {
+  	    if (predicate(array[index], index, array)) {
+  	      return true;
+  	    }
+  	  }
+  	  return false;
+  	}
+
+  	_arraySome = arraySome;
+  	return _arraySome;
+  }
+
+  /**
+   * Checks if a `cache` value for `key` exists.
+   *
+   * @private
+   * @param {Object} cache The cache to query.
+   * @param {string} key The key of the entry to check.
+   * @returns {boolean} Returns `true` if an entry for `key` exists, else `false`.
+   */
+
+  var _cacheHas;
+  var hasRequired_cacheHas;
+
+  function require_cacheHas () {
+  	if (hasRequired_cacheHas) return _cacheHas;
+  	hasRequired_cacheHas = 1;
+  	function cacheHas(cache, key) {
+  	  return cache.has(key);
+  	}
+
+  	_cacheHas = cacheHas;
+  	return _cacheHas;
+  }
+
+  var _equalArrays;
+  var hasRequired_equalArrays;
+
+  function require_equalArrays () {
+  	if (hasRequired_equalArrays) return _equalArrays;
+  	hasRequired_equalArrays = 1;
+  	var SetCache = require_SetCache(),
+  	    arraySome = require_arraySome(),
+  	    cacheHas = require_cacheHas();
+
+  	/** Used to compose bitmasks for value comparisons. */
+  	var COMPARE_PARTIAL_FLAG = 1,
+  	    COMPARE_UNORDERED_FLAG = 2;
+
+  	/**
+  	 * A specialized version of `baseIsEqualDeep` for arrays with support for
+  	 * partial deep comparisons.
+  	 *
+  	 * @private
+  	 * @param {Array} array The array to compare.
+  	 * @param {Array} other The other array to compare.
+  	 * @param {number} bitmask The bitmask flags. See `baseIsEqual` for more details.
+  	 * @param {Function} customizer The function to customize comparisons.
+  	 * @param {Function} equalFunc The function to determine equivalents of values.
+  	 * @param {Object} stack Tracks traversed `array` and `other` objects.
+  	 * @returns {boolean} Returns `true` if the arrays are equivalent, else `false`.
+  	 */
+  	function equalArrays(array, other, bitmask, customizer, equalFunc, stack) {
+  	  var isPartial = bitmask & COMPARE_PARTIAL_FLAG,
+  	      arrLength = array.length,
+  	      othLength = other.length;
+
+  	  if (arrLength != othLength && !(isPartial && othLength > arrLength)) {
+  	    return false;
+  	  }
+  	  // Check that cyclic values are equal.
+  	  var arrStacked = stack.get(array);
+  	  var othStacked = stack.get(other);
+  	  if (arrStacked && othStacked) {
+  	    return arrStacked == other && othStacked == array;
+  	  }
+  	  var index = -1,
+  	      result = true,
+  	      seen = (bitmask & COMPARE_UNORDERED_FLAG) ? new SetCache : undefined;
+
+  	  stack.set(array, other);
+  	  stack.set(other, array);
+
+  	  // Ignore non-index properties.
+  	  while (++index < arrLength) {
+  	    var arrValue = array[index],
+  	        othValue = other[index];
+
+  	    if (customizer) {
+  	      var compared = isPartial
+  	        ? customizer(othValue, arrValue, index, other, array, stack)
+  	        : customizer(arrValue, othValue, index, array, other, stack);
+  	    }
+  	    if (compared !== undefined) {
+  	      if (compared) {
+  	        continue;
+  	      }
+  	      result = false;
+  	      break;
+  	    }
+  	    // Recursively compare arrays (susceptible to call stack limits).
+  	    if (seen) {
+  	      if (!arraySome(other, function(othValue, othIndex) {
+  	            if (!cacheHas(seen, othIndex) &&
+  	                (arrValue === othValue || equalFunc(arrValue, othValue, bitmask, customizer, stack))) {
+  	              return seen.push(othIndex);
+  	            }
+  	          })) {
+  	        result = false;
+  	        break;
+  	      }
+  	    } else if (!(
+  	          arrValue === othValue ||
+  	            equalFunc(arrValue, othValue, bitmask, customizer, stack)
+  	        )) {
+  	      result = false;
+  	      break;
+  	    }
+  	  }
+  	  stack['delete'](array);
+  	  stack['delete'](other);
+  	  return result;
+  	}
+
+  	_equalArrays = equalArrays;
+  	return _equalArrays;
+  }
+
+  /**
+   * Converts `map` to its key-value pairs.
+   *
+   * @private
+   * @param {Object} map The map to convert.
+   * @returns {Array} Returns the key-value pairs.
+   */
+
+  var _mapToArray;
+  var hasRequired_mapToArray;
+
+  function require_mapToArray () {
+  	if (hasRequired_mapToArray) return _mapToArray;
+  	hasRequired_mapToArray = 1;
+  	function mapToArray(map) {
+  	  var index = -1,
+  	      result = Array(map.size);
+
+  	  map.forEach(function(value, key) {
+  	    result[++index] = [key, value];
+  	  });
+  	  return result;
+  	}
+
+  	_mapToArray = mapToArray;
+  	return _mapToArray;
+  }
+
+  /**
+   * Converts `set` to an array of its values.
+   *
+   * @private
+   * @param {Object} set The set to convert.
+   * @returns {Array} Returns the values.
+   */
+
+  var _setToArray;
+  var hasRequired_setToArray;
+
+  function require_setToArray () {
+  	if (hasRequired_setToArray) return _setToArray;
+  	hasRequired_setToArray = 1;
+  	function setToArray(set) {
+  	  var index = -1,
+  	      result = Array(set.size);
+
+  	  set.forEach(function(value) {
+  	    result[++index] = value;
+  	  });
+  	  return result;
+  	}
+
+  	_setToArray = setToArray;
+  	return _setToArray;
+  }
+
+  var _equalByTag;
+  var hasRequired_equalByTag;
+
+  function require_equalByTag () {
+  	if (hasRequired_equalByTag) return _equalByTag;
+  	hasRequired_equalByTag = 1;
+  	var Symbol = require_Symbol(),
+  	    Uint8Array = require_Uint8Array(),
+  	    eq = requireEq(),
+  	    equalArrays = require_equalArrays(),
+  	    mapToArray = require_mapToArray(),
+  	    setToArray = require_setToArray();
+
+  	/** Used to compose bitmasks for value comparisons. */
+  	var COMPARE_PARTIAL_FLAG = 1,
+  	    COMPARE_UNORDERED_FLAG = 2;
+
+  	/** `Object#toString` result references. */
+  	var boolTag = '[object Boolean]',
+  	    dateTag = '[object Date]',
+  	    errorTag = '[object Error]',
+  	    mapTag = '[object Map]',
+  	    numberTag = '[object Number]',
+  	    regexpTag = '[object RegExp]',
+  	    setTag = '[object Set]',
+  	    stringTag = '[object String]',
+  	    symbolTag = '[object Symbol]';
+
+  	var arrayBufferTag = '[object ArrayBuffer]',
+  	    dataViewTag = '[object DataView]';
+
+  	/** Used to convert symbols to primitives and strings. */
+  	var symbolProto = Symbol ? Symbol.prototype : undefined,
+  	    symbolValueOf = symbolProto ? symbolProto.valueOf : undefined;
+
+  	/**
+  	 * A specialized version of `baseIsEqualDeep` for comparing objects of
+  	 * the same `toStringTag`.
+  	 *
+  	 * **Note:** This function only supports comparing values with tags of
+  	 * `Boolean`, `Date`, `Error`, `Number`, `RegExp`, or `String`.
+  	 *
+  	 * @private
+  	 * @param {Object} object The object to compare.
+  	 * @param {Object} other The other object to compare.
+  	 * @param {string} tag The `toStringTag` of the objects to compare.
+  	 * @param {number} bitmask The bitmask flags. See `baseIsEqual` for more details.
+  	 * @param {Function} customizer The function to customize comparisons.
+  	 * @param {Function} equalFunc The function to determine equivalents of values.
+  	 * @param {Object} stack Tracks traversed `object` and `other` objects.
+  	 * @returns {boolean} Returns `true` if the objects are equivalent, else `false`.
+  	 */
+  	function equalByTag(object, other, tag, bitmask, customizer, equalFunc, stack) {
+  	  switch (tag) {
+  	    case dataViewTag:
+  	      if ((object.byteLength != other.byteLength) ||
+  	          (object.byteOffset != other.byteOffset)) {
+  	        return false;
+  	      }
+  	      object = object.buffer;
+  	      other = other.buffer;
+
+  	    case arrayBufferTag:
+  	      if ((object.byteLength != other.byteLength) ||
+  	          !equalFunc(new Uint8Array(object), new Uint8Array(other))) {
+  	        return false;
+  	      }
+  	      return true;
+
+  	    case boolTag:
+  	    case dateTag:
+  	    case numberTag:
+  	      // Coerce booleans to `1` or `0` and dates to milliseconds.
+  	      // Invalid dates are coerced to `NaN`.
+  	      return eq(+object, +other);
+
+  	    case errorTag:
+  	      return object.name == other.name && object.message == other.message;
+
+  	    case regexpTag:
+  	    case stringTag:
+  	      // Coerce regexes to strings and treat strings, primitives and objects,
+  	      // as equal. See http://www.ecma-international.org/ecma-262/7.0/#sec-regexp.prototype.tostring
+  	      // for more details.
+  	      return object == (other + '');
+
+  	    case mapTag:
+  	      var convert = mapToArray;
+
+  	    case setTag:
+  	      var isPartial = bitmask & COMPARE_PARTIAL_FLAG;
+  	      convert || (convert = setToArray);
+
+  	      if (object.size != other.size && !isPartial) {
+  	        return false;
+  	      }
+  	      // Assume cyclic values are equal.
+  	      var stacked = stack.get(object);
+  	      if (stacked) {
+  	        return stacked == other;
+  	      }
+  	      bitmask |= COMPARE_UNORDERED_FLAG;
+
+  	      // Recursively compare objects (susceptible to call stack limits).
+  	      stack.set(object, other);
+  	      var result = equalArrays(convert(object), convert(other), bitmask, customizer, equalFunc, stack);
+  	      stack['delete'](object);
+  	      return result;
+
+  	    case symbolTag:
+  	      if (symbolValueOf) {
+  	        return symbolValueOf.call(object) == symbolValueOf.call(other);
+  	      }
+  	  }
+  	  return false;
+  	}
+
+  	_equalByTag = equalByTag;
+  	return _equalByTag;
+  }
+
+  var _equalObjects;
+  var hasRequired_equalObjects;
+
+  function require_equalObjects () {
+  	if (hasRequired_equalObjects) return _equalObjects;
+  	hasRequired_equalObjects = 1;
+  	var getAllKeys = require_getAllKeys();
+
+  	/** Used to compose bitmasks for value comparisons. */
+  	var COMPARE_PARTIAL_FLAG = 1;
+
+  	/** Used for built-in method references. */
+  	var objectProto = Object.prototype;
+
+  	/** Used to check objects for own properties. */
+  	var hasOwnProperty = objectProto.hasOwnProperty;
+
+  	/**
+  	 * A specialized version of `baseIsEqualDeep` for objects with support for
+  	 * partial deep comparisons.
+  	 *
+  	 * @private
+  	 * @param {Object} object The object to compare.
+  	 * @param {Object} other The other object to compare.
+  	 * @param {number} bitmask The bitmask flags. See `baseIsEqual` for more details.
+  	 * @param {Function} customizer The function to customize comparisons.
+  	 * @param {Function} equalFunc The function to determine equivalents of values.
+  	 * @param {Object} stack Tracks traversed `object` and `other` objects.
+  	 * @returns {boolean} Returns `true` if the objects are equivalent, else `false`.
+  	 */
+  	function equalObjects(object, other, bitmask, customizer, equalFunc, stack) {
+  	  var isPartial = bitmask & COMPARE_PARTIAL_FLAG,
+  	      objProps = getAllKeys(object),
+  	      objLength = objProps.length,
+  	      othProps = getAllKeys(other),
+  	      othLength = othProps.length;
+
+  	  if (objLength != othLength && !isPartial) {
+  	    return false;
+  	  }
+  	  var index = objLength;
+  	  while (index--) {
+  	    var key = objProps[index];
+  	    if (!(isPartial ? key in other : hasOwnProperty.call(other, key))) {
+  	      return false;
+  	    }
+  	  }
+  	  // Check that cyclic values are equal.
+  	  var objStacked = stack.get(object);
+  	  var othStacked = stack.get(other);
+  	  if (objStacked && othStacked) {
+  	    return objStacked == other && othStacked == object;
+  	  }
+  	  var result = true;
+  	  stack.set(object, other);
+  	  stack.set(other, object);
+
+  	  var skipCtor = isPartial;
+  	  while (++index < objLength) {
+  	    key = objProps[index];
+  	    var objValue = object[key],
+  	        othValue = other[key];
+
+  	    if (customizer) {
+  	      var compared = isPartial
+  	        ? customizer(othValue, objValue, key, other, object, stack)
+  	        : customizer(objValue, othValue, key, object, other, stack);
+  	    }
+  	    // Recursively compare objects (susceptible to call stack limits).
+  	    if (!(compared === undefined
+  	          ? (objValue === othValue || equalFunc(objValue, othValue, bitmask, customizer, stack))
+  	          : compared
+  	        )) {
+  	      result = false;
+  	      break;
+  	    }
+  	    skipCtor || (skipCtor = key == 'constructor');
+  	  }
+  	  if (result && !skipCtor) {
+  	    var objCtor = object.constructor,
+  	        othCtor = other.constructor;
+
+  	    // Non `Object` object instances with different constructors are not equal.
+  	    if (objCtor != othCtor &&
+  	        ('constructor' in object && 'constructor' in other) &&
+  	        !(typeof objCtor == 'function' && objCtor instanceof objCtor &&
+  	          typeof othCtor == 'function' && othCtor instanceof othCtor)) {
+  	      result = false;
+  	    }
+  	  }
+  	  stack['delete'](object);
+  	  stack['delete'](other);
+  	  return result;
+  	}
+
+  	_equalObjects = equalObjects;
+  	return _equalObjects;
+  }
+
+  var _baseIsEqualDeep;
+  var hasRequired_baseIsEqualDeep;
+
+  function require_baseIsEqualDeep () {
+  	if (hasRequired_baseIsEqualDeep) return _baseIsEqualDeep;
+  	hasRequired_baseIsEqualDeep = 1;
+  	var Stack = require_Stack(),
+  	    equalArrays = require_equalArrays(),
+  	    equalByTag = require_equalByTag(),
+  	    equalObjects = require_equalObjects(),
+  	    getTag = require_getTag(),
+  	    isArray = requireIsArray(),
+  	    isBuffer = requireIsBuffer(),
+  	    isTypedArray = requireIsTypedArray();
+
+  	/** Used to compose bitmasks for value comparisons. */
+  	var COMPARE_PARTIAL_FLAG = 1;
+
+  	/** `Object#toString` result references. */
+  	var argsTag = '[object Arguments]',
+  	    arrayTag = '[object Array]',
+  	    objectTag = '[object Object]';
+
+  	/** Used for built-in method references. */
+  	var objectProto = Object.prototype;
+
+  	/** Used to check objects for own properties. */
+  	var hasOwnProperty = objectProto.hasOwnProperty;
+
+  	/**
+  	 * A specialized version of `baseIsEqual` for arrays and objects which performs
+  	 * deep comparisons and tracks traversed objects enabling objects with circular
+  	 * references to be compared.
+  	 *
+  	 * @private
+  	 * @param {Object} object The object to compare.
+  	 * @param {Object} other The other object to compare.
+  	 * @param {number} bitmask The bitmask flags. See `baseIsEqual` for more details.
+  	 * @param {Function} customizer The function to customize comparisons.
+  	 * @param {Function} equalFunc The function to determine equivalents of values.
+  	 * @param {Object} [stack] Tracks traversed `object` and `other` objects.
+  	 * @returns {boolean} Returns `true` if the objects are equivalent, else `false`.
+  	 */
+  	function baseIsEqualDeep(object, other, bitmask, customizer, equalFunc, stack) {
+  	  var objIsArr = isArray(object),
+  	      othIsArr = isArray(other),
+  	      objTag = objIsArr ? arrayTag : getTag(object),
+  	      othTag = othIsArr ? arrayTag : getTag(other);
+
+  	  objTag = objTag == argsTag ? objectTag : objTag;
+  	  othTag = othTag == argsTag ? objectTag : othTag;
+
+  	  var objIsObj = objTag == objectTag,
+  	      othIsObj = othTag == objectTag,
+  	      isSameTag = objTag == othTag;
+
+  	  if (isSameTag && isBuffer(object)) {
+  	    if (!isBuffer(other)) {
+  	      return false;
+  	    }
+  	    objIsArr = true;
+  	    objIsObj = false;
+  	  }
+  	  if (isSameTag && !objIsObj) {
+  	    stack || (stack = new Stack);
+  	    return (objIsArr || isTypedArray(object))
+  	      ? equalArrays(object, other, bitmask, customizer, equalFunc, stack)
+  	      : equalByTag(object, other, objTag, bitmask, customizer, equalFunc, stack);
+  	  }
+  	  if (!(bitmask & COMPARE_PARTIAL_FLAG)) {
+  	    var objIsWrapped = objIsObj && hasOwnProperty.call(object, '__wrapped__'),
+  	        othIsWrapped = othIsObj && hasOwnProperty.call(other, '__wrapped__');
+
+  	    if (objIsWrapped || othIsWrapped) {
+  	      var objUnwrapped = objIsWrapped ? object.value() : object,
+  	          othUnwrapped = othIsWrapped ? other.value() : other;
+
+  	      stack || (stack = new Stack);
+  	      return equalFunc(objUnwrapped, othUnwrapped, bitmask, customizer, stack);
+  	    }
+  	  }
+  	  if (!isSameTag) {
+  	    return false;
+  	  }
+  	  stack || (stack = new Stack);
+  	  return equalObjects(object, other, bitmask, customizer, equalFunc, stack);
+  	}
+
+  	_baseIsEqualDeep = baseIsEqualDeep;
+  	return _baseIsEqualDeep;
+  }
+
+  var _baseIsEqual;
+  var hasRequired_baseIsEqual;
+
+  function require_baseIsEqual () {
+  	if (hasRequired_baseIsEqual) return _baseIsEqual;
+  	hasRequired_baseIsEqual = 1;
+  	var baseIsEqualDeep = require_baseIsEqualDeep(),
+  	    isObjectLike = requireIsObjectLike();
+
+  	/**
+  	 * The base implementation of `_.isEqual` which supports partial comparisons
+  	 * and tracks traversed objects.
+  	 *
+  	 * @private
+  	 * @param {*} value The value to compare.
+  	 * @param {*} other The other value to compare.
+  	 * @param {boolean} bitmask The bitmask flags.
+  	 *  1 - Unordered comparison
+  	 *  2 - Partial comparison
+  	 * @param {Function} [customizer] The function to customize comparisons.
+  	 * @param {Object} [stack] Tracks traversed `value` and `other` objects.
+  	 * @returns {boolean} Returns `true` if the values are equivalent, else `false`.
+  	 */
+  	function baseIsEqual(value, other, bitmask, customizer, stack) {
+  	  if (value === other) {
+  	    return true;
+  	  }
+  	  if (value == null || other == null || (!isObjectLike(value) && !isObjectLike(other))) {
+  	    return value !== value && other !== other;
+  	  }
+  	  return baseIsEqualDeep(value, other, bitmask, customizer, baseIsEqual, stack);
+  	}
+
+  	_baseIsEqual = baseIsEqual;
+  	return _baseIsEqual;
+  }
+
+  var isEqual_1;
+  var hasRequiredIsEqual;
+
+  function requireIsEqual () {
+  	if (hasRequiredIsEqual) return isEqual_1;
+  	hasRequiredIsEqual = 1;
+  	var baseIsEqual = require_baseIsEqual();
+
+  	/**
+  	 * Performs a deep comparison between two values to determine if they are
+  	 * equivalent.
+  	 *
+  	 * **Note:** This method supports comparing arrays, array buffers, booleans,
+  	 * date objects, error objects, maps, numbers, `Object` objects, regexes,
+  	 * sets, strings, symbols, and typed arrays. `Object` objects are compared
+  	 * by their own, not inherited, enumerable properties. Functions and DOM
+  	 * nodes are compared by strict equality, i.e. `===`.
+  	 *
+  	 * @static
+  	 * @memberOf _
+  	 * @since 0.1.0
+  	 * @category Lang
+  	 * @param {*} value The value to compare.
+  	 * @param {*} other The other value to compare.
+  	 * @returns {boolean} Returns `true` if the values are equivalent, else `false`.
+  	 * @example
+  	 *
+  	 * var object = { 'a': 1 };
+  	 * var other = { 'a': 1 };
+  	 *
+  	 * _.isEqual(object, other);
+  	 * // => true
+  	 *
+  	 * object === other;
+  	 * // => false
+  	 */
+  	function isEqual(value, other) {
+  	  return baseIsEqual(value, other);
+  	}
+
+  	isEqual_1 = isEqual;
+  	return isEqual_1;
+  }
+
+  var isEqualExports = requireIsEqual();
+  var isEqual = /*@__PURE__*/getDefaultExportFromCjs(isEqualExports);
+
+  var subscriptions = new WeakMap();
+  var getViewportWidth = function getViewportWidth() {
+    var _a, _b;
+    var rootWidth = typeof document !== 'undefined' ? (_a = document.documentElement) === null || _a === void 0 ? void 0 : _a.clientWidth : 0;
+    var windowWidth = typeof window !== 'undefined' ? window.innerWidth : 0;
+    var bodyWidth = typeof document !== 'undefined' ? (_b = document.body) === null || _b === void 0 ? void 0 : _b.clientWidth : 0;
+    return rootWidth || windowWidth || bodyWidth || 1024;
+  };
+  // Nested CRUD/Form instances share one observer rather than adding a window
+  // listener for every cell editor. The last subscriber releases both hooks.
+  var subscribeViewportWidth = function subscribeViewportWidth(callback) {
+    var _a;
+    callback(getViewportWidth());
+    if (typeof window === 'undefined') return function () {};
+    var target = window;
+    var subscription = subscriptions.get(target);
+    if (!subscription) {
+      var listeners = new Set();
+      var update = function update() {
+        var width = getViewportWidth();
+        listeners.forEach(function (listener) {
+          return listener(width);
+        });
+      };
+      (_a = target.addEventListener) === null || _a === void 0 ? void 0 : _a.call(target, 'resize', update);
+      var root = typeof document !== 'undefined' ? document.documentElement : null;
+      var observer = typeof target.ResizeObserver === 'function' && root ? new target.ResizeObserver(update) : null;
+      observer === null || observer === void 0 ? void 0 : observer.observe(root);
+      subscription = {
+        listeners: listeners,
+        stop: function stop() {
+          var _a;
+          (_a = target.removeEventListener) === null || _a === void 0 ? void 0 : _a.call(target, 'resize', update);
+          observer === null || observer === void 0 ? void 0 : observer.disconnect();
+        }
+      };
+      subscriptions.set(target, subscription);
+    }
+    subscription.listeners.add(callback);
+    return function () {
+      subscription.listeners["delete"](callback);
+      if (!subscription.listeners.size && subscriptions.get(target) === subscription) {
+        subscription.stop();
+        subscriptions["delete"](target);
+      }
+    };
+  };
+
+  function ownKeys$v(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+  function _objectSpread$v(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$v(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$v(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
   var dicRequestStates = new WeakMap();
+  var dicRequestKeys = ['dicUrl', 'dicQuery', 'dicHeaders', 'dicMethod', 'dicFormatter', 'props', 'dataType', 'dicFlag', 'lazy', 'remote', 'parentProp'];
   var getDicRequestState = function getDicRequestState(safe) {
     var state = dicRequestStates.get(safe);
     if (!state) {
       state = {
         active: new Set(),
         sequence: {},
+        revision: {},
         unmounted: false
       };
       dicRequestStates.set(safe, state);
@@ -8276,16 +9366,24 @@
           tableOption: {},
           objectOption: {},
           dicLoading: false,
-          dicError: null
+          dicError: null,
+          componentViewportWidth: getViewportWidth()
         };
       },
       mounted: function mounted() {
-        getDicRequestState(this).unmounted = false;
+        var _this2 = this;
+        var state = getDicRequestState(this);
+        state.unmounted = false;
+        state.stopViewport = subscribeViewportWidth(function (width) {
+          _this2.componentViewportWidth = width;
+        });
         this.init();
       },
       beforeUnmount: function beforeUnmount() {
+        var _a;
         var state = getDicRequestState(this);
         state.unmounted = true;
+        (_a = state.stopViewport) === null || _a === void 0 ? void 0 : _a.call(state);
         state.active.clear();
       },
       computed: {
@@ -8301,10 +9399,10 @@
           return getRowDicRequests(Array.from(this.rowDicColumns.values()), this.data, this.childrenKey);
         },
         isMobile: function isMobile() {
-          return document.body.clientWidth <= 768;
+          return this.componentViewportWidth <= 768;
         },
         resultOption: function resultOption() {
-          return _objectSpread$m(_objectSpread$m({}, this.tableOption), {
+          return _objectSpread$v(_objectSpread$v({}, this.tableOption), {
             column: this.propOption || []
           });
         },
@@ -8321,8 +9419,9 @@
       },
       methods: {
         init: function init(type) {
+          var _this3 = this;
           var globOption = this.deepClone(this.$AVUE["".concat(name, "Option")]);
-          var option = _objectSpread$m(_objectSpread$m({}, globOption), this.option);
+          var option = _objectSpread$v(_objectSpread$v({}, globOption), this.deepClone(this.option));
           this.tableOption = option;
           var componentName = name || (this.$options.name || '').replace(/^avue-/, '') || 'component';
           if (this.$AVUE.optionValidate !== false && option.optionValidate !== false) {
@@ -8331,8 +9430,56 @@
           if (name === 'crud' && typeof this.restoreColumnState === 'function') {
             this.restoreColumnState();
           }
-          this.handleLocalDic();
-          if (type !== false) this.handleLoadDic();
+          var state = getDicRequestState(this);
+          var previous = state.config;
+          var config = {};
+          this.propOption.forEach(function (column) {
+            var request = {};
+            dicRequestKeys.forEach(function (key) {
+              if (column[key] !== undefined) request[key] = column[key];
+            });
+            config[column.prop] = {
+              request: request,
+              local: {
+                dicData: column.dicData,
+                optionData: (option.dicData || {})[column.prop],
+                props: column.props,
+                dataType: column.dataType
+              }
+            };
+          });
+          state.config = this.deepClone(config);
+          if (type !== false || !previous) {
+            this.handleLocalDic();
+            if (type !== false) this.handleLoadDic();
+            return;
+          }
+          var localProps = new Set();
+          var remoteColumns = [];
+          this.propOption.forEach(function (column) {
+            var prop = column.prop;
+            var before = previous[prop] || {};
+            var localChanged = !isEqual(before.local, config[prop].local);
+            var requestChanged = !isEqual(before.request, config[prop].request);
+            if (!localChanged && !requestChanged) return;
+            _this3.invalidateDicRequest("option-dic:".concat(prop), prop);
+            if (localChanged) localProps.add(prop);
+            if (requestChanged && column.dicUrl && !column.parentProp && column.dicFlag !== false && column.lazy !== true && !_this3.rowDicColumns.has(prop)) remoteColumns.push(column);
+          });
+          Object.keys(previous).forEach(function (prop) {
+            if (!config[prop]) _this3.invalidateDicRequest("option-dic:".concat(prop), prop);
+          });
+          if (localProps.size) this.handleLocalDic(localProps);
+          remoteColumns.forEach(function (column) {
+            var revision = state.revision[column.prop];
+            _this3.requestDic({
+              column: column
+            }, "option-dic:".concat(column.prop)).then(function (list) {
+              if (list && !state.unmounted && state.revision[column.prop] === revision) {
+                _this3.DIC[column.prop] = list;
+              }
+            });
+          });
         },
         dicInit: function dicInit(type) {
           if (type === 'cascader') {
@@ -8346,63 +9493,120 @@
           }
         },
         updateDic: function updateDic(prop, list) {
-          var _this2 = this;
+          var _this4 = this;
+          if (this.validatenull(prop)) return this.handleLoadDic();
           var column = this.findObject(this.propOption, prop);
           if (!column) return Promise.resolve(null);
+          // Invalidate every older load source for this column, without dropping
+          // unrelated columns from a pending batch.
+          this.invalidateDicRequest("update:".concat(prop), prop);
+          var revision = getDicRequestState(this).revision[prop];
           var useRowDic = this.rowDicColumns.has(prop);
           var formatter = column.dicFormatter;
-          var callback = function callback(currentList) {
-            var useFormatter = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : true;
-            if (useFormatter && typeof formatter === 'function') {
-              _this2.DIC[prop] = formatter(currentList, _this2.tableForm || _this2.form);
-            } else {
-              _this2.DIC[prop] = currentList;
-            }
+          var isCurrent = function isCurrent() {
+            var state = getDicRequestState(_this4);
+            return !state.unmounted && state.revision[prop] === revision;
+          };
+          var apply = function apply(currentList) {
+            var normalized = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
+            if (!isCurrent()) return;
+            if (!Array.isArray(currentList)) throw new TypeError('Dictionary formatter must return an array');
+            _this4.DIC[prop] = normalized ? currentList : _normalizeDicData(currentList, column.props, column.dataType);
             if (useRowDic) {
               // A pending automatic response must not replace an explicit dictionary.
-              _this2.rowDicOverrides[prop] = _this2.DIC[prop];
+              _this4.rowDicOverrides[prop] = _this4.DIC[prop];
             }
           };
-          if (this.validatenull(list) && this.validatenull(prop)) {
-            return this.handleLoadDic();
-          }
-          if (this.validatenull(list) && !this.validatenull(column.dicUrl)) {
+          if (list === undefined && !this.validatenull(column.dicUrl)) {
             if (useRowDic) {
               return this.handleLoadRowDic();
             }
             return this.requestDic({
               column: column
             }, "update:".concat(prop)).then(function (currentList) {
-              if (currentList) callback(currentList, false);
+              if (currentList) apply(currentList, true);
               return currentList;
             });
           } else {
-            callback(list || []);
-            return Promise.resolve(list || []);
+            var source = list || [];
+            if (!isCurrent()) return Promise.resolve(null);
+            try {
+              var formatted = source.length && typeof formatter === 'function' ? formatter(this.deepClone(source), this.deepClone(this.tableForm || this.form || {})) : source;
+              if (formatted && typeof formatted.then === 'function') {
+                var pending = Promise.resolve(formatted);
+                // A same-tick clear can skip the scheduled request altogether.
+                // Its formatter still needs a rejection observer.
+                pending["catch"](function () {});
+                return this.runDicRequest("update:".concat(prop), function () {
+                  return pending;
+                }, function (result) {
+                  return apply(result);
+                }, isCurrent, prop).then(function (result) {
+                  return result === null ? null : source;
+                });
+              }
+              apply(formatted);
+              return Promise.resolve(source);
+            } catch (error) {
+              if (isCurrent()) this.reportDicError("update:".concat(prop), error, prop);
+              return Promise.resolve(null);
+            }
           }
         },
         handleSetDic: function handleSetDic(list) {
+          var _this5 = this;
           var res = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+          var revisions = arguments.length > 2 ? arguments[2] : undefined;
           Object.keys(res).forEach(function (ele) {
+            if (revisions && (revisions[ele] || 0) !== (getDicRequestState(_this5).revision[ele] || 0)) return;
             list[ele] = res[ele];
           });
         },
-        handleLocalDic: function handleLocalDic() {
-          var _this3 = this;
-          var localDic = loadLocalDic(this.resultOption);
+        handleLocalDic: function handleLocalDic(props) {
+          var _this6 = this;
+          var revisions = _objectSpread$v({}, getDicRequestState(this).revision);
+          var errors = [];
+          var option = _objectSpread$v({}, this.resultOption);
+          if (props) {
+            option.column = option.column.filter(function (column) {
+              return props.has(column.prop);
+            });
+            option.dicData = Object.entries(option.dicData || {}).reduce(function (result, _ref3) {
+              var _ref4 = _slicedToArray(_ref3, 2),
+                prop = _ref4[0],
+                data = _ref4[1];
+              if (props.has(prop)) result[prop] = data;
+              return result;
+            }, {});
+          }
+          var localDic = loadLocalDic(option, function (error, prop) {
+            return errors.push({
+              error: error,
+              prop: prop
+            });
+          });
           this.handleSetDic(this.DIC, localDic.data);
-          return this.runDicRequest('local-dic', function () {
+          return this.runDicRequest(props ? "local-dic:".concat(Array.from(props).sort().join(',')) : 'local-dic', function () {
             return localDic.pending;
           }, function (result) {
-            _this3.handleSetDic(_this3.DIC, result);
+            _this6.handleSetDic(_this6.DIC, result, revisions);
+            _this6.handleDicErrors('local-dic', errors, revisions);
           });
         },
         handleLoadDic: function handleLoadDic() {
-          var _this4 = this;
+          var _this7 = this;
+          var revisions = _objectSpread$v({}, getDicRequestState(this).revision);
+          var errors = [];
           return this.runDicRequest('dic', function () {
-            return loadDic(_this4.resultOption, _this4, _this4.rowDicColumns.size > 0);
+            return loadDic(_this7.resultOption, _this7, _this7.rowDicColumns.size > 0, function (error, prop) {
+              return errors.push({
+                error: error,
+                prop: prop
+              });
+            });
           }, function (result) {
-            _this4.handleSetDic(_this4.DIC, result);
+            _this7.handleSetDic(_this7.DIC, result, revisions);
+            _this7.handleDicErrors('dic', errors, revisions);
           });
         },
         getRowDic: function getRowDic(row, column) {
@@ -8417,8 +9621,10 @@
           return column.parentProp ? cascader : cascader || this.DIC[column.prop];
         },
         handleLoadRowDic: function handleLoadRowDic() {
-          var _this5 = this;
+          var _this8 = this;
           var requests = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : this.rowDicRequests;
+          var revisions = _objectSpread$v({}, getDicRequestState(this).revision);
+          var errors = [];
           // Drop the previous page immediately; late responses are guarded by runDicRequest.
           this.rowDIC = new Map();
           this.rowDicOverrides = {};
@@ -8430,73 +9636,127 @@
               return (empty ? Promise.resolve([]) : sendDic({
                 column: column,
                 value: value,
-                form: _this5.deepClone(request.form),
+                form: _this8.deepClone(request.form),
                 dataType: column.dataType
-              }, _this5)).then(function (data) {
-                return _objectSpread$m(_objectSpread$m({}, request), {}, {
+              }, _this8)).then(function (data) {
+                return _objectSpread$v(_objectSpread$v({}, request), {}, {
                   data: data
                 });
+              })["catch"](function (error) {
+                errors.push({
+                  error: error,
+                  prop: column.prop
+                });
+                return null;
               });
             }));
           }, function (result) {
             var dictionaries = new Map();
-            result.forEach(function (_ref3) {
-              var form = _ref3.form,
-                column = _ref3.column,
-                data = _ref3.data;
+            result.forEach(function (item) {
+              if (!item) return;
+              var form = item.form,
+                column = item.column,
+                data = item.data;
+              if ((revisions[column.prop] || 0) !== (getDicRequestState(_this8).revision[column.prop] || 0)) return;
               if (!dictionaries.has(form)) dictionaries.set(form, {});
               dictionaries.get(form)[column.prop] = data;
             });
-            _this5.rowDIC = dictionaries;
+            _this8.rowDIC = dictionaries;
+            _this8.handleDicErrors('row-dic', errors, revisions);
           });
         },
         handleLoadCascaderDic: function handleLoadCascaderDic() {
-          var _this6 = this;
+          var _this9 = this;
+          var revisions = _objectSpread$v({}, getDicRequestState(this).revision);
+          var errors = [];
           return this.runDicRequest('cascader', function () {
-            return loadCascaderDic(_this6.propOption, _this6);
+            return loadCascaderDic(_this9.propOption, _this9, function (error, prop) {
+              return errors.push({
+                error: error,
+                prop: prop
+              });
+            });
           }, function (result) {
             Object.keys(result).forEach(function (index) {
-              if (!_this6.cascaderDIC[index]) _this6.cascaderDIC[index] = {};
-              _this6.handleSetDic(_this6.cascaderDIC[index], result[index]);
+              if (!_this9.cascaderDIC[index]) _this9.cascaderDIC[index] = {};
+              _this9.handleSetDic(_this9.cascaderDIC[index], result[index], revisions);
             });
+            _this9.handleDicErrors('cascader', errors, revisions);
           });
         },
         requestDic: function requestDic(params) {
-          var _this7 = this;
+          var _this10 = this;
           var requestType = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 'manual';
+          var column = params.column || {};
+          var form = params.form || this.tableForm || this.form || {};
+          var prop = column.prop || params.name;
+          var revision = getDicRequestState(this).revision[prop] || 0;
+          var requestParams = this.deepClone(_objectSpread$v(_objectSpread$v({}, params), {}, {
+            form: form,
+            value: params.value === undefined ? form[column.parentProp || prop] : params.value,
+            dataType: params.dataType === undefined ? column.dataType : params.dataType
+          }));
+          // Capture the form and column configuration before another model update.
           return this.runDicRequest(requestType, function () {
-            return sendDic(params, _this7);
+            return sendDic(requestParams, _this10);
+          }, undefined, function () {
+            return !prop || (getDicRequestState(_this10).revision[prop] || 0) === revision;
+          }, prop);
+        },
+        handleDicErrors: function handleDicErrors(type, errors, revisions) {
+          var _this11 = this;
+          errors.forEach(function (_ref5) {
+            var error = _ref5.error,
+              prop = _ref5.prop;
+            if ((revisions[prop] || 0) !== (getDicRequestState(_this11).revision[prop] || 0)) return;
+            _this11.reportDicError(type, error, prop);
           });
         },
-        runDicRequest: function runDicRequest(requestType, request, apply) {
-          var _this8 = this;
+        reportDicError: function reportDicError(type, error, prop) {
+          this.dicError = error;
+          this.$emit('dic-error', {
+            type: type,
+            error: error,
+            prop: prop
+          });
+        },
+        invalidateDicRequest: function invalidateDicRequest(requestType, prop) {
           var state = getDicRequestState(this);
-          var requestId = (state.sequence[requestType] || 0) + 1;
+          state.sequence[requestType] = (state.sequence[requestType] || 0) + 1;
+          if (prop) state.revision[prop] = (state.revision[prop] || 0) + 1;
+          state.active.forEach(function (token) {
+            if (token.startsWith("".concat(requestType, ":"))) state.active["delete"](token);
+          });
+          if (!state.unmounted) this.dicLoading = state.active.size > 0;
+        },
+        runDicRequest: function runDicRequest(requestType, request, apply, isValid, prop) {
+          var _this12 = this;
+          var state = getDicRequestState(this);
+          if (state.unmounted) return Promise.resolve(null);
+          this.invalidateDicRequest(requestType);
+          var requestId = state.sequence[requestType];
           var token = "".concat(requestType, ":").concat(requestId);
-          state.sequence[requestType] = requestId;
           state.active.add(token);
           this.dicLoading = true;
           this.dicError = null;
           var isCurrent = function isCurrent() {
-            return !state.unmounted && state.sequence[requestType] === requestId;
+            return !state.unmounted && state.sequence[requestType] === requestId && (!isValid || isValid());
           };
-          return Promise.resolve().then(request).then(function (result) {
+          return Promise.resolve().then(function () {
+            return isCurrent() ? request() : null;
+          }).then(function (result) {
             if (!isCurrent()) return null;
             if (apply) apply(result);
             return result;
           })["catch"](function (error) {
             if (isCurrent()) {
-              _this8.dicError = error;
-              _this8.$emit('dic-error', {
-                type: requestType,
-                error: error
-              });
+              _this12.reportDicError(requestType, error, prop);
             }
             return null;
           })["finally"](function () {
             state.active["delete"](token);
             if (!state.unmounted) {
-              _this8.dicLoading = state.active.size > 0;
+              _this12.dicLoading = state.active.size > 0;
             }
           });
         }
@@ -8504,7 +9764,7 @@
     };
   }
 
-  var script$1m = create({
+  var script$1p = create({
     name: "crud__grid",
     inject: ["crud"],
     mixins: [locale],
@@ -8777,11 +10037,11 @@
     }
   });
 
-  var _hoisted_1$X = ["onClick", "onDblclick"];
-  var _hoisted_2$H = {
+  var _hoisted_1$_ = ["onClick", "onDblclick"];
+  var _hoisted_2$K = {
     key: 0
   };
-  function render$1m(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$1p(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_checkbox = vue.resolveComponent("el-checkbox");
     var _component_el_col = vue.resolveComponent("el-col");
     var _component_el_row = vue.resolveComponent("el-row");
@@ -8833,7 +10093,7 @@
                         return _ctx.handleCellDblClick(row, item);
                       }, ["stop"]),
                       key: columnIndex
-                    }, [item.type == 'selection' ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_2$H, [vue.createVNode(_component_el_checkbox, {
+                    }, [item.type == 'selection' ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_2$K, [vue.createVNode(_component_el_checkbox, {
                       value: index,
                       label: index,
                       disabled: _ctx.isDisabled(row, index),
@@ -8870,7 +10130,7 @@
                         }),
                         _: 2 /* DYNAMIC */
                       }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["class", "content"]);
-                    }), 128 /* KEYED_FRAGMENT */))], 64 /* STABLE_FRAGMENT */))], 46 /* CLASS, STYLE, PROPS, NEED_HYDRATION */, _hoisted_1$X);
+                    }), 128 /* KEYED_FRAGMENT */))], 64 /* STABLE_FRAGMENT */))], 46 /* CLASS, STYLE, PROPS, NEED_HYDRATION */, _hoisted_1$_);
                   }), 128 /* KEYED_FRAGMENT */))], 6 /* CLASS, STYLE */)];
                 }),
                 _: 2 /* DYNAMIC */
@@ -8892,10 +10152,10 @@
     }, null, 8 /* PROPS */, ["description"]))], 64 /* STABLE_FRAGMENT */))], 6 /* CLASS, STYLE */);
   }
 
-  script$1m.render = render$1m;
-  script$1m.__file = "packages/element-plus/crud/grid/index.vue";
+  script$1p.render = render$1p;
+  script$1p.__file = "packages/element-plus/crud/grid/index.vue";
 
-  var script$1l = {
+  var script$1o = {
     props: {
       className: String,
       labeClassName: String,
@@ -8929,12 +10189,12 @@
     }
   };
 
-  function render$1l(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$1o(_ctx, _cache, $props, $setup, $data, $options) {
     return null;
   }
 
-  script$1l.render = render$1l;
-  script$1l.__file = "packages/element-plus/crud/grid/item.vue";
+  script$1o.render = render$1o;
+  script$1o.__file = "packages/element-plus/crud/grid/item.vue";
 
   // crud 配置文件
   var config$1 = {
@@ -8953,6 +10213,8 @@
     printBtnIcon: 'el-icon-printer',
     mockBtnIcon: 'el-icon-edit',
     excelBtnIcon: 'el-icon-download',
+    importBtnIcon: 'el-icon-upload',
+    queryViewBtnIcon: 'el-icon-collection',
     delBtnIcon: 'el-icon-delete',
     searchBtnIcon: 'el-icon-search',
     emptyBtnIcon: 'el-icon-delete',
@@ -8972,6 +10234,9 @@
     printBtn: false,
     mockBtn: false,
     excelBtn: false,
+    importBtn: false,
+    dataToolsBtn: true,
+    queryViewBtn: true,
     delBtn: true,
     cellBtn: false,
     dateBtn: false,
@@ -9011,7 +10276,7 @@
     ghostClass: 'avue-crud__ghost'
   };
 
-  var script$1k = create({
+  var script$1n = create({
     name: "crud",
     inject: ["crud"],
     props: {
@@ -9099,7 +10364,7 @@
     }
   });
 
-  function render$1k(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$1n(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_pagination = vue.resolveComponent("el-pagination");
     var _component_el_card = vue.resolveComponent("el-card");
     return _ctx.pageFlag && _ctx.validData(_ctx.crud.tableOption.page, true) ? (vue.openBlock(), vue.createBlock(_component_el_card, {
@@ -9135,8 +10400,8 @@
     }, 8 /* PROPS */, ["shadow", "class"])) : vue.createCommentVNode("v-if", true);
   }
 
-  script$1k.render = render$1k;
-  script$1k.__file = "packages/element-plus/crud/menu/table-page.vue";
+  script$1n.render = render$1n;
+  script$1n.__file = "packages/element-plus/crud/menu/table-page.vue";
 
   var count$1 = 0;
   var calcCascader = function calcCascader() {
@@ -9190,8 +10455,8 @@
           }
         }
       }
-      list.forEach(function (ele, index) {
-        list[index] = detailDataType(ele, dataType);
+      list = list.map(function (ele) {
+        return detailDataType(ele, dataType);
       });
       if (ARRAY_LIST.includes(type) && validatenull(list) && alone) list = [''];
     } else {
@@ -9253,7 +10518,9 @@
         tableForm[ele.prop] = '';
       }
       if (ele.bind) {
-        tableForm = createObj(tableForm, ele.bind);
+        if (getAsVal(tableForm, ele.bind) === undefined) {
+          setAsVal(tableForm, ele.bind, undefined);
+        }
       }
       if (!validatenull(ele.value)) {
         tableForm[ele.prop] = ele.value;
@@ -9281,7 +10548,7 @@
     return placeholder;
   };
 
-  var script$1j = create({
+  var script$1m = create({
     name: "crud__search",
     inject: ["crud"],
     mixins: [locale, slot],
@@ -9467,7 +10734,7 @@
     }
   });
 
-  function render$1j(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$1m(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_button = vue.resolveComponent("el-button");
     var _component_avue_form = vue.resolveComponent("avue-form");
     var _component_el_card = vue.resolveComponent("el-card");
@@ -9533,12 +10800,213 @@
     }, 8 /* PROPS */, ["shadow", "class"])), [[vue.vShow, _ctx.searchShow && _ctx.searchFlag]]) : vue.createCommentVNode("v-if", true);
   }
 
-  script$1j.render = render$1j;
-  script$1j.__file = "packages/element-plus/crud/menu/header-search.vue";
+  script$1m.render = render$1m;
+  script$1m.__file = "packages/element-plus/crud/menu/header-search.vue";
 
-  var script$1i = create({
+  var script$1l = create({
+    name: 'crud-query-views',
+    inject: ['crud'],
+    mixins: [locale],
+    data: function data() {
+      return {
+        name: ''
+      };
+    },
+    computed: {
+      busy: function busy() {
+        return this.crud.queryViewLoading || this.crud.queryViewApplying;
+      },
+      active: function active() {
+        var _this = this;
+        return this.crud.queryViews.find(function (view) {
+          return view.id === _this.crud.activeQueryViewId;
+        });
+      }
+    },
+    watch: {
+      active: {
+        immediate: true,
+        handler: function handler(view) {
+          this.name = view ? view.name : '';
+        }
+      }
+    },
+    methods: {
+      saveNew: function saveNew() {
+        return this.crud.saveQueryView(this.name);
+      },
+      saveCurrent: function saveCurrent() {
+        return this.active && this.crud.saveQueryView(this.name, this.active.id);
+      },
+      rename: function rename() {
+        return this.active && this.crud.renameQueryView(this.active.id, this.name);
+      }
+    }
+  });
+
+  var _hoisted_1$Z = {
+    "class": "avue-query-views"
+  };
+  var _hoisted_2$J = {
+    "class": "avue-query-views__editor"
+  };
+  var _hoisted_3$z = {
+    "class": "avue-query-views__title"
+  };
+  var _hoisted_4$x = {
+    "class": "avue-query-views__actions"
+  };
+  var _hoisted_5$s = {
+    "class": "avue-query-views__actions avue-query-views__actions--footer"
+  };
+  var _hoisted_6$p = {
+    key: 0,
+    "class": "avue-query-views__status",
+    role: "status"
+  };
+  function render$1l(_ctx, _cache, $props, $setup, $data, $options) {
+    var _component_el_button = vue.resolveComponent("el-button");
+    var _component_el_option = vue.resolveComponent("el-option");
+    var _component_el_select = vue.resolveComponent("el-select");
+    var _component_el_input = vue.resolveComponent("el-input");
+    var _component_el_popover = vue.resolveComponent("el-popover");
+    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$Z, [vue.createVNode(_component_el_popover, {
+      placement: "bottom-end",
+      trigger: "click",
+      width: _ctx.crud.isMobile ? 'calc(100vw - 24px)' : 340,
+      "popper-options": {
+        modifiers: [{
+          name: 'preventOverflow',
+          options: {
+            padding: 12
+          }
+        }]
+      },
+      "popper-class": "avue-query-views__popover"
+    }, {
+      reference: vue.withCtx(function () {
+        return [vue.createVNode(_component_el_button, {
+          size: _ctx.crud.size,
+          icon: _ctx.crud.getBtnIcon('queryViewBtn'),
+          circle: "",
+          title: _ctx.t('crud.queryView.title'),
+          "aria-label": _ctx.t('crud.queryView.title')
+        }, null, 8 /* PROPS */, ["size", "icon", "title", "aria-label"])];
+      }),
+      "default": vue.withCtx(function () {
+        return [vue.createElementVNode("div", _hoisted_2$J, [vue.createElementVNode("strong", _hoisted_3$z, vue.toDisplayString(_ctx.t('crud.queryView.title')), 1 /* TEXT */), vue.createVNode(_component_el_select, {
+          "model-value": _ctx.crud.activeQueryViewId || undefined,
+          placeholder: _ctx.t('crud.queryView.select'),
+          "aria-label": _ctx.t('crud.queryView.select'),
+          size: _ctx.crud.size,
+          loading: _ctx.crud.queryViewLoading,
+          disabled: _ctx.busy,
+          "class": "avue-query-views__select",
+          onChange: _ctx.crud.applyQueryView
+        }, {
+          "default": vue.withCtx(function () {
+            return [(vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(_ctx.crud.queryViews, function (view) {
+              return vue.openBlock(), vue.createBlock(_component_el_option, {
+                key: view.id,
+                label: view.name,
+                value: view.id
+              }, null, 8 /* PROPS */, ["label", "value"]);
+            }), 128 /* KEYED_FRAGMENT */))];
+          }),
+          _: 1 /* STABLE */
+        }, 8 /* PROPS */, ["model-value", "placeholder", "aria-label", "size", "loading", "disabled", "onChange"]), vue.createVNode(_component_el_input, {
+          modelValue: _ctx.name,
+          "onUpdate:modelValue": _cache[0] || (_cache[0] = function ($event) {
+            return _ctx.name = $event;
+          }),
+          placeholder: _ctx.t('crud.queryView.name'),
+          "aria-label": _ctx.t('crud.queryView.name'),
+          size: _ctx.crud.size,
+          disabled: _ctx.busy,
+          onKeyup: vue.withKeys(_ctx.saveNew, ["enter"])
+        }, null, 8 /* PROPS */, ["modelValue", "placeholder", "aria-label", "size", "disabled", "onKeyup"]), vue.createElementVNode("div", _hoisted_4$x, [vue.createVNode(_component_el_button, {
+          type: "primary",
+          size: _ctx.crud.size,
+          disabled: _ctx.busy,
+          "class": "avue-query-views__save",
+          onClick: _ctx.saveNew
+        }, {
+          "default": vue.withCtx(function () {
+            return [vue.createTextVNode(vue.toDisplayString(_ctx.t('crud.queryView.saveNew')), 1 /* TEXT */)];
+          }),
+          _: 1 /* STABLE */
+        }, 8 /* PROPS */, ["size", "disabled", "onClick"]), vue.createVNode(_component_el_button, {
+          size: _ctx.crud.size,
+          disabled: _ctx.busy || !_ctx.active,
+          onClick: _ctx.saveCurrent
+        }, {
+          "default": vue.withCtx(function () {
+            return [vue.createTextVNode(vue.toDisplayString(_ctx.t('crud.queryView.update')), 1 /* TEXT */)];
+          }),
+          _: 1 /* STABLE */
+        }, 8 /* PROPS */, ["size", "disabled", "onClick"]), vue.createVNode(_component_el_button, {
+          size: _ctx.crud.size,
+          disabled: _ctx.busy || !_ctx.active,
+          onClick: _ctx.rename
+        }, {
+          "default": vue.withCtx(function () {
+            return [vue.createTextVNode(vue.toDisplayString(_ctx.t('crud.queryView.rename')), 1 /* TEXT */)];
+          }),
+          _: 1 /* STABLE */
+        }, 8 /* PROPS */, ["size", "disabled", "onClick"])]), vue.createElementVNode("div", _hoisted_5$s, [vue.createVNode(_component_el_button, {
+          type: "danger",
+          text: "",
+          size: _ctx.crud.size,
+          disabled: _ctx.busy || !_ctx.active,
+          onClick: _cache[1] || (_cache[1] = function ($event) {
+            return _ctx.crud.removeQueryView(_ctx.active.id);
+          })
+        }, {
+          "default": vue.withCtx(function () {
+            return [vue.createTextVNode(vue.toDisplayString(_ctx.t('crud.queryView.remove')), 1 /* TEXT */)];
+          }),
+          _: 1 /* STABLE */
+        }, 8 /* PROPS */, ["size", "disabled"]), vue.createVNode(_component_el_button, {
+          text: "",
+          size: _ctx.crud.size,
+          disabled: _ctx.busy,
+          onClick: _cache[2] || (_cache[2] = function ($event) {
+            return _ctx.crud.resetQueryView();
+          })
+        }, {
+          "default": vue.withCtx(function () {
+            return [vue.createTextVNode(vue.toDisplayString(_ctx.t('crud.queryView.reset')), 1 /* TEXT */)];
+          }),
+          _: 1 /* STABLE */
+        }, 8 /* PROPS */, ["size", "disabled"])]), _ctx.crud.queryViewError ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_6$p, [vue.createTextVNode(vue.toDisplayString(_ctx.t("crud.queryView.".concat(_ctx.crud.queryViewError))) + " ", 1 /* TEXT */), ['loadFailed', 'invalidCache', 'storageUnavailable'].includes(_ctx.crud.queryViewError) ? (vue.openBlock(), vue.createBlock(_component_el_button, {
+          key: 0,
+          link: "",
+          disabled: _ctx.busy,
+          onClick: _cache[3] || (_cache[3] = function ($event) {
+            return _ctx.crud.reloadQueryViews();
+          })
+        }, {
+          "default": vue.withCtx(function () {
+            return [vue.createTextVNode(vue.toDisplayString(_ctx.t('crud.queryView.retry')), 1 /* TEXT */)];
+          }),
+          _: 1 /* STABLE */
+        }, 8 /* PROPS */, ["disabled"])) : vue.createCommentVNode("v-if", true)])) : vue.createCommentVNode("v-if", true)])];
+      }),
+      _: 1 /* STABLE */
+    }, 8 /* PROPS */, ["width"])]);
+  }
+
+  script$1l.render = render$1l;
+  script$1l.__file = "packages/element-plus/crud/menu/query-views.vue";
+
+  function ownKeys$u(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+  function _objectSpread$u(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$u(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$u(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+  var script$1k = create({
     name: "crud",
     mixins: [locale],
+    components: {
+      queryViews: script$1l
+    },
     directives: {
       permission: permission
     },
@@ -9547,6 +11015,7 @@
       return {
         dateCreate: false,
         printLoading: false,
+        printInstance: null,
         shortcuts: [{
           text: this.t('date.t'),
           value: new Date()
@@ -9580,6 +11049,10 @@
         }
       }
     },
+    beforeUnmount: function beforeUnmount() {
+      var _this$printInstance;
+      (_this$printInstance = this.printInstance) === null || _this$printInstance === void 0 || _this$printInstance.close();
+    },
     methods: {
       //日期组件回调
       dateChange: function dateChange(val) {
@@ -9597,20 +11070,36 @@
         this.crud.$refs.dialogExcel.handleShow();
       },
       rowPrint: function rowPrint() {
-        var _this = this;
+        var _this$printInstance2,
+          _this = this;
         if (this.printLoading) return;
+        (_this$printInstance2 = this.printInstance) === null || _this$printInstance2 === void 0 || _this$printInstance2.close();
         this.printLoading = true;
+        var printOptions = this.crud.tableOption.printOptions || {};
         try {
-          this.$Print(this.crud.$refs.table, {
+          var instance = this.$Print(this.crud.$refs.table, _objectSpread$u(_objectSpread$u({
             title: this.crud.tableOption.title,
-            hiddenColumnLabels: [this.crud.tableOption.menuTitle || this.t('crud.menu')],
+            hiddenColumnLabels: [this.crud.tableOption.menuTitle || this.t('crud.menu')]
+          }, printOptions), {}, {
             onReady: function onReady() {
+              var _printOptions$onReady;
               _this.printLoading = false;
+              (_printOptions$onReady = printOptions.onReady) === null || _printOptions$onReady === void 0 || _printOptions$onReady.call(printOptions);
             },
-            onError: function onError() {
+            onError: function onError(error) {
+              var _printOptions$onError;
               _this.printLoading = false;
+              (_printOptions$onError = printOptions.onError) === null || _printOptions$onError === void 0 || _printOptions$onError.call(printOptions, error);
+            },
+            onClose: function onClose() {
+              var _printOptions$onClose;
+              _this.printLoading = false;
+              _this.printInstance = null;
+              (_printOptions$onClose = printOptions.onClose) === null || _printOptions$onClose === void 0 || _printOptions$onClose.call(printOptions);
             }
-          });
+          }));
+          this.printInstance = instance && instance.state !== 'closed' ? vue.markRaw(instance) : null;
+          return instance;
         } catch (_unused) {
           this.printLoading = false;
         }
@@ -9618,13 +11107,16 @@
     }
   });
 
-  function render$1i(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$1k(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_button = vue.resolveComponent("el-button");
     var _component_avue_date = vue.resolveComponent("avue-date");
     var _component_el_tooltip = vue.resolveComponent("el-tooltip");
+    var _component_query_views = vue.resolveComponent("query-views");
     var _directive_permission = vue.resolveDirective("permission");
     return vue.openBlock(), vue.createElementBlock("div", {
-      "class": vue.normalizeClass(_ctx.b('header'))
+      "class": vue.normalizeClass([_ctx.b('header'), {
+        'avue-crud__header--data-operations': _ctx.crud.queryViewEnabled || _ctx.crud.tableOption.importBtn
+      }])
     }, [_ctx.validData(_ctx.crud.tableOption.menuLeft, true) ? (vue.openBlock(), vue.createElementBlock("div", {
       key: 0,
       "class": vue.normalizeClass(_ctx.b('left'))
@@ -9675,8 +11167,23 @@
       size: _ctx.crud.size
     }, null, 8 /* PROPS */, ["onChange", "shortcuts", "size"])) : vue.createCommentVNode("v-if", true), vue.renderSlot(_ctx.$slots, "menu-right", {
       size: _ctx.crud.size
-    }), _ctx.validData(_ctx.crud.tableOption.excelBtn, _ctx.config.excelBtn) ? (vue.openBlock(), vue.createBlock(_component_el_tooltip, {
+    }), _ctx.validData(_ctx.crud.tableOption.importBtn, _ctx.config.importBtn) ? (vue.openBlock(), vue.createBlock(_component_el_tooltip, {
       key: 1,
+      content: _ctx.t('crud.import.title'),
+      placement: "top"
+    }, {
+      "default": vue.withCtx(function () {
+        return [vue.withDirectives(vue.createVNode(_component_el_button, {
+          icon: _ctx.crud.getBtnIcon('importBtn'),
+          "aria-label": _ctx.t('crud.import.title'),
+          circle: "",
+          size: _ctx.crud.size,
+          onClick: _ctx.crud.rowImport
+        }, null, 8 /* PROPS */, ["icon", "aria-label", "size", "onClick"]), [[_directive_permission, _ctx.crud.getPermission('importBtn')]])];
+      }),
+      _: 1 /* STABLE */
+    }, 8 /* PROPS */, ["content"])) : vue.createCommentVNode("v-if", true), _ctx.validData(_ctx.crud.tableOption.excelBtn, _ctx.config.excelBtn) ? (vue.openBlock(), vue.createBlock(_component_el_tooltip, {
+      key: 2,
       content: _ctx.t('crud.excelBtn'),
       placement: "top"
     }, {
@@ -9691,7 +11198,7 @@
       }),
       _: 1 /* STABLE */
     }, 8 /* PROPS */, ["content"])) : vue.createCommentVNode("v-if", true), _ctx.validData(_ctx.crud.tableOption.printBtn, _ctx.config.printBtn) ? (vue.openBlock(), vue.createBlock(_component_el_tooltip, {
-      key: 2,
+      key: 3,
       content: _ctx.t('crud.printBtn'),
       placement: "top"
     }, {
@@ -9707,7 +11214,7 @@
       }),
       _: 1 /* STABLE */
     }, 8 /* PROPS */, ["content"])) : vue.createCommentVNode("v-if", true), _ctx.validData(_ctx.crud.tableOption.refreshBtn, _ctx.config.refreshBtn) ? (vue.openBlock(), vue.createBlock(_component_el_tooltip, {
-      key: 3,
+      key: 4,
       content: _ctx.t('crud.refreshBtn'),
       placement: "top"
     }, {
@@ -9722,7 +11229,7 @@
       }),
       _: 1 /* STABLE */
     }, 8 /* PROPS */, ["content"])) : vue.createCommentVNode("v-if", true), _ctx.validData(_ctx.crud.tableOption.columnBtn, _ctx.config.columnBtn) ? (vue.openBlock(), vue.createBlock(_component_el_tooltip, {
-      key: 4,
+      key: 5,
       content: _ctx.t('crud.columnBtn'),
       placement: "top"
     }, {
@@ -9739,7 +11246,7 @@
       }),
       _: 1 /* STABLE */
     }, 8 /* PROPS */, ["content"])) : vue.createCommentVNode("v-if", true), (_ctx.crud.$refs.headerSearch || {}).searchFlag && _ctx.validData(_ctx.crud.tableOption.searchShowBtn, true) ? (vue.openBlock(), vue.createBlock(_component_el_tooltip, {
-      key: 5,
+      key: 6,
       content: _ctx.t('crud.searchBtn'),
       placement: "top"
     }, {
@@ -9757,7 +11264,7 @@
       }),
       _: 1 /* STABLE */
     }, 8 /* PROPS */, ["content"])) : vue.createCommentVNode("v-if", true), _ctx.validData(_ctx.crud.tableOption.filterBtn, _ctx.config.filterBtn) ? (vue.openBlock(), vue.createBlock(_component_el_tooltip, {
-      key: 6,
+      key: 7,
       content: _ctx.t('crud.filterBtn'),
       placement: "top"
     }, {
@@ -9774,7 +11281,7 @@
       }),
       _: 1 /* STABLE */
     }, 8 /* PROPS */, ["content"])) : vue.createCommentVNode("v-if", true), _ctx.validData(_ctx.crud.tableOption.gridBtn, _ctx.config.gridBtn) ? (vue.openBlock(), vue.createBlock(_component_el_tooltip, {
-      key: 7,
+      key: 8,
       content: _ctx.t('crud.gridBtn'),
       placement: "top"
     }, {
@@ -9791,13 +11298,15 @@
         }, null, 8 /* PROPS */, ["icon", "class", "type", "size"]), [[_directive_permission, _ctx.crud.getPermission('gridBtn')]])];
       }),
       _: 1 /* STABLE */
-    }, 8 /* PROPS */, ["content"])) : vue.createCommentVNode("v-if", true)], 2 /* CLASS */)) : vue.createCommentVNode("v-if", true)], 2 /* CLASS */);
+    }, 8 /* PROPS */, ["content"])) : vue.createCommentVNode("v-if", true), _ctx.crud.queryViewEnabled ? vue.withDirectives((vue.openBlock(), vue.createBlock(_component_query_views, {
+      key: 9
+    }, null, 512 /* NEED_PATCH */)), [[_directive_permission, _ctx.crud.getPermission('queryViewBtn')]]) : vue.createCommentVNode("v-if", true)], 2 /* CLASS */)) : vue.createCommentVNode("v-if", true)], 2 /* CLASS */);
   }
 
-  script$1i.render = render$1i;
-  script$1i.__file = "packages/element-plus/crud/menu/header-menu.vue";
+  script$1k.render = render$1k;
+  script$1k.__file = "packages/element-plus/crud/menu/header-menu.vue";
 
-  var script$1h = create({
+  var script$1j = create({
     name: "crud",
     mixins: [locale],
     inject: ["crud"],
@@ -9946,29 +11455,29 @@
     }
   });
 
-  var _hoisted_1$W = {
+  var _hoisted_1$Y = {
     "class": "avue-crud__column-panel"
   };
-  var _hoisted_2$G = {
+  var _hoisted_2$I = {
     "class": "avue-crud__column-panel__header"
   };
-  var _hoisted_3$v = {
+  var _hoisted_3$y = {
     ref: "list",
     "class": "avue-crud__column-panel__list"
   };
-  var _hoisted_4$t = {
+  var _hoisted_4$w = {
     "class": "avue-crud__column-panel__label"
   };
-  var _hoisted_5$p = {
+  var _hoisted_5$r = {
     "class": "avue-crud__column-panel__actions"
   };
-  var _hoisted_6$m = {
+  var _hoisted_6$o = {
     "class": "avue-crud__column-panel__footer"
   };
-  var _hoisted_7$j = {
+  var _hoisted_7$k = {
     "class": "avue-crud__column-panel__footer-actions"
   };
-  function render$1h(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$1j(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_checkbox = vue.resolveComponent("el-checkbox");
     var _component_el_button = vue.resolveComponent("el-button");
     var _component_el_tooltip = vue.resolveComponent("el-tooltip");
@@ -9987,7 +11496,7 @@
       onHide: _ctx.handleHide
     }, {
       "default": vue.withCtx(function () {
-        return [vue.createElementVNode("div", _hoisted_1$W, [vue.createElementVNode("div", _hoisted_2$G, [vue.createVNode(_component_el_checkbox, {
+        return [vue.createElementVNode("div", _hoisted_1$Y, [vue.createElementVNode("div", _hoisted_2$I, [vue.createVNode(_component_el_checkbox, {
           "model-value": _ctx.isAllVisible,
           indeterminate: _ctx.isIndeterminate,
           onChange: _ctx.handleCheckAll
@@ -9996,7 +11505,7 @@
             return [vue.createTextVNode(vue.toDisplayString(_ctx.t("crud.column.all")), 1 /* TEXT */)];
           }),
           _: 1 /* STABLE */
-        }, 8 /* PROPS */, ["model-value", "indeterminate", "onChange"])]), vue.createElementVNode("div", _hoisted_3$v, [(vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(_ctx.data, function (column) {
+        }, 8 /* PROPS */, ["model-value", "indeterminate", "onChange"])]), vue.createElementVNode("div", _hoisted_3$y, [(vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(_ctx.data, function (column) {
           return vue.openBlock(), vue.createElementBlock("div", {
             key: column.prop,
             "class": "avue-crud__column-panel__item"
@@ -10009,7 +11518,7 @@
           }, null, 8 /* PROPS */, ["model-value", "aria-label", "onChange"]), _cache[1] || (_cache[1] = vue.createElementVNode("span", {
             "class": "avue-crud__column-panel__drag",
             "aria-hidden": "true"
-          }, "⠿", -1 /* HOISTED */)), vue.createElementVNode("span", _hoisted_4$t, vue.toDisplayString(column.label), 1 /* TEXT */), vue.createElementVNode("div", _hoisted_5$p, [vue.createVNode(_component_el_tooltip, {
+          }, "⠿", -1 /* HOISTED */)), vue.createElementVNode("span", _hoisted_4$w, vue.toDisplayString(column.label), 1 /* TEXT */), vue.createElementVNode("div", _hoisted_5$r, [vue.createVNode(_component_el_tooltip, {
             content: _ctx.t('crud.column.fixedLeft'),
             placement: "top"
           }, {
@@ -10086,7 +11595,7 @@
             }),
             _: 2 /* DYNAMIC */
           }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["content"])])]);
-        }), 128 /* KEYED_FRAGMENT */))], 512 /* NEED_PATCH */), vue.createElementVNode("div", _hoisted_6$m, [vue.createVNode(_component_el_button, {
+        }), 128 /* KEYED_FRAGMENT */))], 512 /* NEED_PATCH */), vue.createElementVNode("div", _hoisted_6$o, [vue.createVNode(_component_el_button, {
           text: "",
           disabled: !_ctx.crud.columnStateEnabled,
           onClick: _ctx.handleReset
@@ -10095,7 +11604,7 @@
             return [vue.createTextVNode(vue.toDisplayString(_ctx.t("crud.column.restore")), 1 /* TEXT */)];
           }),
           _: 1 /* STABLE */
-        }, 8 /* PROPS */, ["disabled", "onClick"]), vue.createElementVNode("span", _hoisted_7$j, [vue.createVNode(_component_el_button, {
+        }, 8 /* PROPS */, ["disabled", "onClick"]), vue.createElementVNode("span", _hoisted_7$k, [vue.createVNode(_component_el_button, {
           text: "",
           onClick: _ctx.handleCancel
         }, {
@@ -10118,10 +11627,10 @@
     }, 8 /* PROPS */, ["visible", "virtual-ref", "width", "onHide"])) : vue.createCommentVNode("v-if", true);
   }
 
-  script$1h.render = render$1h;
-  script$1h.__file = "packages/element-plus/crud/dialog/dialog-column.vue";
+  script$1j.render = render$1j;
+  script$1j.__file = "packages/element-plus/crud/dialog/dialog-column.vue";
 
-  var script$1g = create({
+  var script$1i = create({
     name: "crud",
     mixins: [locale],
     inject: ["crud"],
@@ -10207,10 +11716,10 @@
     }
   });
 
-  var _hoisted_1$V = {
+  var _hoisted_1$X = {
     "class": "avue-dialog__footer"
   };
-  function render$1g(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$1i(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_button = vue.resolveComponent("el-button");
     var _component_el_button_group = vue.resolveComponent("el-button-group");
     var _component_el_col = vue.resolveComponent("el-col");
@@ -10328,7 +11837,7 @@
             }), 128 /* KEYED_FRAGMENT */))];
           }),
           _: 1 /* STABLE */
-        }), vue.createElementVNode("span", _hoisted_1$V, [vue.createVNode(_component_el_button, {
+        }), vue.createElementVNode("span", _hoisted_1$X, [vue.createVNode(_component_el_button, {
           type: "primary",
           size: _ctx.crud.size,
           onClick: _ctx.handleSubmit
@@ -10353,10 +11862,31 @@
     }, 8 /* PROPS */, ["class", "append-to-body", "title", "size", "modelValue"])) : vue.createCommentVNode("v-if", true);
   }
 
-  script$1g.render = render$1g;
-  script$1g.__file = "packages/element-plus/crud/dialog/dialog-filter.vue";
+  script$1i.render = render$1i;
+  script$1i.__file = "packages/element-plus/crud/dialog/dialog-filter.vue";
 
-  var script$1f = create({
+  // Props, the editable model and emitted payloads must not share mutable values.
+  var cloneModel = function cloneModel(value) {
+    return cloneDeep(vue.toRaw(value));
+  };
+  var isModelEqual = function isModelEqual(left, right) {
+    return isEqual(left, right);
+  };
+  // Form has historically merged root fields. Preserve omitted fields and keep
+  // unchanged nested references stable so an echoed v-model does not retrigger it.
+  var syncModel = function syncModel(target) {
+    var source = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+    var changed = false;
+    Object.keys(source || {}).forEach(function (prop) {
+      if (!Object.prototype.hasOwnProperty.call(target, prop) || !isModelEqual(target[prop], source[prop])) {
+        target[prop] = cloneModel(source[prop]);
+        changed = true;
+      }
+    });
+    return changed;
+  };
+
+  var script$1h = create({
     name: "crud",
     mixins: [locale],
     emits: ["update:modelValue", "change"],
@@ -10480,6 +12010,9 @@
       getSlotName: function getSlotName(item) {
         return item.replace("-form", "");
       },
+      handleModelValue: function handleModelValue(value) {
+        this.crud.handleFormModelValue(value);
+      },
       handleChange: function handleChange() {
         this.crud.setVal();
       },
@@ -10511,11 +12044,11 @@
       },
       // 保存
       rowSave: function rowSave(hide) {
-        this.crud.$emit("row-save", filterParams(this.crud.tableForm, ["$"]), this.closeDialog, hide);
+        this.crud.$emit("row-save", cloneModel(filterParams(this.crud.tableForm, ["$"])), this.closeDialog, hide);
       },
       // 更新
       rowUpdate: function rowUpdate(hide) {
-        this.crud.$emit("row-update", filterParams(this.crud.tableForm, ["$"]), this.crud.tableIndex, this.closeDialog, hide);
+        this.crud.$emit("row-update", cloneModel(filterParams(this.crud.tableForm, ["$"])), this.crud.tableIndex, this.closeDialog, hide);
       },
       closeDialog: function closeDialog(row, index) {
         var _this3 = this;
@@ -10556,7 +12089,7 @@
           done && done();
           _this4.crud.tableIndex = -1;
           _this4.crud.tableForm = {};
-          _this4.crud.setVal();
+          _this4.crud.setVal(true);
           _this4.boxVisible = false;
         };
         if (typeof this.crud.beforeClose === "function") {
@@ -10592,10 +12125,10 @@
     }
   });
 
-  var _hoisted_1$U = {
+  var _hoisted_1$W = {
     "class": "el-dialog__title"
   };
-  function render$1f(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$1h(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_icon = vue.resolveComponent("el-icon");
     var _component_avue_form = vue.resolveComponent("avue-form");
     var _component_el_button = vue.resolveComponent("el-button");
@@ -10616,7 +12149,7 @@
       "body-class": _ctx.crud.tableOption.bodyClass,
       "footer-class": _ctx.crud.tableOption.footerClass,
       modelValue: _ctx.boxVisible,
-      "onUpdate:modelValue": _cache[2] || (_cache[2] = function ($event) {
+      "onUpdate:modelValue": _cache[1] || (_cache[1] = function ($event) {
         return _ctx.boxVisible = $event;
       })
     }, _ctx.params, {
@@ -10625,7 +12158,7 @@
       header: vue.withCtx(function () {
         return [vue.createElementVNode("div", {
           "class": vue.normalizeClass(_ctx.b('dialog__header'))
-        }, [vue.createElementVNode("span", _hoisted_1$U, vue.toDisplayString(_ctx.dialogTitle), 1 /* TEXT */), vue.createElementVNode("div", {
+        }, [vue.createElementVNode("span", _hoisted_1$W, vue.toDisplayString(_ctx.dialogTitle), 1 /* TEXT */), vue.createElementVNode("div", {
           "class": vue.normalizeClass(_ctx.b('dialog__menu'))
         }, [vue.createVNode(_component_el_icon, {
           "class": "el-dialog__close",
@@ -10639,12 +12172,10 @@
       }),
       "default": vue.withCtx(function () {
         return [vue.withDirectives((vue.openBlock(), vue.createBlock(_component_avue_form, vue.mergeProps({
-          modelValue: _ctx.crud.tableForm,
-          "onUpdate:modelValue": _cache[0] || (_cache[0] = function ($event) {
-            return _ctx.crud.tableForm = $event;
-          }),
+          "model-value": _ctx.crud.tableForm,
+          "onUpdate:modelValue": _ctx.handleModelValue,
           status: _ctx.disabled,
-          "onUpdate:status": _cache[1] || (_cache[1] = function ($event) {
+          "onUpdate:status": _cache[0] || (_cache[0] = function ($event) {
             return _ctx.disabled = $event;
           }),
           ref: "tableForm",
@@ -10670,7 +12201,7 @@
               }))))];
             })
           };
-        })]), 1040 /* FULL_PROPS, DYNAMIC_SLOTS */, ["modelValue", "status", "onChange", "onSubmit", "onResetChange", "onTabClick", "onError", "element-loading-text", "element-loading-spinner", "element-loading-svg", "element-loading-background", "option"])), [[_directive_loading, _ctx.loading]]), vue.createElementVNode("span", {
+        })]), 1040 /* FULL_PROPS, DYNAMIC_SLOTS */, ["model-value", "onUpdate:modelValue", "status", "onChange", "onSubmit", "onResetChange", "onTabClick", "onError", "element-loading-text", "element-loading-spinner", "element-loading-svg", "element-loading-background", "option"])), [[_directive_loading, _ctx.loading]]), vue.createElementVNode("span", {
           "class": vue.normalizeClass(["avue-dialog__footer", 'avue-dialog__footer--' + _ctx.dialogMenuPosition])
         }, [vue.renderSlot(_ctx.$slots, "menu-form-before", vue.normalizeProps(vue.guardReactiveProps(_ctx.menuParams()))), _ctx.validData(_ctx.option.mockBtn, false) && !_ctx.isView ? (vue.openBlock(), vue.createBlock(_component_el_button, {
           key: 0,
@@ -10713,8 +12244,8 @@
     }, 16 /* FULL_PROPS */, ["draggable", "class", "append-to-body", "top", "title", "close-on-press-escape", "close-on-click-modal", "modal", "modal-penetrable", "show-close", "header-class", "body-class", "footer-class", "modelValue", "before-close"])) : vue.createCommentVNode("v-if", true);
   }
 
-  script$1f.render = render$1f;
-  script$1f.__file = "packages/element-plus/crud/dialog/dialog-form.vue";
+  script$1h.render = render$1h;
+  script$1h.__file = "packages/element-plus/crud/dialog/dialog-form.vue";
 
   var dayjs_min$1 = {exports: {}};
 
@@ -10756,8 +12287,8 @@
               result = result.split(separator || DIC_SPLIT);
             }
           }
-          result.forEach(function (ele, index) {
-            result[index] = detailDataType(ele, column.dataType);
+          result = result.map(function (ele) {
+            return detailDataType(ele, column.dataType);
           });
         } else {
           result = detailDataType(result, column.dataType);
@@ -10808,7 +12339,7 @@
     return result;
   };
 
-  var script$1e = {
+  var script$1g = {
     name: 'crud',
     mixins: [locale],
     inject: ['crud'],
@@ -10935,7 +12466,8 @@
           var count = [];
           list.forEach(function (ele, index) {
             var children = ele.children;
-            if (children && !Array.isArray(children)) delete ele.children;else if (ele.showColumn === false || ele.excel === false) count.push(index);else {
+            if (children && !Array.isArray(children)) delete ele.children;
+            if (ele.showColumn === false || ele.excel === false) count.push(index);else {
               ele.prop = ele.prop || uuid();
               prop.push(ele.prop);
               if (ele.children) _findProp(children);
@@ -10956,16 +12488,15 @@
         if (this.form.params.includes('headers')) {
           var _findProp2 = function findProp() {
             var list = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
-            list.forEach(function (ele, index) {
-              if (!props.includes(ele.prop)) {
-                list.splice(index, 1);
-              } else if (ele.children) {
-                _findProp2(ele.children);
+            return list.filter(function (ele) {
+              if (Array.isArray(ele.children)) {
+                ele.children = _findProp2(ele.children);
+                return ele.children.length > 0;
               }
+              return props.includes(ele.prop);
             });
           };
-          _findProp2(columns);
-          return columns;
+          return _findProp2(columns);
         } else {
           var result = [];
           var _findProp3 = function findProp() {
@@ -10985,17 +12516,17 @@
     }
   };
 
-  var _hoisted_1$T = {
+  var _hoisted_1$V = {
     key: 0
   };
-  var _hoisted_2$F = {
+  var _hoisted_2$H = {
     "class": "avue-dialog__footer"
   };
-  function render$1e(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$1g(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_avue_form = vue.resolveComponent("avue-form");
     var _component_el_button = vue.resolveComponent("el-button");
     var _component_el_dialog = vue.resolveComponent("el-dialog");
-    return $data.box ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_1$T, [_cache[3] || (_cache[3] = vue.createTextVNode("  ")), vue.createVNode(_component_el_dialog, {
+    return $data.box ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_1$V, [_cache[3] || (_cache[3] = vue.createTextVNode("  ")), vue.createVNode(_component_el_dialog, {
       title: _ctx.t('crud.excelBtn'),
       "lock-scroll": "",
       "append-to-body": _ctx.$AVUE.appendToBody,
@@ -11014,7 +12545,7 @@
             return $data.form = $event;
           }),
           option: $data.option
-        }, null, 8 /* PROPS */, ["modelValue", "option"]), vue.createElementVNode("span", _hoisted_2$F, [vue.createVNode(_component_el_button, {
+        }, null, 8 /* PROPS */, ["modelValue", "option"]), vue.createElementVNode("span", _hoisted_2$H, [vue.createVNode(_component_el_button, {
           type: "primary",
           size: $options.crud.size,
           onClick: $options.handleSubmit
@@ -11039,8 +12570,3920 @@
     }, 8 /* PROPS */, ["title", "append-to-body", "modelValue", "width"])])) : vue.createCommentVNode("v-if", true);
   }
 
-  script$1e.render = render$1e;
-  script$1e.__file = "packages/element-plus/crud/dialog/dialog-excel.vue";
+  script$1g.render = render$1g;
+  script$1g.__file = "packages/element-plus/crud/dialog/dialog-excel.vue";
+
+  function _extends() {
+    _extends = Object.assign ? Object.assign.bind() : function (target) {
+      for (var i = 1; i < arguments.length; i++) {
+        var source = arguments[i];
+
+        for (var key in source) {
+          if (Object.prototype.hasOwnProperty.call(source, key)) {
+            target[key] = source[key];
+          }
+        }
+      }
+
+      return target;
+    };
+    return _extends.apply(this, arguments);
+  }
+
+  function _inheritsLoose(subClass, superClass) {
+    subClass.prototype = Object.create(superClass.prototype);
+    subClass.prototype.constructor = subClass;
+
+    _setPrototypeOf$1(subClass, superClass);
+  }
+
+  function _getPrototypeOf$1(o) {
+    _getPrototypeOf$1 = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf(o) {
+      return o.__proto__ || Object.getPrototypeOf(o);
+    };
+    return _getPrototypeOf$1(o);
+  }
+
+  function _setPrototypeOf$1(o, p) {
+    _setPrototypeOf$1 = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf(o, p) {
+      o.__proto__ = p;
+      return o;
+    };
+    return _setPrototypeOf$1(o, p);
+  }
+
+  function _isNativeReflectConstruct$3() {
+    if (typeof Reflect === "undefined" || !Reflect.construct) return false;
+    if (Reflect.construct.sham) return false;
+    if (typeof Proxy === "function") return true;
+
+    try {
+      Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {}));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function _construct$1(Parent, args, Class) {
+    if (_isNativeReflectConstruct$3()) {
+      _construct$1 = Reflect.construct.bind();
+    } else {
+      _construct$1 = function _construct(Parent, args, Class) {
+        var a = [null];
+        a.push.apply(a, args);
+        var Constructor = Function.bind.apply(Parent, a);
+        var instance = new Constructor();
+        if (Class) _setPrototypeOf$1(instance, Class.prototype);
+        return instance;
+      };
+    }
+
+    return _construct$1.apply(null, arguments);
+  }
+
+  function _isNativeFunction$1(fn) {
+    return Function.toString.call(fn).indexOf("[native code]") !== -1;
+  }
+
+  function _wrapNativeSuper$1(Class) {
+    var _cache = typeof Map === "function" ? new Map() : undefined;
+
+    _wrapNativeSuper$1 = function _wrapNativeSuper(Class) {
+      if (Class === null || !_isNativeFunction$1(Class)) return Class;
+
+      if (typeof Class !== "function") {
+        throw new TypeError("Super expression must either be null or a function");
+      }
+
+      if (typeof _cache !== "undefined") {
+        if (_cache.has(Class)) return _cache.get(Class);
+
+        _cache.set(Class, Wrapper);
+      }
+
+      function Wrapper() {
+        return _construct$1(Class, arguments, _getPrototypeOf$1(this).constructor);
+      }
+
+      Wrapper.prototype = Object.create(Class.prototype, {
+        constructor: {
+          value: Wrapper,
+          enumerable: false,
+          writable: true,
+          configurable: true
+        }
+      });
+      return _setPrototypeOf$1(Wrapper, Class);
+    };
+
+    return _wrapNativeSuper$1(Class);
+  }
+
+  /* eslint no-console:0 */
+  var formatRegExp = /%[sdj%]/g;
+  var warning = function warning() {}; // don't print warning message when in production env or node runtime
+
+  if (typeof process !== 'undefined' && process.env && process.env.NODE_ENV !== 'production' && typeof window !== 'undefined' && typeof document !== 'undefined') {
+    warning = function warning(type, errors) {
+      if (typeof console !== 'undefined' && console.warn && typeof ASYNC_VALIDATOR_NO_WARNING === 'undefined') {
+        if (errors.every(function (e) {
+          return typeof e === 'string';
+        })) {
+          console.warn(type, errors);
+        }
+      }
+    };
+  }
+
+  function convertFieldsError(errors) {
+    if (!errors || !errors.length) return null;
+    var fields = {};
+    errors.forEach(function (error) {
+      var field = error.field;
+      fields[field] = fields[field] || [];
+      fields[field].push(error);
+    });
+    return fields;
+  }
+  function format(template) {
+    for (var _len = arguments.length, args = new Array(_len > 1 ? _len - 1 : 0), _key = 1; _key < _len; _key++) {
+      args[_key - 1] = arguments[_key];
+    }
+
+    var i = 0;
+    var len = args.length;
+
+    if (typeof template === 'function') {
+      return template.apply(null, args);
+    }
+
+    if (typeof template === 'string') {
+      var str = template.replace(formatRegExp, function (x) {
+        if (x === '%%') {
+          return '%';
+        }
+
+        if (i >= len) {
+          return x;
+        }
+
+        switch (x) {
+          case '%s':
+            return String(args[i++]);
+
+          case '%d':
+            return Number(args[i++]);
+
+          case '%j':
+            try {
+              return JSON.stringify(args[i++]);
+            } catch (_) {
+              return '[Circular]';
+            }
+
+            break;
+
+          default:
+            return x;
+        }
+      });
+      return str;
+    }
+
+    return template;
+  }
+
+  function isNativeStringType(type) {
+    return type === 'string' || type === 'url' || type === 'hex' || type === 'email' || type === 'date' || type === 'pattern';
+  }
+
+  function isEmptyValue(value, type) {
+    if (value === undefined || value === null) {
+      return true;
+    }
+
+    if (type === 'array' && Array.isArray(value) && !value.length) {
+      return true;
+    }
+
+    if (isNativeStringType(type) && typeof value === 'string' && !value) {
+      return true;
+    }
+
+    return false;
+  }
+
+  function asyncParallelArray(arr, func, callback) {
+    var results = [];
+    var total = 0;
+    var arrLength = arr.length;
+
+    function count(errors) {
+      results.push.apply(results, errors || []);
+      total++;
+
+      if (total === arrLength) {
+        callback(results);
+      }
+    }
+
+    arr.forEach(function (a) {
+      func(a, count);
+    });
+  }
+
+  function asyncSerialArray(arr, func, callback) {
+    var index = 0;
+    var arrLength = arr.length;
+
+    function next(errors) {
+      if (errors && errors.length) {
+        callback(errors);
+        return;
+      }
+
+      var original = index;
+      index = index + 1;
+
+      if (original < arrLength) {
+        func(arr[original], next);
+      } else {
+        callback([]);
+      }
+    }
+
+    next([]);
+  }
+
+  function flattenObjArr(objArr) {
+    var ret = [];
+    Object.keys(objArr).forEach(function (k) {
+      ret.push.apply(ret, objArr[k] || []);
+    });
+    return ret;
+  }
+
+  var AsyncValidationError = /*#__PURE__*/function (_Error) {
+    _inheritsLoose(AsyncValidationError, _Error);
+
+    function AsyncValidationError(errors, fields) {
+      var _this;
+
+      _this = _Error.call(this, 'Async Validation Error') || this;
+      _this.errors = errors;
+      _this.fields = fields;
+      return _this;
+    }
+
+    return AsyncValidationError;
+  }( /*#__PURE__*/_wrapNativeSuper$1(Error));
+  function asyncMap(objArr, option, func, callback, source) {
+    if (option.first) {
+      var _pending = new Promise(function (resolve, reject) {
+        var next = function next(errors) {
+          callback(errors);
+          return errors.length ? reject(new AsyncValidationError(errors, convertFieldsError(errors))) : resolve(source);
+        };
+
+        var flattenArr = flattenObjArr(objArr);
+        asyncSerialArray(flattenArr, func, next);
+      });
+
+      _pending["catch"](function (e) {
+        return e;
+      });
+
+      return _pending;
+    }
+
+    var firstFields = option.firstFields === true ? Object.keys(objArr) : option.firstFields || [];
+    var objArrKeys = Object.keys(objArr);
+    var objArrLength = objArrKeys.length;
+    var total = 0;
+    var results = [];
+    var pending = new Promise(function (resolve, reject) {
+      var next = function next(errors) {
+        results.push.apply(results, errors);
+        total++;
+
+        if (total === objArrLength) {
+          callback(results);
+          return results.length ? reject(new AsyncValidationError(results, convertFieldsError(results))) : resolve(source);
+        }
+      };
+
+      if (!objArrKeys.length) {
+        callback(results);
+        resolve(source);
+      }
+
+      objArrKeys.forEach(function (key) {
+        var arr = objArr[key];
+
+        if (firstFields.indexOf(key) !== -1) {
+          asyncSerialArray(arr, func, next);
+        } else {
+          asyncParallelArray(arr, func, next);
+        }
+      });
+    });
+    pending["catch"](function (e) {
+      return e;
+    });
+    return pending;
+  }
+
+  function isErrorObj(obj) {
+    return !!(obj && obj.message !== undefined);
+  }
+
+  function getValue(value, path) {
+    var v = value;
+
+    for (var i = 0; i < path.length; i++) {
+      if (v == undefined) {
+        return v;
+      }
+
+      v = v[path[i]];
+    }
+
+    return v;
+  }
+
+  function complementError(rule, source) {
+    return function (oe) {
+      var fieldValue;
+
+      if (rule.fullFields) {
+        fieldValue = getValue(source, rule.fullFields);
+      } else {
+        fieldValue = source[oe.field || rule.fullField];
+      }
+
+      if (isErrorObj(oe)) {
+        oe.field = oe.field || rule.fullField;
+        oe.fieldValue = fieldValue;
+        return oe;
+      }
+
+      return {
+        message: typeof oe === 'function' ? oe() : oe,
+        fieldValue: fieldValue,
+        field: oe.field || rule.fullField
+      };
+    };
+  }
+  function deepMerge(target, source) {
+    if (source) {
+      for (var s in source) {
+        if (source.hasOwnProperty(s)) {
+          var value = source[s];
+
+          if (typeof value === 'object' && typeof target[s] === 'object') {
+            target[s] = _extends({}, target[s], value);
+          } else {
+            target[s] = value;
+          }
+        }
+      }
+    }
+
+    return target;
+  }
+
+  var required$1 = function required(rule, value, source, errors, options, type) {
+    if (rule.required && (!source.hasOwnProperty(rule.field) || isEmptyValue(value, type || rule.type))) {
+      errors.push(format(options.messages.required, rule.fullField));
+    }
+  };
+
+  /**
+   *  Rule for validating whitespace.
+   *
+   *  @param rule The validation rule.
+   *  @param value The value of the field on the source object.
+   *  @param source The source object being validated.
+   *  @param errors An array of errors that this rule may add
+   *  validation errors to.
+   *  @param options The validation options.
+   *  @param options.messages The validation messages.
+   */
+
+  var whitespace = function whitespace(rule, value, source, errors, options) {
+    if (/^\s+$/.test(value) || value === '') {
+      errors.push(format(options.messages.whitespace, rule.fullField));
+    }
+  };
+
+  // https://github.com/kevva/url-regex/blob/master/index.js
+  var urlReg;
+  var getUrlRegex = (function () {
+    if (urlReg) {
+      return urlReg;
+    }
+
+    var word = '[a-fA-F\\d:]';
+
+    var b = function b(options) {
+      return options && options.includeBoundaries ? "(?:(?<=\\s|^)(?=" + word + ")|(?<=" + word + ")(?=\\s|$))" : '';
+    };
+
+    var v4 = '(?:25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]\\d|\\d)(?:\\.(?:25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]\\d|\\d)){3}';
+    var v6seg = '[a-fA-F\\d]{1,4}';
+    var v6 = ("\n(?:\n(?:" + v6seg + ":){7}(?:" + v6seg + "|:)|                                    // 1:2:3:4:5:6:7::  1:2:3:4:5:6:7:8\n(?:" + v6seg + ":){6}(?:" + v4 + "|:" + v6seg + "|:)|                             // 1:2:3:4:5:6::    1:2:3:4:5:6::8   1:2:3:4:5:6::8  1:2:3:4:5:6::1.2.3.4\n(?:" + v6seg + ":){5}(?::" + v4 + "|(?::" + v6seg + "){1,2}|:)|                   // 1:2:3:4:5::      1:2:3:4:5::7:8   1:2:3:4:5::8    1:2:3:4:5::7:1.2.3.4\n(?:" + v6seg + ":){4}(?:(?::" + v6seg + "){0,1}:" + v4 + "|(?::" + v6seg + "){1,3}|:)| // 1:2:3:4::        1:2:3:4::6:7:8   1:2:3:4::8      1:2:3:4::6:7:1.2.3.4\n(?:" + v6seg + ":){3}(?:(?::" + v6seg + "){0,2}:" + v4 + "|(?::" + v6seg + "){1,4}|:)| // 1:2:3::          1:2:3::5:6:7:8   1:2:3::8        1:2:3::5:6:7:1.2.3.4\n(?:" + v6seg + ":){2}(?:(?::" + v6seg + "){0,3}:" + v4 + "|(?::" + v6seg + "){1,5}|:)| // 1:2::            1:2::4:5:6:7:8   1:2::8          1:2::4:5:6:7:1.2.3.4\n(?:" + v6seg + ":){1}(?:(?::" + v6seg + "){0,4}:" + v4 + "|(?::" + v6seg + "){1,6}|:)| // 1::              1::3:4:5:6:7:8   1::8            1::3:4:5:6:7:1.2.3.4\n(?::(?:(?::" + v6seg + "){0,5}:" + v4 + "|(?::" + v6seg + "){1,7}|:))             // ::2:3:4:5:6:7:8  ::2:3:4:5:6:7:8  ::8             ::1.2.3.4\n)(?:%[0-9a-zA-Z]{1,})?                                             // %eth0            %1\n").replace(/\s*\/\/.*$/gm, '').replace(/\n/g, '').trim(); // Pre-compile only the exact regexes because adding a global flag make regexes stateful
+
+    var v46Exact = new RegExp("(?:^" + v4 + "$)|(?:^" + v6 + "$)");
+    var v4exact = new RegExp("^" + v4 + "$");
+    var v6exact = new RegExp("^" + v6 + "$");
+
+    var ip = function ip(options) {
+      return options && options.exact ? v46Exact : new RegExp("(?:" + b(options) + v4 + b(options) + ")|(?:" + b(options) + v6 + b(options) + ")", 'g');
+    };
+
+    ip.v4 = function (options) {
+      return options && options.exact ? v4exact : new RegExp("" + b(options) + v4 + b(options), 'g');
+    };
+
+    ip.v6 = function (options) {
+      return options && options.exact ? v6exact : new RegExp("" + b(options) + v6 + b(options), 'g');
+    };
+
+    var protocol = "(?:(?:[a-z]+:)?//)";
+    var auth = '(?:\\S+(?::\\S*)?@)?';
+    var ipv4 = ip.v4().source;
+    var ipv6 = ip.v6().source;
+    var host = "(?:(?:[a-z\\u00a1-\\uffff0-9][-_]*)*[a-z\\u00a1-\\uffff0-9]+)";
+    var domain = "(?:\\.(?:[a-z\\u00a1-\\uffff0-9]-*)*[a-z\\u00a1-\\uffff0-9]+)*";
+    var tld = "(?:\\.(?:[a-z\\u00a1-\\uffff]{2,}))";
+    var port = '(?::\\d{2,5})?';
+    var path = '(?:[/?#][^\\s"]*)?';
+    var regex = "(?:" + protocol + "|www\\.)" + auth + "(?:localhost|" + ipv4 + "|" + ipv6 + "|" + host + domain + tld + ")" + port + path;
+    urlReg = new RegExp("(?:^" + regex + "$)", 'i');
+    return urlReg;
+  });
+
+  /* eslint max-len:0 */
+
+  var pattern$2 = {
+    // http://emailregex.com/
+    email: /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF]+\.)+[a-zA-Z\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF]{2,}))$/,
+    // url: new RegExp(
+    //   '^(?!mailto:)(?:(?:http|https|ftp)://|//)(?:\\S+(?::\\S*)?@)?(?:(?:(?:[1-9]\\d?|1\\d\\d|2[01]\\d|22[0-3])(?:\\.(?:1?\\d{1,2}|2[0-4]\\d|25[0-5])){2}(?:\\.(?:[0-9]\\d?|1\\d\\d|2[0-4]\\d|25[0-4]))|(?:(?:[a-z\\u00a1-\\uffff0-9]+-*)*[a-z\\u00a1-\\uffff0-9]+)(?:\\.(?:[a-z\\u00a1-\\uffff0-9]+-*)*[a-z\\u00a1-\\uffff0-9]+)*(?:\\.(?:[a-z\\u00a1-\\uffff]{2,})))|localhost)(?::\\d{2,5})?(?:(/|\\?|#)[^\\s]*)?$',
+    //   'i',
+    // ),
+    hex: /^#?([a-f0-9]{6}|[a-f0-9]{3})$/i
+  };
+  var types = {
+    integer: function integer(value) {
+      return types.number(value) && parseInt(value, 10) === value;
+    },
+    "float": function float(value) {
+      return types.number(value) && !types.integer(value);
+    },
+    array: function array(value) {
+      return Array.isArray(value);
+    },
+    regexp: function regexp(value) {
+      if (value instanceof RegExp) {
+        return true;
+      }
+
+      try {
+        return !!new RegExp(value);
+      } catch (e) {
+        return false;
+      }
+    },
+    date: function date(value) {
+      return typeof value.getTime === 'function' && typeof value.getMonth === 'function' && typeof value.getYear === 'function' && !isNaN(value.getTime());
+    },
+    number: function number(value) {
+      if (isNaN(value)) {
+        return false;
+      }
+
+      return typeof value === 'number';
+    },
+    object: function object(value) {
+      return typeof value === 'object' && !types.array(value);
+    },
+    method: function method(value) {
+      return typeof value === 'function';
+    },
+    email: function email(value) {
+      return typeof value === 'string' && value.length <= 320 && !!value.match(pattern$2.email);
+    },
+    url: function url(value) {
+      return typeof value === 'string' && value.length <= 2048 && !!value.match(getUrlRegex());
+    },
+    hex: function hex(value) {
+      return typeof value === 'string' && !!value.match(pattern$2.hex);
+    }
+  };
+
+  var type$1 = function type(rule, value, source, errors, options) {
+    if (rule.required && value === undefined) {
+      required$1(rule, value, source, errors, options);
+      return;
+    }
+
+    var custom = ['integer', 'float', 'array', 'regexp', 'object', 'method', 'email', 'number', 'date', 'url', 'hex'];
+    var ruleType = rule.type;
+
+    if (custom.indexOf(ruleType) > -1) {
+      if (!types[ruleType](value)) {
+        errors.push(format(options.messages.types[ruleType], rule.fullField, rule.type));
+      } // straight typeof check
+
+    } else if (ruleType && typeof value !== rule.type) {
+      errors.push(format(options.messages.types[ruleType], rule.fullField, rule.type));
+    }
+  };
+
+  var range = function range(rule, value, source, errors, options) {
+    var len = typeof rule.len === 'number';
+    var min = typeof rule.min === 'number';
+    var max = typeof rule.max === 'number'; // 正则匹配码点范围从U+010000一直到U+10FFFF的文字（补充平面Supplementary Plane）
+
+    var spRegexp = /[\uD800-\uDBFF][\uDC00-\uDFFF]/g;
+    var val = value;
+    var key = null;
+    var num = typeof value === 'number';
+    var str = typeof value === 'string';
+    var arr = Array.isArray(value);
+
+    if (num) {
+      key = 'number';
+    } else if (str) {
+      key = 'string';
+    } else if (arr) {
+      key = 'array';
+    } // if the value is not of a supported type for range validation
+    // the validation rule rule should use the
+    // type property to also test for a particular type
+
+
+    if (!key) {
+      return false;
+    }
+
+    if (arr) {
+      val = value.length;
+    }
+
+    if (str) {
+      // 处理码点大于U+010000的文字length属性不准确的bug，如"𠮷𠮷𠮷".lenght !== 3
+      val = value.replace(spRegexp, '_').length;
+    }
+
+    if (len) {
+      if (val !== rule.len) {
+        errors.push(format(options.messages[key].len, rule.fullField, rule.len));
+      }
+    } else if (min && !max && val < rule.min) {
+      errors.push(format(options.messages[key].min, rule.fullField, rule.min));
+    } else if (max && !min && val > rule.max) {
+      errors.push(format(options.messages[key].max, rule.fullField, rule.max));
+    } else if (min && max && (val < rule.min || val > rule.max)) {
+      errors.push(format(options.messages[key].range, rule.fullField, rule.min, rule.max));
+    }
+  };
+
+  var ENUM$1 = 'enum';
+
+  var enumerable$1 = function enumerable(rule, value, source, errors, options) {
+    rule[ENUM$1] = Array.isArray(rule[ENUM$1]) ? rule[ENUM$1] : [];
+
+    if (rule[ENUM$1].indexOf(value) === -1) {
+      errors.push(format(options.messages[ENUM$1], rule.fullField, rule[ENUM$1].join(', ')));
+    }
+  };
+
+  var pattern$1 = function pattern(rule, value, source, errors, options) {
+    if (rule.pattern) {
+      if (rule.pattern instanceof RegExp) {
+        // if a RegExp instance is passed, reset `lastIndex` in case its `global`
+        // flag is accidentally set to `true`, which in a validation scenario
+        // is not necessary and the result might be misleading
+        rule.pattern.lastIndex = 0;
+
+        if (!rule.pattern.test(value)) {
+          errors.push(format(options.messages.pattern.mismatch, rule.fullField, value, rule.pattern));
+        }
+      } else if (typeof rule.pattern === 'string') {
+        var _pattern = new RegExp(rule.pattern);
+
+        if (!_pattern.test(value)) {
+          errors.push(format(options.messages.pattern.mismatch, rule.fullField, value, rule.pattern));
+        }
+      }
+    }
+  };
+
+  var rules = {
+    required: required$1,
+    whitespace: whitespace,
+    type: type$1,
+    range: range,
+    "enum": enumerable$1,
+    pattern: pattern$1
+  };
+
+  var string = function string(rule, value, callback, source, options) {
+    var errors = [];
+    var validate = rule.required || !rule.required && source.hasOwnProperty(rule.field);
+
+    if (validate) {
+      if (isEmptyValue(value, 'string') && !rule.required) {
+        return callback();
+      }
+
+      rules.required(rule, value, source, errors, options, 'string');
+
+      if (!isEmptyValue(value, 'string')) {
+        rules.type(rule, value, source, errors, options);
+        rules.range(rule, value, source, errors, options);
+        rules.pattern(rule, value, source, errors, options);
+
+        if (rule.whitespace === true) {
+          rules.whitespace(rule, value, source, errors, options);
+        }
+      }
+    }
+
+    callback(errors);
+  };
+
+  var method = function method(rule, value, callback, source, options) {
+    var errors = [];
+    var validate = rule.required || !rule.required && source.hasOwnProperty(rule.field);
+
+    if (validate) {
+      if (isEmptyValue(value) && !rule.required) {
+        return callback();
+      }
+
+      rules.required(rule, value, source, errors, options);
+
+      if (value !== undefined) {
+        rules.type(rule, value, source, errors, options);
+      }
+    }
+
+    callback(errors);
+  };
+
+  var number = function number(rule, value, callback, source, options) {
+    var errors = [];
+    var validate = rule.required || !rule.required && source.hasOwnProperty(rule.field);
+
+    if (validate) {
+      if (value === '') {
+        value = undefined;
+      }
+
+      if (isEmptyValue(value) && !rule.required) {
+        return callback();
+      }
+
+      rules.required(rule, value, source, errors, options);
+
+      if (value !== undefined) {
+        rules.type(rule, value, source, errors, options);
+        rules.range(rule, value, source, errors, options);
+      }
+    }
+
+    callback(errors);
+  };
+
+  var _boolean = function _boolean(rule, value, callback, source, options) {
+    var errors = [];
+    var validate = rule.required || !rule.required && source.hasOwnProperty(rule.field);
+
+    if (validate) {
+      if (isEmptyValue(value) && !rule.required) {
+        return callback();
+      }
+
+      rules.required(rule, value, source, errors, options);
+
+      if (value !== undefined) {
+        rules.type(rule, value, source, errors, options);
+      }
+    }
+
+    callback(errors);
+  };
+
+  var regexp = function regexp(rule, value, callback, source, options) {
+    var errors = [];
+    var validate = rule.required || !rule.required && source.hasOwnProperty(rule.field);
+
+    if (validate) {
+      if (isEmptyValue(value) && !rule.required) {
+        return callback();
+      }
+
+      rules.required(rule, value, source, errors, options);
+
+      if (!isEmptyValue(value)) {
+        rules.type(rule, value, source, errors, options);
+      }
+    }
+
+    callback(errors);
+  };
+
+  var integer = function integer(rule, value, callback, source, options) {
+    var errors = [];
+    var validate = rule.required || !rule.required && source.hasOwnProperty(rule.field);
+
+    if (validate) {
+      if (isEmptyValue(value) && !rule.required) {
+        return callback();
+      }
+
+      rules.required(rule, value, source, errors, options);
+
+      if (value !== undefined) {
+        rules.type(rule, value, source, errors, options);
+        rules.range(rule, value, source, errors, options);
+      }
+    }
+
+    callback(errors);
+  };
+
+  var floatFn = function floatFn(rule, value, callback, source, options) {
+    var errors = [];
+    var validate = rule.required || !rule.required && source.hasOwnProperty(rule.field);
+
+    if (validate) {
+      if (isEmptyValue(value) && !rule.required) {
+        return callback();
+      }
+
+      rules.required(rule, value, source, errors, options);
+
+      if (value !== undefined) {
+        rules.type(rule, value, source, errors, options);
+        rules.range(rule, value, source, errors, options);
+      }
+    }
+
+    callback(errors);
+  };
+
+  var array = function array(rule, value, callback, source, options) {
+    var errors = [];
+    var validate = rule.required || !rule.required && source.hasOwnProperty(rule.field);
+
+    if (validate) {
+      if ((value === undefined || value === null) && !rule.required) {
+        return callback();
+      }
+
+      rules.required(rule, value, source, errors, options, 'array');
+
+      if (value !== undefined && value !== null) {
+        rules.type(rule, value, source, errors, options);
+        rules.range(rule, value, source, errors, options);
+      }
+    }
+
+    callback(errors);
+  };
+
+  var object = function object(rule, value, callback, source, options) {
+    var errors = [];
+    var validate = rule.required || !rule.required && source.hasOwnProperty(rule.field);
+
+    if (validate) {
+      if (isEmptyValue(value) && !rule.required) {
+        return callback();
+      }
+
+      rules.required(rule, value, source, errors, options);
+
+      if (value !== undefined) {
+        rules.type(rule, value, source, errors, options);
+      }
+    }
+
+    callback(errors);
+  };
+
+  var ENUM = 'enum';
+
+  var enumerable = function enumerable(rule, value, callback, source, options) {
+    var errors = [];
+    var validate = rule.required || !rule.required && source.hasOwnProperty(rule.field);
+
+    if (validate) {
+      if (isEmptyValue(value) && !rule.required) {
+        return callback();
+      }
+
+      rules.required(rule, value, source, errors, options);
+
+      if (value !== undefined) {
+        rules[ENUM](rule, value, source, errors, options);
+      }
+    }
+
+    callback(errors);
+  };
+
+  var pattern = function pattern(rule, value, callback, source, options) {
+    var errors = [];
+    var validate = rule.required || !rule.required && source.hasOwnProperty(rule.field);
+
+    if (validate) {
+      if (isEmptyValue(value, 'string') && !rule.required) {
+        return callback();
+      }
+
+      rules.required(rule, value, source, errors, options);
+
+      if (!isEmptyValue(value, 'string')) {
+        rules.pattern(rule, value, source, errors, options);
+      }
+    }
+
+    callback(errors);
+  };
+
+  var date = function date(rule, value, callback, source, options) {
+    // console.log('integer rule called %j', rule);
+    var errors = [];
+    var validate = rule.required || !rule.required && source.hasOwnProperty(rule.field); // console.log('validate on %s value', value);
+
+    if (validate) {
+      if (isEmptyValue(value, 'date') && !rule.required) {
+        return callback();
+      }
+
+      rules.required(rule, value, source, errors, options);
+
+      if (!isEmptyValue(value, 'date')) {
+        var dateObject;
+
+        if (value instanceof Date) {
+          dateObject = value;
+        } else {
+          dateObject = new Date(value);
+        }
+
+        rules.type(rule, dateObject, source, errors, options);
+
+        if (dateObject) {
+          rules.range(rule, dateObject.getTime(), source, errors, options);
+        }
+      }
+    }
+
+    callback(errors);
+  };
+
+  var required = function required(rule, value, callback, source, options) {
+    var errors = [];
+    var type = Array.isArray(value) ? 'array' : typeof value;
+    rules.required(rule, value, source, errors, options, type);
+    callback(errors);
+  };
+
+  var type = function type(rule, value, callback, source, options) {
+    var ruleType = rule.type;
+    var errors = [];
+    var validate = rule.required || !rule.required && source.hasOwnProperty(rule.field);
+
+    if (validate) {
+      if (isEmptyValue(value, ruleType) && !rule.required) {
+        return callback();
+      }
+
+      rules.required(rule, value, source, errors, options, ruleType);
+
+      if (!isEmptyValue(value, ruleType)) {
+        rules.type(rule, value, source, errors, options);
+      }
+    }
+
+    callback(errors);
+  };
+
+  var any = function any(rule, value, callback, source, options) {
+    var errors = [];
+    var validate = rule.required || !rule.required && source.hasOwnProperty(rule.field);
+
+    if (validate) {
+      if (isEmptyValue(value) && !rule.required) {
+        return callback();
+      }
+
+      rules.required(rule, value, source, errors, options);
+    }
+
+    callback(errors);
+  };
+
+  var validators = {
+    string: string,
+    method: method,
+    number: number,
+    "boolean": _boolean,
+    regexp: regexp,
+    integer: integer,
+    "float": floatFn,
+    array: array,
+    object: object,
+    "enum": enumerable,
+    pattern: pattern,
+    date: date,
+    url: type,
+    hex: type,
+    email: type,
+    required: required,
+    any: any
+  };
+
+  function newMessages() {
+    return {
+      "default": 'Validation error on field %s',
+      required: '%s is required',
+      "enum": '%s must be one of %s',
+      whitespace: '%s cannot be empty',
+      date: {
+        format: '%s date %s is invalid for format %s',
+        parse: '%s date could not be parsed, %s is invalid ',
+        invalid: '%s date %s is invalid'
+      },
+      types: {
+        string: '%s is not a %s',
+        method: '%s is not a %s (function)',
+        array: '%s is not an %s',
+        object: '%s is not an %s',
+        number: '%s is not a %s',
+        date: '%s is not a %s',
+        "boolean": '%s is not a %s',
+        integer: '%s is not an %s',
+        "float": '%s is not a %s',
+        regexp: '%s is not a valid %s',
+        email: '%s is not a valid %s',
+        url: '%s is not a valid %s',
+        hex: '%s is not a valid %s'
+      },
+      string: {
+        len: '%s must be exactly %s characters',
+        min: '%s must be at least %s characters',
+        max: '%s cannot be longer than %s characters',
+        range: '%s must be between %s and %s characters'
+      },
+      number: {
+        len: '%s must equal %s',
+        min: '%s cannot be less than %s',
+        max: '%s cannot be greater than %s',
+        range: '%s must be between %s and %s'
+      },
+      array: {
+        len: '%s must be exactly %s in length',
+        min: '%s cannot be less than %s in length',
+        max: '%s cannot be greater than %s in length',
+        range: '%s must be between %s and %s in length'
+      },
+      pattern: {
+        mismatch: '%s value %s does not match pattern %s'
+      },
+      clone: function clone() {
+        var cloned = JSON.parse(JSON.stringify(this));
+        cloned.clone = this.clone;
+        return cloned;
+      }
+    };
+  }
+  var messages = newMessages();
+
+  /**
+   *  Encapsulates a validation schema.
+   *
+   *  @param descriptor An object declaring validation rules
+   *  for this schema.
+   */
+
+  var Schema = /*#__PURE__*/function () {
+    // ========================= Static =========================
+    // ======================== Instance ========================
+    function Schema(descriptor) {
+      this.rules = null;
+      this._messages = messages;
+      this.define(descriptor);
+    }
+
+    var _proto = Schema.prototype;
+
+    _proto.define = function define(rules) {
+      var _this = this;
+
+      if (!rules) {
+        throw new Error('Cannot configure a schema with no rules');
+      }
+
+      if (typeof rules !== 'object' || Array.isArray(rules)) {
+        throw new Error('Rules must be an object');
+      }
+
+      this.rules = {};
+      Object.keys(rules).forEach(function (name) {
+        var item = rules[name];
+        _this.rules[name] = Array.isArray(item) ? item : [item];
+      });
+    };
+
+    _proto.messages = function messages(_messages) {
+      if (_messages) {
+        this._messages = deepMerge(newMessages(), _messages);
+      }
+
+      return this._messages;
+    };
+
+    _proto.validate = function validate(source_, o, oc) {
+      var _this2 = this;
+
+      if (o === void 0) {
+        o = {};
+      }
+
+      if (oc === void 0) {
+        oc = function oc() {};
+      }
+
+      var source = source_;
+      var options = o;
+      var callback = oc;
+
+      if (typeof options === 'function') {
+        callback = options;
+        options = {};
+      }
+
+      if (!this.rules || Object.keys(this.rules).length === 0) {
+        if (callback) {
+          callback(null, source);
+        }
+
+        return Promise.resolve(source);
+      }
+
+      function complete(results) {
+        var errors = [];
+        var fields = {};
+
+        function add(e) {
+          if (Array.isArray(e)) {
+            var _errors;
+
+            errors = (_errors = errors).concat.apply(_errors, e);
+          } else {
+            errors.push(e);
+          }
+        }
+
+        for (var i = 0; i < results.length; i++) {
+          add(results[i]);
+        }
+
+        if (!errors.length) {
+          callback(null, source);
+        } else {
+          fields = convertFieldsError(errors);
+          callback(errors, fields);
+        }
+      }
+
+      if (options.messages) {
+        var messages$1 = this.messages();
+
+        if (messages$1 === messages) {
+          messages$1 = newMessages();
+        }
+
+        deepMerge(messages$1, options.messages);
+        options.messages = messages$1;
+      } else {
+        options.messages = this.messages();
+      }
+
+      var series = {};
+      var keys = options.keys || Object.keys(this.rules);
+      keys.forEach(function (z) {
+        var arr = _this2.rules[z];
+        var value = source[z];
+        arr.forEach(function (r) {
+          var rule = r;
+
+          if (typeof rule.transform === 'function') {
+            if (source === source_) {
+              source = _extends({}, source);
+            }
+
+            value = source[z] = rule.transform(value);
+          }
+
+          if (typeof rule === 'function') {
+            rule = {
+              validator: rule
+            };
+          } else {
+            rule = _extends({}, rule);
+          } // Fill validator. Skip if nothing need to validate
+
+
+          rule.validator = _this2.getValidationMethod(rule);
+
+          if (!rule.validator) {
+            return;
+          }
+
+          rule.field = z;
+          rule.fullField = rule.fullField || z;
+          rule.type = _this2.getType(rule);
+          series[z] = series[z] || [];
+          series[z].push({
+            rule: rule,
+            value: value,
+            source: source,
+            field: z
+          });
+        });
+      });
+      var errorFields = {};
+      return asyncMap(series, options, function (data, doIt) {
+        var rule = data.rule;
+        var deep = (rule.type === 'object' || rule.type === 'array') && (typeof rule.fields === 'object' || typeof rule.defaultField === 'object');
+        deep = deep && (rule.required || !rule.required && data.value);
+        rule.field = data.field;
+
+        function addFullField(key, schema) {
+          return _extends({}, schema, {
+            fullField: rule.fullField + "." + key,
+            fullFields: rule.fullFields ? [].concat(rule.fullFields, [key]) : [key]
+          });
+        }
+
+        function cb(e) {
+          if (e === void 0) {
+            e = [];
+          }
+
+          var errorList = Array.isArray(e) ? e : [e];
+
+          if (!options.suppressWarning && errorList.length) {
+            Schema.warning('async-validator:', errorList);
+          }
+
+          if (errorList.length && rule.message !== undefined) {
+            errorList = [].concat(rule.message);
+          } // Fill error info
+
+
+          var filledErrors = errorList.map(complementError(rule, source));
+
+          if (options.first && filledErrors.length) {
+            errorFields[rule.field] = 1;
+            return doIt(filledErrors);
+          }
+
+          if (!deep) {
+            doIt(filledErrors);
+          } else {
+            // if rule is required but the target object
+            // does not exist fail at the rule level and don't
+            // go deeper
+            if (rule.required && !data.value) {
+              if (rule.message !== undefined) {
+                filledErrors = [].concat(rule.message).map(complementError(rule, source));
+              } else if (options.error) {
+                filledErrors = [options.error(rule, format(options.messages.required, rule.field))];
+              }
+
+              return doIt(filledErrors);
+            }
+
+            var fieldsSchema = {};
+
+            if (rule.defaultField) {
+              Object.keys(data.value).map(function (key) {
+                fieldsSchema[key] = rule.defaultField;
+              });
+            }
+
+            fieldsSchema = _extends({}, fieldsSchema, data.rule.fields);
+            var paredFieldsSchema = {};
+            Object.keys(fieldsSchema).forEach(function (field) {
+              var fieldSchema = fieldsSchema[field];
+              var fieldSchemaList = Array.isArray(fieldSchema) ? fieldSchema : [fieldSchema];
+              paredFieldsSchema[field] = fieldSchemaList.map(addFullField.bind(null, field));
+            });
+            var schema = new Schema(paredFieldsSchema);
+            schema.messages(options.messages);
+
+            if (data.rule.options) {
+              data.rule.options.messages = options.messages;
+              data.rule.options.error = options.error;
+            }
+
+            schema.validate(data.value, data.rule.options || options, function (errs) {
+              var finalErrors = [];
+
+              if (filledErrors && filledErrors.length) {
+                finalErrors.push.apply(finalErrors, filledErrors);
+              }
+
+              if (errs && errs.length) {
+                finalErrors.push.apply(finalErrors, errs);
+              }
+
+              doIt(finalErrors.length ? finalErrors : null);
+            });
+          }
+        }
+
+        var res;
+
+        if (rule.asyncValidator) {
+          res = rule.asyncValidator(rule, data.value, cb, data.source, options);
+        } else if (rule.validator) {
+          try {
+            res = rule.validator(rule, data.value, cb, data.source, options);
+          } catch (error) {
+            console.error == null ? void 0 : console.error(error); // rethrow to report error
+
+            if (!options.suppressValidatorError) {
+              setTimeout(function () {
+                throw error;
+              }, 0);
+            }
+
+            cb(error.message);
+          }
+
+          if (res === true) {
+            cb();
+          } else if (res === false) {
+            cb(typeof rule.message === 'function' ? rule.message(rule.fullField || rule.field) : rule.message || (rule.fullField || rule.field) + " fails");
+          } else if (res instanceof Array) {
+            cb(res);
+          } else if (res instanceof Error) {
+            cb(res.message);
+          }
+        }
+
+        if (res && res.then) {
+          res.then(function () {
+            return cb();
+          }, function (e) {
+            return cb(e);
+          });
+        }
+      }, function (results) {
+        complete(results);
+      }, source);
+    };
+
+    _proto.getType = function getType(rule) {
+      if (rule.type === undefined && rule.pattern instanceof RegExp) {
+        rule.type = 'pattern';
+      }
+
+      if (typeof rule.validator !== 'function' && rule.type && !validators.hasOwnProperty(rule.type)) {
+        throw new Error(format('Unknown rule type %s', rule.type));
+      }
+
+      return rule.type || 'string';
+    };
+
+    _proto.getValidationMethod = function getValidationMethod(rule) {
+      if (typeof rule.validator === 'function') {
+        return rule.validator;
+      }
+
+      var keys = Object.keys(rule);
+      var messageIndex = keys.indexOf('message');
+
+      if (messageIndex !== -1) {
+        keys.splice(messageIndex, 1);
+      }
+
+      if (keys.length === 1 && keys[0] === 'required') {
+        return validators.required;
+      }
+
+      return validators[this.getType(rule)] || undefined;
+    };
+
+    return Schema;
+  }();
+
+  Schema.register = function register(type, validator) {
+    if (typeof validator !== 'function') {
+      throw new Error('Cannot register a validator by type, validator is not a function');
+    }
+
+    validators[type] = validator;
+  };
+
+  Schema.warning = warning;
+  Schema.messages = messages;
+  Schema.validators = validators;
+
+  /** Used for built-in method references. */
+
+  var _baseHas;
+  var hasRequired_baseHas;
+
+  function require_baseHas () {
+  	if (hasRequired_baseHas) return _baseHas;
+  	hasRequired_baseHas = 1;
+  	var objectProto = Object.prototype;
+
+  	/** Used to check objects for own properties. */
+  	var hasOwnProperty = objectProto.hasOwnProperty;
+
+  	/**
+  	 * The base implementation of `_.has` without support for deep paths.
+  	 *
+  	 * @private
+  	 * @param {Object} [object] The object to query.
+  	 * @param {Array|string} key The key to check.
+  	 * @returns {boolean} Returns `true` if `key` exists, else `false`.
+  	 */
+  	function baseHas(object, key) {
+  	  return object != null && hasOwnProperty.call(object, key);
+  	}
+
+  	_baseHas = baseHas;
+  	return _baseHas;
+  }
+
+  var _hasPath;
+  var hasRequired_hasPath;
+
+  function require_hasPath () {
+  	if (hasRequired_hasPath) return _hasPath;
+  	hasRequired_hasPath = 1;
+  	var castPath = require_castPath(),
+  	    isArguments = requireIsArguments(),
+  	    isArray = requireIsArray(),
+  	    isIndex = require_isIndex(),
+  	    isLength = requireIsLength(),
+  	    toKey = require_toKey();
+
+  	/**
+  	 * Checks if `path` exists on `object`.
+  	 *
+  	 * @private
+  	 * @param {Object} object The object to query.
+  	 * @param {Array|string} path The path to check.
+  	 * @param {Function} hasFunc The function to check properties.
+  	 * @returns {boolean} Returns `true` if `path` exists, else `false`.
+  	 */
+  	function hasPath(object, path, hasFunc) {
+  	  path = castPath(path, object);
+
+  	  var index = -1,
+  	      length = path.length,
+  	      result = false;
+
+  	  while (++index < length) {
+  	    var key = toKey(path[index]);
+  	    if (!(result = object != null && hasFunc(object, key))) {
+  	      break;
+  	    }
+  	    object = object[key];
+  	  }
+  	  if (result || ++index != length) {
+  	    return result;
+  	  }
+  	  length = object == null ? 0 : object.length;
+  	  return !!length && isLength(length) && isIndex(key, length) &&
+  	    (isArray(object) || isArguments(object));
+  	}
+
+  	_hasPath = hasPath;
+  	return _hasPath;
+  }
+
+  var has_1;
+  var hasRequiredHas;
+
+  function requireHas () {
+  	if (hasRequiredHas) return has_1;
+  	hasRequiredHas = 1;
+  	var baseHas = require_baseHas(),
+  	    hasPath = require_hasPath();
+
+  	/**
+  	 * Checks if `path` is a direct property of `object`.
+  	 *
+  	 * @static
+  	 * @since 0.1.0
+  	 * @memberOf _
+  	 * @category Object
+  	 * @param {Object} object The object to query.
+  	 * @param {Array|string} path The path to check.
+  	 * @returns {boolean} Returns `true` if `path` exists, else `false`.
+  	 * @example
+  	 *
+  	 * var object = { 'a': { 'b': 2 } };
+  	 * var other = _.create({ 'a': _.create({ 'b': 2 }) });
+  	 *
+  	 * _.has(object, 'a');
+  	 * // => true
+  	 *
+  	 * _.has(object, 'a.b');
+  	 * // => true
+  	 *
+  	 * _.has(object, ['a', 'b']);
+  	 * // => true
+  	 *
+  	 * _.has(other, 'a');
+  	 * // => false
+  	 */
+  	function has(object, path) {
+  	  return object != null && hasPath(object, path, baseHas);
+  	}
+
+  	has_1 = has;
+  	return has_1;
+  }
+
+  var hasExports = requireHas();
+  var has = /*@__PURE__*/getDefaultExportFromCjs(hasExports);
+
+  var toPath_1;
+  var hasRequiredToPath;
+
+  function requireToPath () {
+  	if (hasRequiredToPath) return toPath_1;
+  	hasRequiredToPath = 1;
+  	var arrayMap = require_arrayMap(),
+  	    copyArray = require_copyArray(),
+  	    isArray = requireIsArray(),
+  	    isSymbol = requireIsSymbol(),
+  	    stringToPath = require_stringToPath(),
+  	    toKey = require_toKey(),
+  	    toString = requireToString();
+
+  	/**
+  	 * Converts `value` to a property path array.
+  	 *
+  	 * @static
+  	 * @memberOf _
+  	 * @since 4.0.0
+  	 * @category Util
+  	 * @param {*} value The value to convert.
+  	 * @returns {Array} Returns the new property path array.
+  	 * @example
+  	 *
+  	 * _.toPath('a.b.c');
+  	 * // => ['a', 'b', 'c']
+  	 *
+  	 * _.toPath('a[0].b.c');
+  	 * // => ['a', '0', 'b', 'c']
+  	 */
+  	function toPath(value) {
+  	  if (isArray(value)) {
+  	    return arrayMap(value, toKey);
+  	  }
+  	  return isSymbol(value) ? [value] : copyArray(stringToPath(toString(value)));
+  	}
+
+  	toPath_1 = toPath;
+  	return toPath_1;
+  }
+
+  var toPathExports = requireToPath();
+  var toPath = /*@__PURE__*/getDefaultExportFromCjs(toPathExports);
+
+  function ownKeys$t(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+  function _objectSpread$t(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$t(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$t(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+  var COMPLEX_TYPES = new Set(['title', 'dynamic', 'upload', 'img', 'input-table', 'input-tree', 'input-map', 'map', 'tree', 'cascader']);
+  // Group headers are presentation only. Imports use their writable leaves.
+  var getCrudDataColumns = function getCrudDataColumns() {
+    var columns = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
+    var result = [];
+    var seen = new Set();
+    var _visit = function visit(input) {
+      var list = Array.isArray(input) ? input : Object.keys(input || {}).map(function (prop) {
+        var _a;
+        return _objectSpread$t(_objectSpread$t({}, input[prop]), {}, {
+          prop: ((_a = input[prop]) === null || _a === void 0 ? void 0 : _a.prop) || prop
+        });
+      });
+      list.forEach(function (column) {
+        if (!column || _typeof$1(column) !== 'object') return;
+        var display = validatenull(column.display) ? column.addDisplay : column.display;
+        if (column.disabled === true || column.readonly === true || column.detail === true || display === false || column.addDisabled === true || column.addReadonly === true || column.addDetail === true || column["import"] === false) return;
+        if (Array.isArray(column.children)) {
+          _visit(column.children);
+          return;
+        }
+        if (typeof column.prop !== 'string' || !column.prop || seen.has(column.prop) || COMPLEX_TYPES.has(column.type) || column.component || column.render || column.renderForm) return;
+        seen.add(column.prop);
+        result.push(cloneModel(column));
+      });
+    };
+    _visit(columns);
+    return result;
+  };
+  var validateCrudRow = /*#__PURE__*/function () {
+    var _ref = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime.mark(function _callee(row, columns) {
+      var options,
+        source,
+        rules,
+        issues,
+        _args = arguments;
+      return _regeneratorRuntime.wrap(function _callee$(_context) {
+        while (1) switch (_context.prev = _context.next) {
+          case 0:
+            options = _args.length > 2 && _args[2] !== undefined ? _args[2] : {};
+            source = cloneModel(row);
+            rules = {};
+            columns.forEach(function (column) {
+              var _a;
+              if (!column.prop) return;
+              // Existing rows may contain only Form's alias. A missing nested path must
+              // not erase it, while an explicitly present undefined remains a clear.
+              if (column.bind && has(source, toPath(column.bind))) {
+                source[column.prop] = cloneModel(get(source, toPath(column.bind)));
+              }
+              var fieldRules = cloneModel(Array.isArray(column.rules) ? column.rules : []);
+              if (column.required === true && !fieldRules.some(function (rule) {
+                return rule.required === true;
+              })) {
+                fieldRules.unshift({
+                  required: true,
+                  message: (_a = options.requiredMessage) === null || _a === void 0 ? void 0 : _a.call(options, column)
+                });
+              }
+              fieldRules.forEach(function (rule) {
+                if (rule.required && !rule.message && options.requiredMessage) rule.message = options.requiredMessage(column);
+                delete rule.trigger;
+              });
+              if (fieldRules.length) rules[column.prop] = fieldRules;
+            });
+            if (Object.keys(rules).length) {
+              _context.next = 6;
+              break;
+            }
+            return _context.abrupt("return", []);
+          case 6:
+            _context.prev = 6;
+            _context.next = 9;
+            return new Schema(rules).validate(source, {
+              firstFields: true,
+              suppressWarning: true,
+              suppressValidatorError: true
+            });
+          case 9:
+            return _context.abrupt("return", []);
+          case 12:
+            _context.prev = 12;
+            _context.t0 = _context["catch"](6);
+            issues = Array.isArray(_context.t0 === null || _context.t0 === void 0 ? void 0 : _context.t0.errors) ? _context.t0.errors : [_context.t0];
+            return _context.abrupt("return", issues.map(function (issue) {
+              return {
+                prop: String((issue === null || issue === void 0 ? void 0 : issue.field) || ''),
+                message: String((issue === null || issue === void 0 ? void 0 : issue.message) || issue || 'Validation failed')
+              };
+            }));
+          case 16:
+          case "end":
+            return _context.stop();
+        }
+      }, _callee, null, [[6, 12]]);
+    }));
+    return function validateCrudRow(_x, _x2) {
+      return _ref.apply(this, arguments);
+    };
+  }();
+
+  function _defineProperties(e, r) {
+    for (var t = 0; t < r.length; t++) {
+      var o = r[t];
+      o.enumerable = o.enumerable || false, o.configurable = true, "value" in o && (o.writable = true), Object.defineProperty(e, toPropertyKey(o.key), o);
+    }
+  }
+  function _createClass(e, r, t) {
+    return r && _defineProperties(e.prototype, r), Object.defineProperty(e, "prototype", {
+      writable: false
+    }), e;
+  }
+
+  function _classCallCheck(a, n) {
+    if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function");
+  }
+
+  function _assertThisInitialized(e) {
+    if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
+    return e;
+  }
+
+  function _possibleConstructorReturn(t, e) {
+    if (e && ("object" == _typeof$1(e) || "function" == typeof e)) return e;
+    if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined");
+    return _assertThisInitialized(t);
+  }
+
+  function _getPrototypeOf(t) {
+    return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) {
+      return t.__proto__ || Object.getPrototypeOf(t);
+    }, _getPrototypeOf(t);
+  }
+
+  function _setPrototypeOf(t, e) {
+    return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) {
+      return t.__proto__ = e, t;
+    }, _setPrototypeOf(t, e);
+  }
+
+  function _inherits(t, e) {
+    if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function");
+    t.prototype = Object.create(e && e.prototype, {
+      constructor: {
+        value: t,
+        writable: true,
+        configurable: true
+      }
+    }), Object.defineProperty(t, "prototype", {
+      writable: false
+    }), e && _setPrototypeOf(t, e);
+  }
+
+  function _isNativeFunction(t) {
+    try {
+      return -1 !== Function.toString.call(t).indexOf("[native code]");
+    } catch (n) {
+      return "function" == typeof t;
+    }
+  }
+
+  function _isNativeReflectConstruct$2() {
+    try {
+      var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {}));
+    } catch (t) {}
+    return (_isNativeReflectConstruct$2 = function _isNativeReflectConstruct() {
+      return !!t;
+    })();
+  }
+
+  function _construct(t, e, r) {
+    if (_isNativeReflectConstruct$2()) return Reflect.construct.apply(null, arguments);
+    var o = [null];
+    o.push.apply(o, e);
+    var p = new (t.bind.apply(t, o))();
+    return r && _setPrototypeOf(p, r.prototype), p;
+  }
+
+  function _wrapNativeSuper(t) {
+    var r = "function" == typeof Map ? new Map() : void 0;
+    return _wrapNativeSuper = function _wrapNativeSuper(t) {
+      if (null === t || !_isNativeFunction(t)) return t;
+      if ("function" != typeof t) throw new TypeError("Super expression must either be null or a function");
+      if (void 0 !== r) {
+        if (r.has(t)) return r.get(t);
+        r.set(t, Wrapper);
+      }
+      function Wrapper() {
+        return _construct(t, arguments, _getPrototypeOf(this).constructor);
+      }
+      return Wrapper.prototype = Object.create(t.prototype, {
+        constructor: {
+          value: Wrapper,
+          enumerable: false,
+          writable: true,
+          configurable: true
+        }
+      }), _setPrototypeOf(Wrapper, t);
+    }, _wrapNativeSuper(t);
+  }
+
+  function _createForOfIteratorHelper$1(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray$1(r)) || e) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: true } : { done: false, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = true, u = false; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = true, o = r; }, f: function f() { try { a || null == t["return"] || t["return"](); } finally { if (u) throw o; } } }; }
+  function _unsupportedIterableToArray$1(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray$1(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray$1(r, a) : void 0; } }
+  function _arrayLikeToArray$1(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+  function ownKeys$s(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+  function _objectSpread$s(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$s(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$s(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+  function _callSuper$1(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct$1() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
+  function _isNativeReflectConstruct$1() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct$1 = function _isNativeReflectConstruct() { return !!t; })(); }
+  var CrudImportError = /*#__PURE__*/function (_Error) {
+    function CrudImportError(code) {
+      var _this;
+      var params = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+      _classCallCheck(this, CrudImportError);
+      _this = _callSuper$1(this, CrudImportError, [code]);
+      _this.name = 'CrudImportError';
+      _this.code = code;
+      _this.params = params;
+      return _this;
+    }
+    _inherits(CrudImportError, _Error);
+    return _createClass(CrudImportError);
+  }(/*#__PURE__*/_wrapNativeSuper(Error));
+  var empty = function empty(value) {
+    return value === '' || value === null || value === undefined;
+  };
+  var heading = function heading(value) {
+    return String(value == null ? '' : value).trim().toLocaleLowerCase();
+  };
+  var validateCrudImportFileSize = function validateCrudImportFileSize(file) {
+    var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+    var configured = Math.floor(Number(options.maxFileSize));
+    var max = Number.isFinite(configured) && configured > 0 ? configured : 10 * 1024 * 1024;
+    if (Number.isFinite(file === null || file === void 0 ? void 0 : file.size) && file.size > max) {
+      var unit = max >= 1024 * 1024 ? 1024 * 1024 : max >= 1024 ? 1024 : 1;
+      var suffix = unit === 1 ? 'B' : unit === 1024 ? 'KiB' : 'MiB';
+      throw new CrudImportError('fileTooLarge', {
+        max: "".concat(Number((max / unit).toFixed(2)), " ").concat(suffix)
+      });
+    }
+  };
+  var normalizeCrudImport = function normalizeCrudImport(parsed) {
+    var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+    if (!Array.isArray(parsed === null || parsed === void 0 ? void 0 : parsed.header) || !Array.isArray(parsed === null || parsed === void 0 ? void 0 : parsed.results)) throw new CrudImportError('parseFailed');
+    var headers = parsed.header.map(function (value) {
+      return String(value == null ? '' : value);
+    });
+    if (!headers.length) throw new CrudImportError('noData');
+    var seen = new Set();
+    headers.forEach(function (value) {
+      var key = heading(value);
+      if (!key || /^unknown \d+$/i.test(key)) throw new CrudImportError('emptyHeader');
+      if (seen.has(key)) throw new CrudImportError('duplicateHeader', {
+        header: value
+      });
+      seen.add(key);
+    });
+    var headerRow = Math.max(0, Math.floor(Number(options.headerRow) || 0));
+    var rows = [];
+    parsed.results.forEach(function (value, index) {
+      if (!value || _typeof$1(value) !== 'object') throw new CrudImportError('parseFailed');
+      if (headers.every(function (key) {
+        return empty(value[key]);
+      })) return;
+      rows.push({
+        values: cloneModel(value),
+        rowNumber: Number.isInteger(value.__rowNum__) && value.__rowNum__ > headerRow ? value.__rowNum__ + 1 : headerRow + index + 2
+      });
+    });
+    if (!rows.length) throw new CrudImportError('noData');
+    var configuredMax = Math.floor(Number(options.maxRows));
+    var maxRows = Number.isFinite(configuredMax) && configuredMax > 0 ? configuredMax : 1000;
+    if (rows.length > maxRows) throw new CrudImportError('tooManyRows', {
+      max: maxRows
+    });
+    return {
+      headers: headers,
+      rows: rows,
+      sheetName: String(parsed.sheetName || '')
+    };
+  };
+  var autoMapCrudImport = function autoMapCrudImport(headers, columns) {
+    var used = new Set();
+    return headers.map(function (header) {
+      var key = heading(header);
+      var propMatches = columns.filter(function (column) {
+        return heading(column.prop) === key;
+      });
+      var matches = propMatches.length ? propMatches : columns.filter(function (column) {
+        return heading(column.label) === key;
+      });
+      if (matches.length !== 1 || used.has(matches[0].prop)) return '';
+      used.add(matches[0].prop);
+      return matches[0].prop;
+    });
+  };
+  var validateCrudImportMapping = function validateCrudImportMapping(headers, mapping, columns) {
+    var destinations = [];
+    var overlaps = function overlaps(left, right) {
+      return left.slice(0, Math.min(left.length, right.length)).every(function (part, index) {
+        return part === right[index];
+      });
+    };
+    var count = 0;
+    mapping.forEach(function (prop, index) {
+      if (!prop) return;
+      var column = columns.find(function (item) {
+        return item.prop === prop;
+      });
+      if (index >= headers.length || !column) throw new CrudImportError('invalidMapping');
+      var writes = [[prop]];
+      if (column.bind) {
+        var bound = toPath(column.bind);
+        if (!(bound.length === 1 && bound[0] === prop)) writes.push(bound);
+      }
+      writes.forEach(function (path, position) {
+        if (destinations.some(function (previous) {
+          return overlaps(previous, path);
+        }) || writes.slice(0, position).some(function (previous) {
+          return overlaps(previous, path);
+        })) {
+          throw new CrudImportError('duplicateMapping');
+        }
+      });
+      destinations.push.apply(destinations, writes);
+      count += 1;
+    });
+    if (!count) throw new CrudImportError('mappingRequired');
+  };
+  var _dictionaryItems = function dictionaryItems(list, childrenKey) {
+    var result = [];
+    (Array.isArray(list) ? list : []).forEach(function (item) {
+      if (!item || _typeof$1(item) !== 'object') return;
+      result.push(item);
+      if (Array.isArray(item[childrenKey])) result.push.apply(result, _toConsumableArray(_dictionaryItems(item[childrenKey], childrenKey)));
+    });
+    return result;
+  };
+  var dictionaryValue = function dictionaryValue(value, column, dictionary, props) {
+    var keys = _objectSpread$s(_objectSpread$s({
+      value: 'value',
+      label: 'label',
+      children: 'children'
+    }, props), column.props);
+    var items = _dictionaryItems(dictionary, keys.children);
+    if (!items.length) return value;
+    var exact = items.find(function (item) {
+      return isModelEqual(item[keys.value], value);
+    });
+    if (exact) return cloneModel(exact[keys.value]);
+    var values = items.filter(function (item) {
+      return !empty(value) && String(item[keys.value]) === String(value).trim();
+    });
+    if (values.length > 1) throw new CrudImportError('ambiguousDictionary');
+    if (values.length === 1) return cloneModel(values[0][keys.value]);
+    var labels = items.filter(function (item) {
+      return !empty(item[keys.label]) && heading(item[keys.label]) === heading(value);
+    });
+    if (labels.length !== 1) throw new CrudImportError(labels.length ? 'ambiguousDictionary' : 'invalidDictionary');
+    return cloneModel(labels[0][keys.value]);
+  };
+  function dateValue(value, column) {
+    var date;
+    if (value instanceof Date) date = new Date(value.getTime());else if (column.type === 'year' && typeof value === 'number' && Number.isInteger(value) && value >= 1000 && value <= 9999) date = new Date(value, 0, 1);else if (typeof value === 'number') {
+      var serialDay = Math.floor(value);
+      // Excel's 1900 date system includes the nonexistent 1900-02-29 (day 60).
+      if (serialDay === 60) throw new CrudImportError('invalidDate');
+      var leapCorrection = serialDay >= 1 && serialDay < 60 ? 1 : 0;
+      date = new Date(1899, 11, 30 + serialDay + leapCorrection, 0, 0, Math.round(value % 1 * 86400));
+    } else {
+      var text = String(value).trim();
+      if (column.type === 'time' && /^\d{1,2}:\d{1,2}(?::\d{1,2})?$/.test(text)) text = '1970-01-01 ' + text;
+      if (column.type === 'month' && /^\d{4}-\d{1,2}$/.test(text)) text += '-01';
+      if (column.type === 'year' && /^\d{4}$/.test(text)) text += '-01-01';
+      var parts = text.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?:[ T](\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?$/);
+      if (parts) {
+        var _parts = _slicedToArray(parts, 7),
+          year = _parts[1],
+          month = _parts[2],
+          day = _parts[3],
+          _parts$ = _parts[4],
+          hour = _parts$ === void 0 ? '0' : _parts$,
+          _parts$2 = _parts[5],
+          minute = _parts$2 === void 0 ? '0' : _parts$2,
+          _parts$3 = _parts[6],
+          second = _parts$3 === void 0 ? '0' : _parts$3;
+        date = new Date(+year, +month - 1, +day, +hour, +minute, +second);
+        if (date.getFullYear() !== +year || date.getMonth() !== +month - 1 || date.getDate() !== +day || date.getHours() !== +hour || date.getMinutes() !== +minute || date.getSeconds() !== +second) {
+          throw new CrudImportError('invalidDate');
+        }
+      } else {
+        // Avoid locale-dependent parsing of numbers or arbitrary date text.
+        if (!/^\d{4}-\d{2}-\d{2}T/.test(text)) throw new CrudImportError('invalidDate');
+        var _text$slice$split$map = text.slice(0, 10).split('-').map(Number),
+          _text$slice$split$map2 = _slicedToArray(_text$slice$split$map, 3),
+          _year = _text$slice$split$map2[0],
+          _month = _text$slice$split$map2[1],
+          _day = _text$slice$split$map2[2];
+        var calendar = new Date(_year, _month - 1, _day);
+        if (calendar.getFullYear() !== _year || calendar.getMonth() !== _month - 1 || calendar.getDate() !== _day) throw new CrudImportError('invalidDate');
+        date = new Date(text);
+      }
+    }
+    if (!Number.isFinite(date.getTime())) throw new CrudImportError('invalidDate');
+    if (column.valueFormat === 'timestamp') return date.getTime();
+    var formats = {
+      datetime: 'YYYY-MM-DD HH:mm:ss',
+      time: 'HH:mm:ss',
+      month: 'YYYY-MM',
+      year: 'YYYY'
+    };
+    return dayjs(date).format(column.valueFormat || formats[column.type] || 'YYYY-MM-DD');
+  }
+  var convertCrudImportValue = function convertCrudImportValue(raw, column) {
+    var dictionary = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : [];
+    var props = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : {};
+    if (empty(raw)) return '';
+    dictionary = Array.isArray(dictionary) ? dictionary : [];
+    var multiple = column.multiple === true || ['checkbox', 'array', 'cascader'].includes(column.type) || column.dataType === 'array';
+    var value = cloneModel(raw);
+    if (column.dataType === 'json' || multiple) {
+      if (typeof value === 'string') {
+        var text = value.trim();
+        if (column.dataType === 'json' || text.startsWith('[')) {
+          try {
+            value = JSON.parse(text);
+          } catch (_a) {
+            throw new CrudImportError('invalidJson');
+          }
+        } else value = text.split(column.separator || ',').map(function (item) {
+          return item.trim();
+        });
+      }
+      if (multiple && !Array.isArray(value)) value = [value];
+    }
+    var convertOne = function convertOne(item) {
+      if (!empty(item) && !dictionary.length && (column.dicUrl || column.dicData !== undefined)) {
+        throw new CrudImportError('dictionaryUnavailable');
+      }
+      var result = dictionaryValue(item, column, dictionary, props);
+      if (column.dataType === 'number' || ['number', 'rate', 'slider'].includes(column.type)) {
+        if (typeof result !== 'number' && (typeof result !== 'string' || !result.trim())) throw new CrudImportError('invalidNumber');
+        result = Number(result);
+        if (!Number.isFinite(result)) throw new CrudImportError('invalidNumber');
+      } else if (column.dataType === 'boolean' || column.type === 'switch' && !dictionary.length) {
+        if (typeof result !== 'boolean') {
+          var _text = String(result).trim().toLowerCase();
+          if (['true', '1', 'yes', 'y', '是'].includes(_text)) result = true;else if (['false', '0', 'no', 'n', '否'].includes(_text)) result = false;else throw new CrudImportError('invalidBoolean');
+        }
+      } else if (['date', 'datetime', 'time', 'month', 'year'].includes(column.type)) {
+        result = dateValue(result, column);
+      } else if (column.dataType === 'string') result = String(result);
+      return result;
+    };
+    return Array.isArray(value) ? value.map(convertOne) : convertOne(value);
+  };
+  var previewCrudImport = /*#__PURE__*/function () {
+    var _ref = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime.mark(function _callee(sheet, mapping, configuredColumns) {
+      var dictionaries,
+        options,
+        columns,
+        contextMapping,
+        result,
+        checkCurrent,
+        _iterator,
+        _step,
+        _loop,
+        _args2 = arguments;
+      return _regeneratorRuntime.wrap(function _callee$(_context2) {
+        while (1) switch (_context2.prev = _context2.next) {
+          case 0:
+            dictionaries = _args2.length > 3 && _args2[3] !== undefined ? _args2[3] : {};
+            options = _args2.length > 4 && _args2[4] !== undefined ? _args2[4] : {};
+            columns = getCrudDataColumns(configuredColumns, 'import');
+            validateCrudImportMapping(sheet.headers, mapping, columns);
+            contextMapping = sheet.headers.map(function (source, index) {
+              return {
+                source: source,
+                target: mapping[index] || ''
+              };
+            }).filter(function (item) {
+              return item.target;
+            });
+            result = [];
+            checkCurrent = function checkCurrent() {
+              if (typeof options.isCurrent === 'function' && !options.isCurrent()) throw new CrudImportError('cancelled');
+            };
+            _iterator = _createForOfIteratorHelper$1(sheet.rows);
+            _context2.prev = 8;
+            _loop = /*#__PURE__*/_regeneratorRuntime.mark(function _loop() {
+              var source, row, errors, context, draft, transformed, converted, issues;
+              return _regeneratorRuntime.wrap(function _loop$(_context) {
+                while (1) switch (_context.prev = _context.next) {
+                  case 0:
+                    source = _step.value;
+                    checkCurrent();
+                    row = {};
+                    errors = [];
+                    context = {
+                      filename: options.filename || '',
+                      sheetName: sheet.sheetName,
+                      rowNumber: source.rowNumber,
+                      mapping: cloneModel(contextMapping)
+                    };
+                    mapping.forEach(function (prop, index) {
+                      if (!prop) return;
+                      var column = columns.find(function (item) {
+                        return item.prop === prop;
+                      });
+                      try {
+                        var dictionary = Array.isArray(dictionaries[prop]) ? dictionaries[prop] : Array.isArray(column.dicData) ? column.dicData : [];
+                        var value = convertCrudImportValue(source.values[sheet.headers[index]], column, dictionary, options.props);
+                        row[prop] = value;
+                        if (column.bind) set(row, toPath(column.bind), cloneModel(value));
+                      } catch (error) {
+                        errors.push({
+                          prop: prop,
+                          code: error instanceof CrudImportError ? error.code : 'invalidValue'
+                        });
+                      }
+                    });
+                    if (errors.length) {
+                      _context.next = 40;
+                      break;
+                    }
+                    _context.prev = 7;
+                    if (!(typeof options.transform === 'function')) {
+                      _context.next = 17;
+                      break;
+                    }
+                    draft = cloneModel(row);
+                    _context.next = 12;
+                    return options.transform(draft, cloneModel(context));
+                  case 12:
+                    transformed = _context.sent;
+                    converted = transformed === undefined ? draft : transformed;
+                    if (!(!converted || _typeof$1(converted) !== 'object' || Array.isArray(converted))) {
+                      _context.next = 16;
+                      break;
+                    }
+                    throw new CrudImportError('invalidTransform');
+                  case 16:
+                    row = cloneModel(converted);
+                  case 17:
+                    checkCurrent();
+                    // Bind aliases and their nested destinations are both part of Form's model contract.
+                    columns.forEach(function (column) {
+                      if (column.bind && has(row, toPath(column.bind))) row[column.prop] = cloneModel(get(row, toPath(column.bind)));
+                    });
+                    _context.t0 = errors.push;
+                    _context.t1 = errors;
+                    _context.t2 = _toConsumableArray;
+                    _context.next = 24;
+                    return validateCrudRow(row, columns, {
+                      requiredMessage: options.requiredMessage
+                    });
+                  case 24:
+                    _context.t3 = _context.sent;
+                    _context.t4 = (0, _context.t2)(_context.t3);
+                    _context.t0.apply.call(_context.t0, _context.t1, _context.t4);
+                    checkCurrent();
+                    if (!(typeof options.validate === 'function')) {
+                      _context.next = 33;
+                      break;
+                    }
+                    _context.next = 31;
+                    return options.validate(cloneModel(row), cloneModel(context));
+                  case 31:
+                    issues = _context.sent;
+                    if (issues === false) errors.push({
+                      prop: '',
+                      code: 'invalidRow'
+                    });else if (typeof issues === 'string') errors.push({
+                      prop: '',
+                      message: issues
+                    });else if (Array.isArray(issues)) issues.forEach(function (issue) {
+                      return errors.push(typeof issue === 'string' ? {
+                        prop: '',
+                        message: issue
+                      } : issue);
+                    });
+                  case 33:
+                    _context.next = 40;
+                    break;
+                  case 35:
+                    _context.prev = 35;
+                    _context.t5 = _context["catch"](7);
+                    if (!(_context.t5 instanceof CrudImportError && _context.t5.code === 'cancelled')) {
+                      _context.next = 39;
+                      break;
+                    }
+                    throw _context.t5;
+                  case 39:
+                    errors.push({
+                      prop: '',
+                      code: _context.t5 instanceof CrudImportError ? _context.t5.code : 'validationFailed',
+                      message: _context.t5 instanceof CrudImportError ? undefined : String((_context.t5 === null || _context.t5 === void 0 ? void 0 : _context.t5.message) || _context.t5)
+                    });
+                  case 40:
+                    result.push({
+                      rowNumber: source.rowNumber,
+                      row: row,
+                      errors: errors
+                    });
+                  case 41:
+                  case "end":
+                    return _context.stop();
+                }
+              }, _loop, null, [[7, 35]]);
+            });
+            _iterator.s();
+          case 11:
+            if ((_step = _iterator.n()).done) {
+              _context2.next = 15;
+              break;
+            }
+            return _context2.delegateYield(_loop(), "t0", 13);
+          case 13:
+            _context2.next = 11;
+            break;
+          case 15:
+            _context2.next = 20;
+            break;
+          case 17:
+            _context2.prev = 17;
+            _context2.t1 = _context2["catch"](8);
+            _iterator.e(_context2.t1);
+          case 20:
+            _context2.prev = 20;
+            _iterator.f();
+            return _context2.finish(20);
+          case 23:
+            return _context2.abrupt("return", result);
+          case 24:
+          case "end":
+            return _context2.stop();
+        }
+      }, _callee, null, [[8, 17, 20, 23]]);
+    }));
+    return function previewCrudImport(_x, _x2, _x3) {
+      return _ref.apply(this, arguments);
+    };
+  }();
+
+  function ownKeys$r(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+  function _objectSpread$r(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$r(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$r(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+  var script$1f = {
+    name: "avue-crud-import",
+    mixins: [locale],
+    inject: ["crud"],
+    data: function data() {
+      return {
+        visible: false,
+        step: 0,
+        filename: "",
+        sheet: null,
+        sheetOptions: null,
+        mapping: [],
+        preview: [],
+        error: "",
+        page: 1,
+        pageSize: 10,
+        excludeInvalid: false,
+        parsing: false,
+        validating: false,
+        submitting: false,
+        operation: 0,
+        importUnmounted: false,
+        validationContext: null,
+        previewContext: null,
+        columns: []
+      };
+    },
+    computed: {
+      importOptions: function importOptions() {
+        return this.crud.tableOption.importOptions || {};
+      },
+      readOptions: function readOptions() {
+        var _this$importOptions = this.importOptions,
+          headerRow = _this$importOptions.headerRow,
+          sheetName = _this$importOptions.sheetName,
+          sheetIndex = _this$importOptions.sheetIndex,
+          maxRows = _this$importOptions.maxRows,
+          maxFileSize = _this$importOptions.maxFileSize;
+        return {
+          headerRow: headerRow,
+          sheetName: sheetName,
+          sheetIndex: sheetIndex,
+          maxRows: maxRows,
+          maxFileSize: maxFileSize
+        };
+      },
+      busy: function busy() {
+        return this.parsing || this.validating || this.submitting;
+      },
+      mappingRows: function mappingRows() {
+        var _this = this;
+        return this.sheet ? this.sheet.headers.map(function (source, index) {
+          return {
+            index: index,
+            source: source,
+            sample: _this.sheet.rows[0].values[source]
+          };
+        }) : [];
+      },
+      previewColumns: function previewColumns() {
+        var _this2 = this;
+        return this.columns.filter(function (column) {
+          return _this2.mapping.includes(column.prop);
+        });
+      },
+      previewPage: function previewPage() {
+        return this.preview.slice((this.page - 1) * this.pageSize, this.page * this.pageSize);
+      },
+      invalidCount: function invalidCount() {
+        return this.preview.filter(function (item) {
+          return item.errors.length;
+        }).length;
+      },
+      summary: function summary() {
+        return this.t("crud.import.summary", {
+          total: this.preview.length,
+          valid: this.preview.length - this.invalidCount,
+          invalid: this.invalidCount
+        });
+      },
+      canSubmit: function canSubmit() {
+        return !this.busy && this.preview.length > this.invalidCount && (!this.invalidCount || this.excludeInvalid) && this.contextMatches(this.previewContext);
+      },
+      schemaInputs: function schemaInputs() {
+        return {
+          columns: this.getColumnSource(),
+          dictionaries: this.crud.DIC,
+          options: this.importOptions,
+          props: this.crud.tableOption.props,
+          mapping: this.mapping
+        };
+      }
+    },
+    watch: {
+      readOptions: {
+        deep: true,
+        handler: function handler(value) {
+          if (this.visible && this.sheet && !this.submitting && !isModelEqual(value, this.sheetOptions)) this.invalidateFile();
+        }
+      },
+      schemaInputs: {
+        deep: true,
+        immediate: true,
+        handler: function handler() {
+          this.columns = getCrudDataColumns(this.getColumnSource(), "import");
+          if (!this.visible || this.submitting) return;
+          if (this.validationContext && !this.contextMatches(this.validationContext) || this.previewContext && !this.contextMatches(this.previewContext)) this.invalidatePreview();
+        }
+      }
+    },
+    methods: {
+      getColumnSource: function getColumnSource() {
+        return this.crud.tableOption.column === undefined ? this.crud.propOption : this.crud.tableOption.column || [];
+      },
+      getValidationInputs: function getValidationInputs() {
+        var _this3 = this;
+        var dictionaries = {};
+        this.mapping.forEach(function (prop) {
+          if (prop && Object.prototype.hasOwnProperty.call(_this3.crud.DIC || {}, prop)) dictionaries[prop] = _this3.crud.DIC[prop];
+        });
+        return {
+          columnSource: this.getColumnSource(),
+          columns: getCrudDataColumns(this.getColumnSource(), "import"),
+          dictionaries: dictionaries,
+          options: this.crud.tableOption.importOptions || {},
+          props: this.crud.tableOption.props,
+          mapping: this.mapping
+        };
+      },
+      invalidateFile: function invalidateFile() {
+        this.invalidate();
+        this.sheet = null;
+        this.sheetOptions = null;
+        this.mapping = [];
+        this.clearPreview();
+        this.step = 0;
+        this.error = this.t("crud.import.fileOptionsChanged");
+      },
+      contextMatches: function contextMatches(context) {
+        return !!context && isModelEqual(context, this.getValidationInputs());
+      },
+      invalidatePreview: function invalidatePreview() {
+        this.invalidate();
+        this.clearPreview();
+        if (this.sheet) this.step = 1;
+        this.error = this.t("crud.import.contextChanged");
+      },
+      invalidate: function invalidate() {
+        this.operation += 1;
+        this.parsing = false;
+        this.validating = false;
+        this.submitting = false;
+      },
+      isCurrent: function isCurrent(operation) {
+        return !this.importUnmounted && this.visible && operation === this.operation;
+      },
+      handleShow: function handleShow() {
+        this.invalidate();
+        this.step = 0;
+        this.filename = "";
+        this.sheet = null;
+        this.sheetOptions = null;
+        this.mapping = [];
+        this.clearPreview();
+        this.visible = true;
+      },
+      handleClose: function handleClose(done) {
+        this.invalidate();
+        this.visible = false;
+        if (typeof done === "function") done();
+      },
+      clearPreview: function clearPreview() {
+        this.preview = [];
+        this.excludeInvalid = false;
+        this.page = 1;
+        this.error = "";
+        this.validationContext = null;
+        this.previewContext = null;
+      },
+      previous: function previous() {
+        this.step -= 1;
+        this.error = "";
+      },
+      displayValue: function displayValue(value) {
+        if (value === null || value === undefined) return "";
+        return _typeof$1(value) === "object" ? JSON.stringify(value) : String(value);
+      },
+      issueText: function issueText(issue) {
+        var column = this.columns.find(function (item) {
+          return item.prop === issue.prop;
+        });
+        var label = column ? (column.label || column.prop) + ": " : "";
+        return label + (issue.message || this.t("crud.import." + (issue.code || "invalidValue"), issue.params));
+      },
+      errorText: function errorText(error, fallback) {
+        if (error instanceof CrudImportError) return this.t("crud.import." + error.code, error.params);
+        var detail = error && error.message ? error.message : typeof error === "string" ? error : "";
+        if (fallback === "parseFailed" && /xlsx|filereader/i.test(detail)) return this.t("crud.import.readerUnavailable");
+        return this.t("crud.import." + fallback) + (detail ? " " + detail : "");
+      },
+      isMappedElsewhere: function isMappedElsewhere(prop, index) {
+        return this.mapping.some(function (value, position) {
+          return position !== index && value === prop;
+        });
+      },
+      handleFileChange: function handleFileChange(upload) {
+        var _this4 = this;
+        return _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime.mark(function _callee() {
+          var file, operation, readOptions, parsed;
+          return _regeneratorRuntime.wrap(function _callee$(_context) {
+            while (1) switch (_context.prev = _context.next) {
+              case 0:
+                file = upload && upload.raw || upload || {};
+                _this4.invalidate();
+                operation = _this4.operation;
+                _this4.step = 0;
+                _this4.sheet = null;
+                _this4.sheetOptions = null;
+                _this4.mapping = [];
+                _this4.filename = file.name || "";
+                _this4.clearPreview();
+                _this4.parsing = true;
+                readOptions = cloneModel(_this4.readOptions);
+                _context.prev = 11;
+                validateCrudImportFileSize(file, readOptions);
+                if (!(!_this4.$Export || typeof _this4.$Export.xlsx !== "function")) {
+                  _context.next = 15;
+                  break;
+                }
+                throw new CrudImportError("readerUnavailable");
+              case 15:
+                _context.next = 17;
+                return _this4.$Export.xlsx(file, _objectSpread$r(_objectSpread$r({}, readOptions), {}, {
+                  raw: true,
+                  defval: ""
+                }));
+              case 17:
+                parsed = _context.sent;
+                if (_this4.isCurrent(operation)) {
+                  _context.next = 20;
+                  break;
+                }
+                return _context.abrupt("return");
+              case 20:
+                if (isModelEqual(readOptions, _this4.readOptions)) {
+                  _context.next = 22;
+                  break;
+                }
+                throw new CrudImportError("fileOptionsChanged");
+              case 22:
+                _this4.sheet = normalizeCrudImport(parsed, readOptions);
+                _this4.sheetOptions = readOptions;
+                _this4.mapping = autoMapCrudImport(_this4.sheet.headers, _this4.columns);
+                _context.next = 30;
+                break;
+              case 27:
+                _context.prev = 27;
+                _context.t0 = _context["catch"](11);
+                if (_this4.isCurrent(operation)) _this4.error = _this4.errorText(_context.t0, "parseFailed");
+              case 30:
+                _context.prev = 30;
+                if (_this4.isCurrent(operation)) _this4.parsing = false;
+                return _context.finish(30);
+              case 33:
+              case "end":
+                return _context.stop();
+            }
+          }, _callee, null, [[11, 27, 30, 33]]);
+        }))();
+      },
+      validateRows: function validateRows() {
+        var _this5 = this;
+        return _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime.mark(function _callee2() {
+          var operation, context, preview;
+          return _regeneratorRuntime.wrap(function _callee2$(_context2) {
+            while (1) switch (_context2.prev = _context2.next) {
+              case 0:
+                if (!(!_this5.sheet || _this5.busy)) {
+                  _context2.next = 2;
+                  break;
+                }
+                return _context2.abrupt("return");
+              case 2:
+                if (isModelEqual(_this5.sheetOptions, _this5.readOptions)) {
+                  _context2.next = 5;
+                  break;
+                }
+                _this5.invalidateFile();
+                return _context2.abrupt("return");
+              case 5:
+                operation = ++_this5.operation;
+                _this5.clearPreview();
+                context = cloneModel(_this5.getValidationInputs());
+                _this5.validationContext = context;
+                _this5.validating = true;
+                _context2.prev = 10;
+                _context2.next = 13;
+                return previewCrudImport(_this5.sheet, cloneModel(_this5.mapping), context.columns, context.dictionaries, _objectSpread$r(_objectSpread$r({}, context.options), {}, {
+                  filename: _this5.filename,
+                  props: context.props,
+                  requiredMessage: function requiredMessage(column) {
+                    return _this5.t("crud.import.required", {
+                      field: column.label || column.prop
+                    });
+                  },
+                  isCurrent: function isCurrent() {
+                    return _this5.isCurrent(operation) && _this5.contextMatches(context);
+                  }
+                }));
+              case 13:
+                preview = _context2.sent;
+                if (_this5.isCurrent(operation)) {
+                  _context2.next = 16;
+                  break;
+                }
+                return _context2.abrupt("return");
+              case 16:
+                if (_this5.contextMatches(context)) {
+                  _context2.next = 19;
+                  break;
+                }
+                _this5.invalidatePreview();
+                return _context2.abrupt("return");
+              case 19:
+                _this5.preview = preview;
+                _this5.previewContext = context;
+                _this5.validationContext = null;
+                _this5.step = 2;
+                _context2.next = 28;
+                break;
+              case 25:
+                _context2.prev = 25;
+                _context2.t0 = _context2["catch"](10);
+                if (_this5.isCurrent(operation)) {
+                  if (!_this5.contextMatches(context)) _this5.invalidatePreview();else _this5.error = _this5.errorText(_context2.t0, "validationFailed");
+                }
+              case 28:
+                _context2.prev = 28;
+                if (_this5.isCurrent(operation)) _this5.validating = false;
+                return _context2.finish(28);
+              case 31:
+              case "end":
+                return _context2.stop();
+            }
+          }, _callee2, null, [[10, 25, 28, 31]]);
+        }))();
+      },
+      submitImport: function submitImport() {
+        var _this6 = this;
+        if (this.submitting) return;
+        if (this.sheet && !isModelEqual(this.sheetOptions, this.readOptions)) {
+          this.invalidateFile();
+          return;
+        }
+        if (this.previewContext && !this.contextMatches(this.previewContext)) {
+          this.invalidatePreview();
+          return;
+        }
+        if (!this.canSubmit) return;
+        var operation = ++this.operation;
+        this.submitting = true;
+        this.error = "";
+        var rows = this.preview.filter(function (item) {
+          return !item.errors.length;
+        }).map(function (item) {
+          return cloneModel(item.row);
+        });
+        var context = {
+          filename: this.filename,
+          sheetName: this.sheet.sheetName,
+          mapping: this.sheet.headers.map(function (source, index) {
+            return {
+              source: source,
+              target: _this6.mapping[index] || ""
+            };
+          }).filter(function (item) {
+            return item.target;
+          })
+        };
+        var settled = false;
+        var done = function done(result) {
+          if (settled) return;
+          settled = true;
+          if (!_this6.isCurrent(operation)) return;
+          _this6.handleClose();
+          _this6.crud.$emit("import-success", cloneModel(rows), result, cloneModel(context));
+        };
+        var fail = function fail(error) {
+          if (settled) return;
+          settled = true;
+          if (!_this6.isCurrent(operation)) return;
+          _this6.submitting = false;
+          _this6.error = _this6.errorText(error, "submitFailed");
+        };
+        try {
+          var method = this.crud.tableOption.importMethod;
+          if (typeof method === "function") {
+            Promise.resolve().then(function () {
+              if (!_this6.isCurrent(operation)) return;
+              if (!_this6.contextMatches(_this6.previewContext)) {
+                fail(new CrudImportError("contextChanged"));
+                return;
+              }
+              return method(cloneModel(rows), cloneModel(context));
+            }).then(done)["catch"](fail);
+          } else {
+            var listener = this.crud.$.vnode.props && this.crud.$.vnode.props.onImportSubmit;
+            if (!(typeof listener === "function" || Array.isArray(listener) && listener.some(function (item) {
+              return typeof item === "function";
+            }))) {
+              fail(new CrudImportError("noHandler"));
+              return;
+            }
+            this.crud.$emit("import-submit", cloneModel(rows), done, fail, cloneModel(context));
+          }
+        } catch (error) {
+          fail(error);
+        }
+      }
+    },
+    beforeUnmount: function beforeUnmount() {
+      this.importUnmounted = true;
+      this.invalidate();
+    }
+  };
+
+  var _hoisted_1$U = {
+    "class": "avue-crud-import"
+  };
+  var _hoisted_2$G = {
+    key: 0,
+    "class": "avue-crud-import__step",
+    role: "status"
+  };
+  var _hoisted_3$x = {
+    key: 4,
+    "class": "avue-crud-import__upload"
+  };
+  var _hoisted_4$v = {
+    key: 0
+  };
+  var _hoisted_5$q = {
+    key: 1
+  };
+  var _hoisted_6$n = {
+    key: 6
+  };
+  function render$1f(_ctx, _cache, $props, $setup, $data, $options) {
+    var _component_el_step = vue.resolveComponent("el-step");
+    var _component_el_steps = vue.resolveComponent("el-steps");
+    var _component_el_alert = vue.resolveComponent("el-alert");
+    var _component_el_button = vue.resolveComponent("el-button");
+    var _component_el_upload = vue.resolveComponent("el-upload");
+    var _component_el_table_column = vue.resolveComponent("el-table-column");
+    var _component_el_option = vue.resolveComponent("el-option");
+    var _component_el_select = vue.resolveComponent("el-select");
+    var _component_el_table = vue.resolveComponent("el-table");
+    var _component_el_checkbox = vue.resolveComponent("el-checkbox");
+    var _component_el_tag = vue.resolveComponent("el-tag");
+    var _component_el_pagination = vue.resolveComponent("el-pagination");
+    var _component_el_dialog = vue.resolveComponent("el-dialog");
+    return $data.visible ? (vue.openBlock(), vue.createBlock(_component_el_dialog, {
+      key: 0,
+      modelValue: $data.visible,
+      "onUpdate:modelValue": _cache[4] || (_cache[4] = function ($event) {
+        return $data.visible = $event;
+      }),
+      title: _ctx.t('crud.import.title'),
+      width: $options.crud.isMobile ? '96%' : '80%',
+      "append-to-body": _ctx.$AVUE.appendToBody,
+      "before-close": $options.handleClose,
+      "close-on-click-modal": false
+    }, {
+      footer: vue.withCtx(function () {
+        return [vue.createVNode(_component_el_button, {
+          onClick: _cache[2] || (_cache[2] = function ($event) {
+            return $options.handleClose();
+          })
+        }, {
+          "default": vue.withCtx(function () {
+            return [vue.createTextVNode(vue.toDisplayString(_ctx.t('crud.import.cancel')), 1 /* TEXT */)];
+          }),
+          _: 1 /* STABLE */
+        }), $data.step > 0 ? (vue.openBlock(), vue.createBlock(_component_el_button, {
+          key: 0,
+          disabled: $options.busy,
+          onClick: $options.previous
+        }, {
+          "default": vue.withCtx(function () {
+            return [vue.createTextVNode(vue.toDisplayString(_ctx.t('crud.import.previous')), 1 /* TEXT */)];
+          }),
+          _: 1 /* STABLE */
+        }, 8 /* PROPS */, ["disabled", "onClick"])) : vue.createCommentVNode("v-if", true), $data.step === 0 ? (vue.openBlock(), vue.createBlock(_component_el_button, {
+          key: 1,
+          type: "primary",
+          disabled: !$data.sheet || $options.busy,
+          onClick: _cache[3] || (_cache[3] = function ($event) {
+            return $data.step = 1;
+          })
+        }, {
+          "default": vue.withCtx(function () {
+            return [vue.createTextVNode(vue.toDisplayString(_ctx.t('crud.import.next')), 1 /* TEXT */)];
+          }),
+          _: 1 /* STABLE */
+        }, 8 /* PROPS */, ["disabled"])) : $data.step === 1 ? (vue.openBlock(), vue.createBlock(_component_el_button, {
+          key: 2,
+          type: "primary",
+          loading: $data.validating,
+          disabled: $options.busy || !$data.mapping.some(Boolean),
+          onClick: $options.validateRows
+        }, {
+          "default": vue.withCtx(function () {
+            return [vue.createTextVNode(vue.toDisplayString(_ctx.t('crud.import.validate')), 1 /* TEXT */)];
+          }),
+          _: 1 /* STABLE */
+        }, 8 /* PROPS */, ["loading", "disabled", "onClick"])) : (vue.openBlock(), vue.createBlock(_component_el_button, {
+          key: 3,
+          type: "primary",
+          loading: $data.submitting,
+          disabled: !$options.canSubmit,
+          onClick: $options.submitImport
+        }, {
+          "default": vue.withCtx(function () {
+            return [vue.createTextVNode(vue.toDisplayString(_ctx.t('crud.import.submit')), 1 /* TEXT */)];
+          }),
+          _: 1 /* STABLE */
+        }, 8 /* PROPS */, ["loading", "disabled", "onClick"]))];
+      }),
+      "default": vue.withCtx(function () {
+        return [vue.createElementVNode("div", _hoisted_1$U, [$options.crud.isMobile ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_2$G, vue.toDisplayString($data.step + 1) + "/3 · " + vue.toDisplayString(_ctx.t(['crud.import.upload', 'crud.import.mapping', 'crud.import.preview'][$data.step])), 1 /* TEXT */)) : (vue.openBlock(), vue.createBlock(_component_el_steps, {
+          key: 1,
+          active: $data.step,
+          simple: ""
+        }, {
+          "default": vue.withCtx(function () {
+            return [vue.createVNode(_component_el_step, {
+              title: _ctx.t('crud.import.upload')
+            }, null, 8 /* PROPS */, ["title"]), vue.createVNode(_component_el_step, {
+              title: _ctx.t('crud.import.mapping')
+            }, null, 8 /* PROPS */, ["title"]), vue.createVNode(_component_el_step, {
+              title: _ctx.t('crud.import.preview')
+            }, null, 8 /* PROPS */, ["title"])];
+          }),
+          _: 1 /* STABLE */
+        }, 8 /* PROPS */, ["active"])), $data.error ? (vue.openBlock(), vue.createBlock(_component_el_alert, {
+          key: 2,
+          title: $data.error,
+          type: "error",
+          closable: false,
+          "show-icon": ""
+        }, null, 8 /* PROPS */, ["title"])) : vue.createCommentVNode("v-if", true), !$data.columns.length ? (vue.openBlock(), vue.createBlock(_component_el_alert, {
+          key: 3,
+          title: _ctx.t('crud.import.noColumns'),
+          type: "warning",
+          closable: false
+        }, null, 8 /* PROPS */, ["title"])) : vue.createCommentVNode("v-if", true), $data.step === 0 ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_3$x, [vue.createVNode(_component_el_upload, {
+          action: "#",
+          accept: ".xlsx,.xls,.csv",
+          "auto-upload": false,
+          "show-file-list": false,
+          "on-change": $options.handleFileChange,
+          disabled: !$data.columns.length || $data.submitting
+        }, {
+          tip: vue.withCtx(function () {
+            return [vue.createElementVNode("div", null, vue.toDisplayString(_ctx.t('crud.import.fileHint')), 1 /* TEXT */)];
+          }),
+          "default": vue.withCtx(function () {
+            return [vue.createVNode(_component_el_button, {
+              type: "primary",
+              loading: $data.parsing
+            }, {
+              "default": vue.withCtx(function () {
+                return [vue.createTextVNode(vue.toDisplayString(_ctx.t('crud.import.chooseFile')), 1 /* TEXT */)];
+              }),
+              _: 1 /* STABLE */
+            }, 8 /* PROPS */, ["loading"])];
+          }),
+          _: 1 /* STABLE */
+        }, 8 /* PROPS */, ["on-change", "disabled"]), $data.filename ? (vue.openBlock(), vue.createElementBlock("p", _hoisted_4$v, vue.toDisplayString(_ctx.t('crud.import.filename')) + ": " + vue.toDisplayString($data.filename), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true), $data.sheet ? (vue.openBlock(), vue.createElementBlock("p", _hoisted_5$q, vue.toDisplayString(_ctx.t('crud.import.worksheet')) + ": " + vue.toDisplayString($data.sheet.sheetName), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true)])) : $data.step === 1 && $data.sheet ? (vue.openBlock(), vue.createBlock(_component_el_table, {
+          key: 5,
+          data: $options.mappingRows,
+          "row-key": "index",
+          "max-height": "420"
+        }, {
+          "default": vue.withCtx(function () {
+            return [vue.createVNode(_component_el_table_column, {
+              prop: "source",
+              label: _ctx.t('crud.import.source'),
+              "min-width": "150"
+            }, null, 8 /* PROPS */, ["label"]), vue.createVNode(_component_el_table_column, {
+              label: _ctx.t('crud.import.sample'),
+              "min-width": "150"
+            }, {
+              "default": vue.withCtx(function (scope) {
+                return [vue.createTextVNode(vue.toDisplayString($options.displayValue(scope.row.sample)), 1 /* TEXT */)];
+              }),
+              _: 1 /* STABLE */
+            }, 8 /* PROPS */, ["label"]), vue.createVNode(_component_el_table_column, {
+              label: _ctx.t('crud.import.target'),
+              "min-width": "220"
+            }, {
+              "default": vue.withCtx(function (scope) {
+                return [vue.createVNode(_component_el_select, {
+                  modelValue: $data.mapping[scope.row.index],
+                  "onUpdate:modelValue": function onUpdateModelValue($event) {
+                    return $data.mapping[scope.row.index] = $event;
+                  },
+                  clearable: "",
+                  filterable: "",
+                  placeholder: _ctx.t('crud.import.skip'),
+                  disabled: $data.validating,
+                  onChange: $options.clearPreview
+                }, {
+                  "default": vue.withCtx(function () {
+                    return [(vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList($data.columns, function (column) {
+                      return vue.openBlock(), vue.createBlock(_component_el_option, {
+                        key: column.prop,
+                        label: column.label || column.prop,
+                        value: column.prop,
+                        disabled: $options.isMappedElsewhere(column.prop, scope.row.index)
+                      }, null, 8 /* PROPS */, ["label", "value", "disabled"]);
+                    }), 128 /* KEYED_FRAGMENT */))];
+                  }),
+                  _: 2 /* DYNAMIC */
+                }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["modelValue", "onUpdate:modelValue", "placeholder", "disabled", "onChange"])];
+              }),
+              _: 1 /* STABLE */
+            }, 8 /* PROPS */, ["label"])];
+          }),
+          _: 1 /* STABLE */
+        }, 8 /* PROPS */, ["data"])) : $data.step === 2 ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_6$n, [vue.createVNode(_component_el_alert, {
+          title: $options.summary,
+          type: $options.invalidCount ? 'warning' : 'success',
+          closable: false
+        }, null, 8 /* PROPS */, ["title", "type"]), $options.invalidCount ? (vue.openBlock(), vue.createBlock(_component_el_checkbox, {
+          key: 0,
+          modelValue: $data.excludeInvalid,
+          "onUpdate:modelValue": _cache[0] || (_cache[0] = function ($event) {
+            return $data.excludeInvalid = $event;
+          }),
+          disabled: $data.submitting
+        }, {
+          "default": vue.withCtx(function () {
+            return [vue.createTextVNode(vue.toDisplayString(_ctx.t('crud.import.excludeInvalid')), 1 /* TEXT */)];
+          }),
+          _: 1 /* STABLE */
+        }, 8 /* PROPS */, ["modelValue", "disabled"])) : vue.createCommentVNode("v-if", true), vue.createVNode(_component_el_table, {
+          data: $options.previewPage,
+          "row-key": "rowNumber",
+          "max-height": "420"
+        }, {
+          "default": vue.withCtx(function () {
+            return [vue.createVNode(_component_el_table_column, {
+              prop: "rowNumber",
+              label: _ctx.t('crud.import.rowNumber'),
+              width: "110"
+            }, null, 8 /* PROPS */, ["label"]), (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList($options.previewColumns, function (column) {
+              return vue.openBlock(), vue.createBlock(_component_el_table_column, {
+                key: column.prop,
+                label: column.label || column.prop,
+                "min-width": "150"
+              }, {
+                "default": vue.withCtx(function (scope) {
+                  return [vue.createTextVNode(vue.toDisplayString($options.displayValue(scope.row.row[column.prop])), 1 /* TEXT */)];
+                }),
+                _: 2 /* DYNAMIC */
+              }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["label"]);
+            }), 128 /* KEYED_FRAGMENT */)), vue.createVNode(_component_el_table_column, {
+              label: _ctx.t('crud.import.status'),
+              "min-width": "240"
+            }, {
+              "default": vue.withCtx(function (scope) {
+                return [!scope.row.errors.length ? (vue.openBlock(), vue.createBlock(_component_el_tag, {
+                  key: 0,
+                  type: "success"
+                }, {
+                  "default": vue.withCtx(function () {
+                    return [vue.createTextVNode(vue.toDisplayString(_ctx.t('crud.import.valid')), 1 /* TEXT */)];
+                  }),
+                  _: 1 /* STABLE */
+                })) : vue.createCommentVNode("v-if", true), (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(scope.row.errors, function (issue, index) {
+                  return vue.openBlock(), vue.createElementBlock("div", {
+                    key: "".concat(issue.prop, ":").concat(index),
+                    "class": "avue-crud-import__issue"
+                  }, vue.toDisplayString($options.issueText(issue)), 1 /* TEXT */);
+                }), 128 /* KEYED_FRAGMENT */))];
+              }),
+              _: 1 /* STABLE */
+            }, 8 /* PROPS */, ["label"])];
+          }),
+          _: 1 /* STABLE */
+        }, 8 /* PROPS */, ["data"]), vue.createVNode(_component_el_pagination, {
+          "current-page": $data.page,
+          "onUpdate:currentPage": _cache[1] || (_cache[1] = function ($event) {
+            return $data.page = $event;
+          }),
+          "page-size": $data.pageSize,
+          total: $data.preview.length,
+          layout: "prev, pager, next, total"
+        }, null, 8 /* PROPS */, ["current-page", "page-size", "total"])])) : vue.createCommentVNode("v-if", true)])];
+      }),
+      _: 1 /* STABLE */
+    }, 8 /* PROPS */, ["modelValue", "title", "width", "append-to-body", "before-close"])) : vue.createCommentVNode("v-if", true);
+  }
+
+  script$1f.render = render$1f;
+  script$1f.__file = "packages/element-plus/crud/dialog/dialog-import.vue";
+
+  function ownKeys$q(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+  function _objectSpread$q(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$q(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$q(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+  function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
+  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+  function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: true } : { done: false, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = true, u = false; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = true, o = r; }, f: function f() { try { a || null == t["return"] || t["return"](); } finally { if (u) throw o; } } }; }
+  function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+  function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+  var PREFIX = 'AVUE_QUERY_VIEWS:';
+  var nextId = 0;
+  var own = function own(value, key) {
+    return Object.prototype.hasOwnProperty.call(value || {}, key);
+  };
+  var isRecord = function isRecord(value) {
+    return !!value && Object.prototype.toString.call(value) === '[object Object]';
+  };
+  var getSearchDatePaths = function getSearchDatePaths(search) {
+    var paths = [];
+    var ancestors = new WeakSet();
+    var _visit = function visit(value, path) {
+      if (value instanceof Date) {
+        if (Number.isFinite(value.getTime())) paths.push(path);
+        return;
+      }
+      if (!value || _typeof$1(value) !== 'object' || ancestors.has(value)) return;
+      ancestors.add(value);
+      Object.keys(value).forEach(function (key) {
+        return _visit(value[key], [].concat(_toConsumableArray(path), [key]));
+      });
+      ancestors["delete"](value);
+    };
+    _visit(search, []);
+    return paths;
+  };
+  var restoreSearchDates = function restoreSearchDates(search, paths) {
+    if (!Array.isArray(paths)) return;
+    paths.forEach(function (path) {
+      if (!Array.isArray(path) || !path.length || path.some(function (key) {
+        return typeof key !== 'string';
+      })) return;
+      var parent = search;
+      var _iterator = _createForOfIteratorHelper(path.slice(0, -1)),
+        _step;
+      try {
+        for (_iterator.s(); !(_step = _iterator.n()).done;) {
+          var _key = _step.value;
+          if (!parent || _typeof$1(parent) !== 'object' || !own(parent, _key)) return;
+          parent = parent[_key];
+        }
+      } catch (err) {
+        _iterator.e(err);
+      } finally {
+        _iterator.f();
+      }
+      var key = path[path.length - 1];
+      if (!parent || _typeof$1(parent) !== 'object' || !own(parent, key) || typeof parent[key] !== 'string') return;
+      var value = new Date(parent[key]);
+      if (Number.isFinite(value.getTime())) Object.defineProperty(parent, key, {
+        value: value,
+        enumerable: true,
+        writable: true,
+        configurable: true
+      });
+    });
+  };
+  var QueryViewError = /*#__PURE__*/function (_Error) {
+    function QueryViewError(code) {
+      var _this;
+      _classCallCheck(this, QueryViewError);
+      _this = _callSuper(this, QueryViewError, [code]);
+      _this.code = code;
+      return _this;
+    }
+    _inherits(QueryViewError, _Error);
+    return _createClass(QueryViewError);
+  }(/*#__PURE__*/_wrapNativeSuper(Error));
+  var queryViewColumns = function queryViewColumns() {
+    var columns = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
+    var list = Array.isArray(columns) ? columns : Object.keys(columns || {}).map(function (prop) {
+      var _a;
+      return _objectSpread$q(_objectSpread$q({}, columns[prop] || {}), {}, {
+        prop: ((_a = columns[prop]) === null || _a === void 0 ? void 0 : _a.prop) || prop
+      });
+    });
+    return list.filter(function (column) {
+      return column && _typeof$1(column) === 'object';
+    });
+  };
+  var _queryViewLeafColumns = function queryViewLeafColumns() {
+    var columns = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
+    var result = [];
+    queryViewColumns(columns).forEach(function (column) {
+      if (Array.isArray(column.children) && column.children.length) result.push.apply(result, _toConsumableArray(_queryViewLeafColumns(column.children)));else if (typeof column.prop === 'string') result.push(column);
+    });
+    return result;
+  };
+  var _queryViewLayoutProps = function queryViewLayoutProps() {
+    var columns = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
+    var result = new Set();
+    queryViewColumns(columns).forEach(function (column) {
+      if (typeof column.prop === 'string') result.add(column.prop);
+      if (Array.isArray(column.children)) _queryViewLayoutProps(column.children).forEach(function (prop) {
+        return result.add(prop);
+      });
+    });
+    return result;
+  };
+  var LAYOUT_KEYS = ['hide', 'fixed', 'width'];
+  // Query views restore presentation only. Filter choices and sorting capabilities
+  // belong to the current schema, including when reading older column-state data.
+  var createQueryColumnState = function createQueryColumnState() {
+    var columns = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
+    var state = {
+      version: 1,
+      columns: []
+    };
+    var _visit2 = function visit(list) {
+      list.forEach(function (column, order) {
+        if (typeof column.prop === 'string') {
+          var item = {
+            prop: column.prop,
+            order: order
+          };
+          LAYOUT_KEYS.forEach(function (key) {
+            if (column[key] !== undefined) Object.assign(item, _defineProperty$1({}, key, cloneModel(column[key])));
+          });
+          state.columns.push(item);
+        }
+        if (Array.isArray(column.children)) _visit2(column.children);
+      });
+    };
+    _visit2(queryViewColumns(columns));
+    return state;
+  };
+  var applyQueryColumnState = function applyQueryColumnState(columns, state) {
+    if (!state || !Array.isArray(state.columns)) return columns;
+    var saved = new Map(state.columns.filter(function (item) {
+      return item && typeof item.prop === 'string';
+    }).map(function (item) {
+      return [item.prop, item];
+    }));
+    var _visit3 = function visit(list) {
+      var originalOrder = new Map(list.map(function (column, index) {
+        return [column, index];
+      }));
+      list.forEach(function (column) {
+        var item = saved.get(column.prop);
+        if (item) LAYOUT_KEYS.forEach(function (key) {
+          if (item[key] !== undefined) column[key] = cloneModel(item[key]);
+        });
+        if (Array.isArray(column.children)) _visit3(column.children);
+      });
+      list.sort(function (left, right) {
+        var _a, _b;
+        var leftOrder = (_a = saved.get(left.prop)) === null || _a === void 0 ? void 0 : _a.order;
+        var rightOrder = (_b = saved.get(right.prop)) === null || _b === void 0 ? void 0 : _b.order;
+        return (Number.isFinite(leftOrder) ? leftOrder : originalOrder.get(left)) - (Number.isFinite(rightOrder) ? rightOrder : originalOrder.get(right)) || originalOrder.get(left) - originalOrder.get(right);
+      });
+    };
+    _visit3(columns);
+    return columns;
+  };
+  var queryViewFields = function queryViewFields() {
+    var columns = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
+    var fields = [];
+    _queryViewLeafColumns(columns).forEach(function (column) {
+      fields.push(column.prop);
+      if (column.searchProp) fields.push(column.searchProp);
+    });
+    return Array.from(new Set(fields));
+  };
+  var normalizeQuerySort = function normalizeQuerySort(value, props) {
+    var prop = value && (value.prop || value.property);
+    return typeof prop === 'string' && (!props || props.has(prop)) && ['ascending', 'descending'].includes(value.order) ? {
+      prop: prop,
+      order: value.order
+    } : null;
+  };
+  var normalizeQueryViews = function normalizeQueryViews(input) {
+    if (input == null) return [];
+    var list = Array.isArray(input) ? input : input.version === 1 ? input.views : null;
+    if (!Array.isArray(list)) throw new QueryViewError('invalidCache');
+    var ids = new Set();
+    var names = new Set();
+    return list.map(function (item) {
+      if (!isRecord(item) || typeof item.id !== 'string' || !item.id || typeof item.name !== 'string' || !item.name.trim() || !isRecord(item.search) || item.version !== undefined && item.version !== 1) throw new QueryViewError('invalidCache');
+      var name = item.name.trim();
+      if (ids.has(item.id) || names.has(name.toLowerCase())) throw new QueryViewError('invalidCache');
+      ids.add(item.id);
+      names.add(name.toLowerCase());
+      var filters = {};
+      var search = cloneModel(item.search);
+      // JSON omits undefined object values. Keep explicit clears distinct from
+      // fields introduced by a later schema, which should retain their defaults.
+      (Array.isArray(item.emptySearchFields) ? item.emptySearchFields : []).forEach(function (prop) {
+        if (typeof prop === 'string' && !own(search, prop)) search[prop] = undefined;
+      });
+      var emptySearchFields = Object.keys(search).filter(function (prop) {
+        return search[prop] === undefined;
+      });
+      // Only fields recorded as real Dates are revived. ISO business strings
+      // without date metadata retain their original model type.
+      restoreSearchDates(search, item.searchDatePaths);
+      var searchDatePaths = getSearchDatePaths(search);
+      Object.keys(item.filters || {}).forEach(function (prop) {
+        if (Array.isArray(item.filters[prop])) filters[prop] = cloneModel(item.filters[prop]);
+      });
+      return _objectSpread$q(_objectSpread$q(_objectSpread$q({
+        version: 1,
+        id: item.id,
+        name: name,
+        search: search
+      }, emptySearchFields.length ? {
+        emptySearchFields: emptySearchFields
+      } : {}), searchDatePaths.length ? {
+        searchDatePaths: searchDatePaths
+      } : {}), {}, {
+        fields: Array.isArray(item.fields) ? item.fields.filter(function (prop) {
+          return typeof prop === 'string';
+        }) : [],
+        sort: normalizeQuerySort(item.sort),
+        filters: filters,
+        columns: cloneModel(item.columns && Array.isArray(item.columns.columns) ? item.columns : {
+          version: 1,
+          columns: []
+        })
+      }, Number.isFinite(item.pageSize) && item.pageSize > 0 ? {
+        pageSize: item.pageSize
+      } : {});
+    });
+  };
+  var upsertQueryView = function upsertQueryView(views, value, name, id) {
+    var trimmed = typeof name === 'string' ? name.trim() : '';
+    if (!trimmed) throw new QueryViewError('invalidName');
+    if (id && !views.some(function (view) {
+      return view.id === id;
+    })) throw new QueryViewError('notFound');
+    if (views.some(function (view) {
+      return view.id !== id && view.name.toLowerCase() === trimmed.toLowerCase();
+    })) {
+      throw new QueryViewError('duplicateName');
+    }
+    var view = normalizeQueryViews([_objectSpread$q(_objectSpread$q({}, cloneModel(value)), {}, {
+      version: 1,
+      id: id || "qv-".concat(Date.now().toString(36), "-").concat((++nextId).toString(36)),
+      name: trimmed
+    })])[0];
+    return {
+      view: view,
+      views: id ? views.map(function (item) {
+        return item.id === id ? view : cloneModel(item);
+      }) : [].concat(_toConsumableArray(cloneModel(views)), [view])
+    };
+  };
+  // Saved schema fields can be dropped after a column is removed; custom-slot
+  // keys were never schema fields and remain valid across table revisions.
+  var resolveQueryView = function resolveQueryView(view, defaults, columns) {
+    var _a;
+    var result = cloneModel(view);
+    var fields = new Set(queryViewFields(columns));
+    var leaves = new Map(_queryViewLeafColumns(columns).map(function (column) {
+      return [column.prop, column];
+    }));
+    var props = new Set(leaves.keys());
+    var layoutProps = _queryViewLayoutProps(columns);
+    var search = {};
+    Object.keys(defaults.search).forEach(function (prop) {
+      if (!defaults.fields.includes(prop) || fields.has(prop)) search[prop] = cloneModel(defaults.search[prop]);
+    });
+    Object.keys(view.search).forEach(function (prop) {
+      if (!view.fields.includes(prop) || fields.has(prop)) search[prop] = cloneModel(view.search[prop]);
+    });
+    result.search = search;
+    result.sort = normalizeQuerySort(view.sort, props);
+    if (result.sort && ((_a = leaves.get(result.sort.prop)) === null || _a === void 0 ? void 0 : _a.sortable) === false) result.sort = null;
+    result.filters = {};
+    Object.keys(view.filters).forEach(function (prop) {
+      var column = leaves.get(prop);
+      if (!column || column.filters === false) return;
+      if (Array.isArray(column.filters)) {
+        var choices = column.filters.filter(function (item) {
+          return item && own(item, 'value');
+        });
+        var selected = view.filters[prop].filter(function (value) {
+          return choices.some(function (item) {
+            return isModelEqual(item.value, value);
+          });
+        });
+        if (selected.length) result.filters[prop] = cloneModel(selected);
+      } else result.filters[prop] = cloneModel(view.filters[prop]);
+    });
+    result.columns.columns = result.columns.columns.filter(function (column) {
+      return column && layoutProps.has(column.prop);
+    });
+    return result;
+  };
+  var getQueryViewStorageKey = function getQueryViewStorageKey(key) {
+    return "".concat(PREFIX).concat(key);
+  };
+  var normalizeQueryViewStorage = function normalizeQueryViewStorage(type) {
+    return type === 'session' || type === 'sessionStorage' ? 'sessionStorage' : 'localStorage';
+  };
+  var storageFor = function storageFor(type) {
+    if (typeof window === 'undefined') return null;
+    return normalizeQueryViewStorage(type) === 'sessionStorage' ? window.sessionStorage : window.localStorage;
+  };
+  var loadQueryViews = function loadQueryViews(key, type) {
+    if (!key) return {
+      views: []
+    };
+    var raw;
+    try {
+      var storage = storageFor(type);
+      if (!storage) return {
+        views: [],
+        error: 'storageUnavailable'
+      };
+      raw = storage.getItem(getQueryViewStorageKey(key));
+    } catch (_a) {
+      return {
+        views: [],
+        error: 'storageUnavailable'
+      };
+    }
+    if (!raw) return {
+      views: []
+    };
+    try {
+      return {
+        views: normalizeQueryViews(JSON.parse(raw))
+      };
+    } catch (_b) {
+      return {
+        views: [],
+        error: 'invalidCache'
+      };
+    }
+  };
+  var saveQueryViews = function saveQueryViews(key, views, type) {
+    if (!key) return {};
+    try {
+      var storage = storageFor(type);
+      if (!storage) return {
+        error: 'storageUnavailable'
+      };
+      storage.setItem(getQueryViewStorageKey(key), JSON.stringify({
+        version: 1,
+        views: normalizeQueryViews(views)
+      }));
+      return {};
+    } catch (_a) {
+      return {
+        error: 'storageUnavailable'
+      };
+    }
+  };
+  var clearPreviousQuery = function clearPreviousQuery(current, next) {
+    var result = cloneModel(next);
+    Object.keys(current || {}).forEach(function (prop) {
+      if (own(next, prop)) return;
+      var value = current[prop];
+      result[prop] = Array.isArray(value) ? [] : isRecord(value) ? {} : typeof value === 'number' || typeof value === 'boolean' ? undefined : value == null ? value : '';
+    });
+    return result;
+  };
+
+  function ownKeys$p(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+  function _objectSpread$p(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$p(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$p(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+  var runtimes = new WeakMap();
+  var runtimeFor = function runtimeFor(safe) {
+    var state = runtimes.get(safe);
+    if (!state) {
+      state = {
+        unmounted: false,
+        epoch: 0,
+        load: 0,
+        write: 0,
+        apply: 0,
+        memory: new Map(),
+        defaultsByKey: new Map(),
+        writes: new Map()
+      };
+      runtimes.set(safe, state);
+    }
+    return state;
+  };
+  var memoryKey = function memoryKey(settings) {
+    return "".concat(settings.storage, ":").concat(settings.key);
+  };
+  var sameSettings = function sameSettings(left, right) {
+    return left && right && left.key === right.key && left.storage === right.storage && left.load === right.load && left.save === right.save;
+  };
+  var isPreparedCurrent = function isPreparedCurrent(_ref) {
+    var state = _ref.state,
+      epoch = _ref.epoch,
+      write = _ref.write;
+    return !state.unmounted && state.epoch === epoch && (write === undefined || state.write === write);
+  };
+  var queryView = {
+    emits: ['query-view-change'],
+    data: function data() {
+      return {
+        queryViews: [],
+        activeQueryViewId: '',
+        queryViewLoading: false,
+        queryViewApplying: false,
+        queryViewSort: null,
+        queryViewFilters: {},
+        queryViewError: '',
+        queryViewErrorDetail: null
+      };
+    },
+    watch: {
+      tableOption: function tableOption() {
+        this.initializeQueryViews();
+      }
+    },
+    mounted: function mounted() {
+      this.initializeQueryViews();
+    },
+    beforeUnmount: function beforeUnmount() {
+      var state = runtimeFor(this);
+      state.unmounted = true;
+      state.epoch++;
+      state.load++;
+      state.write++;
+      state.apply++;
+    },
+    methods: {
+      captureQuerySort: function captureQuerySort(value) {
+        if (!this.queryViewEnabled || this.queryViewApplying) return;
+        runtimeFor(this).sortCaptured = true;
+        this.queryViewSort = normalizeQuerySort(value);
+      },
+      captureQueryFilters: function captureQueryFilters(filters) {
+        if (!this.queryViewEnabled || this.queryViewApplying) return;
+        var next = cloneModel(this.queryViewFilters);
+        Object.keys(filters || {}).forEach(function (prop) {
+          if (Array.isArray(filters[prop])) next[prop] = cloneModel(filters[prop]);
+        });
+        this.queryViewFilters = next;
+      },
+      getQueryViewSnapshot: function getQueryViewSnapshot() {
+        var _a, _b, _c;
+        var columns = this.columnOption || queryViewColumns(this.tableOption.column);
+        return cloneModel({
+          version: 1,
+          id: '',
+          name: '',
+          search: this.search || {},
+          fields: queryViewFields(columns),
+          sort: this.queryViewSort,
+          filters: this.queryViewFilters,
+          columns: createQueryColumnState(columns),
+          pageSize: ((_a = this.page) === null || _a === void 0 ? void 0 : _a.pageSize) || ((_c = (_b = this.$refs.tablePage) === null || _b === void 0 ? void 0 : _b.defaultPage) === null || _c === void 0 ? void 0 : _c.pageSize) || 10
+        });
+      },
+      setQueryViewError: function setQueryViewError(error, fallback) {
+        this.queryViewError = error instanceof QueryViewError ? error.code : fallback;
+        this.queryViewErrorDetail = error || null;
+      },
+      prepareQueryViews: function prepareQueryViews() {
+        var _this = this;
+        return _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime.mark(function _callee() {
+          var state, option, settings, context, previousContext, filters;
+          return _regeneratorRuntime.wrap(function _callee$(_context) {
+            while (1) switch (_context.prev = _context.next) {
+              case 0:
+                _context.next = 2;
+                return _this.$nextTick();
+              case 2:
+                _context.next = 4;
+                return _this.$nextTick();
+              case 4:
+                state = runtimeFor(_this);
+                if (!(state.unmounted || !_this.queryViewEnabled)) {
+                  _context.next = 7;
+                  break;
+                }
+                return _context.abrupt("return", null);
+              case 7:
+                option = _this.tableOption;
+                settings = {
+                  key: String(option.queryViewKey || option.tableId || option.columnStateKey || ''),
+                  storage: normalizeQueryViewStorage(option.queryViewStorage),
+                  load: option.queryViewLoad,
+                  save: option.queryViewSave
+                };
+                if (!sameSettings(state.settings, settings)) {
+                  context = memoryKey(settings);
+                  if (state.context !== context) {
+                    previousContext = state.context;
+                    state.context = context;
+                    state.defaults = cloneModel(state.defaultsByKey.get(context));
+                    if (previousContext !== undefined || !state.sortCaptured) {
+                      _this.queryViewSort = normalizeQuerySort(option.defaultSort);
+                    }
+                    filters = {};
+                    _queryViewLeafColumns(_this.columnOption || []).forEach(function (column) {
+                      if (Array.isArray(column.filteredValue)) filters[column.prop] = cloneModel(column.filteredValue);
+                    });
+                    _this.queryViewFilters = previousContext === undefined ? _objectSpread$p(_objectSpread$p({}, filters), _this.queryViewFilters) : filters;
+                  }
+                  state.epoch++;
+                  state.load++;
+                  state.write++;
+                  state.apply++;
+                  state.settings = settings;
+                  _this.queryViews = cloneModel(state.memory.get(memoryKey(settings)) || []);
+                  _this.activeQueryViewId = '';
+                  _this.queryViewLoading = false;
+                  _this.queryViewApplying = false;
+                }
+                if (!state.defaults) {
+                  state.defaults = _this.getQueryViewSnapshot();
+                  state.defaultsByKey.set(memoryKey(settings), cloneModel(state.defaults));
+                }
+                return _context.abrupt("return", {
+                  state: state,
+                  settings: settings,
+                  epoch: state.epoch
+                });
+              case 12:
+              case "end":
+                return _context.stop();
+            }
+          }, _callee);
+        }))();
+      },
+      initializeQueryViews: function initializeQueryViews() {
+        var _this2 = this;
+        return _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime.mark(function _callee2() {
+          var state, prepared;
+          return _regeneratorRuntime.wrap(function _callee2$(_context2) {
+            while (1) switch (_context2.prev = _context2.next) {
+              case 0:
+                if (_this2.queryViewEnabled) {
+                  _context2.next = 4;
+                  break;
+                }
+                state = runtimeFor(_this2);
+                if (state.settings) {
+                  state.epoch++;
+                  state.settings = undefined;
+                  _this2.queryViewLoading = false;
+                  _this2.queryViewApplying = false;
+                }
+                return _context2.abrupt("return");
+              case 4:
+                _context2.next = 6;
+                return _this2.prepareQueryViews();
+              case 6:
+                prepared = _context2.sent;
+                if (!(!prepared || prepared.state.loadedEpoch === prepared.epoch)) {
+                  _context2.next = 9;
+                  break;
+                }
+                return _context2.abrupt("return");
+              case 9:
+                prepared.state.loadedEpoch = prepared.epoch;
+                _context2.next = 12;
+                return _this2.reloadQueryViews();
+              case 12:
+              case "end":
+                return _context2.stop();
+            }
+          }, _callee2);
+        }))();
+      },
+      reloadQueryViews: function reloadQueryViews() {
+        var _this3 = this;
+        return _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime.mark(function _callee3() {
+          var prepared, state, settings, epoch, token, current, views, warning, result;
+          return _regeneratorRuntime.wrap(function _callee3$(_context3) {
+            while (1) switch (_context3.prev = _context3.next) {
+              case 0:
+                _context3.next = 2;
+                return _this3.prepareQueryViews();
+              case 2:
+                prepared = _context3.sent;
+                if (prepared) {
+                  _context3.next = 5;
+                  break;
+                }
+                return _context3.abrupt("return", null);
+              case 5:
+                state = prepared.state, settings = prepared.settings, epoch = prepared.epoch;
+                token = ++state.load;
+                state.write++;
+                state.loadedEpoch = epoch;
+                _this3.queryViewLoading = true;
+                _this3.queryViewError = '';
+                _this3.queryViewErrorDetail = null;
+                current = function current() {
+                  return !state.unmounted && state.epoch === epoch && state.load === token;
+                };
+                _context3.prev = 13;
+                _context3.next = 16;
+                return (state.writes.get(memoryKey(settings)) || Promise.resolve())["catch"](function () {});
+              case 16:
+                if (current()) {
+                  _context3.next = 18;
+                  break;
+                }
+                return _context3.abrupt("return", null);
+              case 18:
+                views = state.memory.get(memoryKey(settings)) || [];
+                warning = settings.key ? '' : 'memoryOnly';
+                if (!settings.key) {
+                  _context3.next = 32;
+                  break;
+                }
+                if (!(typeof settings.load === 'function')) {
+                  _context3.next = 29;
+                  break;
+                }
+                _context3.t0 = normalizeQueryViews;
+                _context3.next = 25;
+                return settings.load(settings.key);
+              case 25:
+                _context3.t1 = _context3.sent;
+                views = (0, _context3.t0)(_context3.t1);
+                _context3.next = 32;
+                break;
+              case 29:
+                result = loadQueryViews(settings.key, settings.storage);
+                views = result.error ? views : result.views;
+                warning = result.error || '';
+              case 32:
+                if (current()) {
+                  _context3.next = 34;
+                  break;
+                }
+                return _context3.abrupt("return", null);
+              case 34:
+                _this3.queryViews = cloneModel(views);
+                state.memory.set(memoryKey(settings), cloneModel(views));
+                if (!views.some(function (view) {
+                  return view.id === _this3.activeQueryViewId;
+                })) _this3.activeQueryViewId = '';
+                _this3.queryViewError = warning;
+                return _context3.abrupt("return", cloneModel(views));
+              case 41:
+                _context3.prev = 41;
+                _context3.t2 = _context3["catch"](13);
+                if (current()) _this3.setQueryViewError(_context3.t2, 'loadFailed');
+                return _context3.abrupt("return", null);
+              case 45:
+                _context3.prev = 45;
+                if (current()) _this3.queryViewLoading = false;
+                return _context3.finish(45);
+              case 48:
+              case "end":
+                return _context3.stop();
+            }
+          }, _callee3, null, [[13, 41, 45, 48]]);
+        }))();
+      },
+      persistQueryViews: function persistQueryViews(views, prepared) {
+        var _this4 = this;
+        return _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime.mark(function _callee5() {
+          var state, settings, epoch, token, current, context, write;
+          return _regeneratorRuntime.wrap(function _callee5$(_context5) {
+            while (1) switch (_context5.prev = _context5.next) {
+              case 0:
+                state = prepared.state, settings = prepared.settings, epoch = prepared.epoch;
+                token = ++state.write;
+                prepared.write = token;
+                state.load++;
+                _this4.queryViewLoading = true;
+                _this4.queryViewError = '';
+                _this4.queryViewErrorDetail = null;
+                current = function current() {
+                  return !state.unmounted && state.epoch === epoch && state.write === token;
+                };
+                context = memoryKey(settings);
+                write = (state.writes.get(context) || Promise.resolve())["catch"](function () {}).then(/*#__PURE__*/_asyncToGenerator(/*#__PURE__*/_regeneratorRuntime.mark(function _callee4() {
+                  var warning;
+                  return _regeneratorRuntime.wrap(function _callee4$(_context4) {
+                    while (1) switch (_context4.prev = _context4.next) {
+                      case 0:
+                        if (current()) {
+                          _context4.next = 2;
+                          break;
+                        }
+                        return _context4.abrupt("return", false);
+                      case 2:
+                        warning = settings.key ? '' : 'memoryOnly';
+                        if (!settings.key) {
+                          _context4.next = 10;
+                          break;
+                        }
+                        if (!(typeof settings.save === 'function')) {
+                          _context4.next = 9;
+                          break;
+                        }
+                        _context4.next = 7;
+                        return settings.save(cloneModel(views), settings.key);
+                      case 7:
+                        _context4.next = 10;
+                        break;
+                      case 9:
+                        warning = saveQueryViews(settings.key, views, settings.storage).error || '';
+                      case 10:
+                        if (current()) {
+                          _context4.next = 12;
+                          break;
+                        }
+                        return _context4.abrupt("return", false);
+                      case 12:
+                        state.memory.set(memoryKey(settings), cloneModel(views));
+                        _this4.queryViews = cloneModel(views);
+                        _this4.queryViewError = warning;
+                        return _context4.abrupt("return", true);
+                      case 16:
+                      case "end":
+                        return _context4.stop();
+                    }
+                  }, _callee4);
+                })));
+                state.writes.set(context, write);
+                _context5.prev = 11;
+                _context5.next = 14;
+                return write;
+              case 14:
+                return _context5.abrupt("return", _context5.sent);
+              case 17:
+                _context5.prev = 17;
+                _context5.t0 = _context5["catch"](11);
+                if (current()) _this4.setQueryViewError(_context5.t0, 'saveFailed');
+                return _context5.abrupt("return", false);
+              case 21:
+                _context5.prev = 21;
+                if (current()) _this4.queryViewLoading = false;
+                return _context5.finish(21);
+              case 24:
+              case "end":
+                return _context5.stop();
+            }
+          }, _callee5, null, [[11, 17, 21, 24]]);
+        }))();
+      },
+      saveQueryView: function saveQueryView(name, id) {
+        var _this5 = this;
+        return _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime.mark(function _callee6() {
+          var prepared, result;
+          return _regeneratorRuntime.wrap(function _callee6$(_context6) {
+            while (1) switch (_context6.prev = _context6.next) {
+              case 0:
+                _context6.next = 2;
+                return _this5.prepareQueryViews();
+              case 2:
+                prepared = _context6.sent;
+                if (prepared) {
+                  _context6.next = 5;
+                  break;
+                }
+                return _context6.abrupt("return", null);
+              case 5:
+                _context6.prev = 5;
+                result = upsertQueryView(_this5.queryViews, _this5.getQueryViewSnapshot(), name, id);
+                _context6.next = 9;
+                return _this5.persistQueryViews(result.views, prepared);
+              case 9:
+                _context6.t0 = !_context6.sent;
+                if (_context6.t0) {
+                  _context6.next = 12;
+                  break;
+                }
+                _context6.t0 = !isPreparedCurrent(prepared);
+              case 12:
+                if (!_context6.t0) {
+                  _context6.next = 14;
+                  break;
+                }
+                return _context6.abrupt("return", null);
+              case 14:
+                _this5.activeQueryViewId = result.view.id;
+                return _context6.abrupt("return", cloneModel(result.view));
+              case 18:
+                _context6.prev = 18;
+                _context6.t1 = _context6["catch"](5);
+                _this5.setQueryViewError(_context6.t1, 'saveFailed');
+                return _context6.abrupt("return", null);
+              case 22:
+              case "end":
+                return _context6.stop();
+            }
+          }, _callee6, null, [[5, 18]]);
+        }))();
+      },
+      renameQueryView: function renameQueryView(id, name) {
+        var _this6 = this;
+        return _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime.mark(function _callee7() {
+          var prepared, view, result;
+          return _regeneratorRuntime.wrap(function _callee7$(_context7) {
+            while (1) switch (_context7.prev = _context7.next) {
+              case 0:
+                _context7.next = 2;
+                return _this6.prepareQueryViews();
+              case 2:
+                prepared = _context7.sent;
+                if (prepared) {
+                  _context7.next = 5;
+                  break;
+                }
+                return _context7.abrupt("return", null);
+              case 5:
+                _context7.prev = 5;
+                view = _this6.queryViews.find(function (item) {
+                  return item.id === id;
+                });
+                if (view) {
+                  _context7.next = 9;
+                  break;
+                }
+                throw new QueryViewError('notFound');
+              case 9:
+                result = upsertQueryView(_this6.queryViews, view, name, id);
+                _context7.next = 12;
+                return _this6.persistQueryViews(result.views, prepared);
+              case 12:
+                _context7.t0 = _context7.sent;
+                if (!_context7.t0) {
+                  _context7.next = 15;
+                  break;
+                }
+                _context7.t0 = isPreparedCurrent(prepared);
+              case 15:
+                if (!_context7.t0) {
+                  _context7.next = 19;
+                  break;
+                }
+                _context7.t1 = cloneModel(result.view);
+                _context7.next = 20;
+                break;
+              case 19:
+                _context7.t1 = null;
+              case 20:
+                return _context7.abrupt("return", _context7.t1);
+              case 23:
+                _context7.prev = 23;
+                _context7.t2 = _context7["catch"](5);
+                _this6.setQueryViewError(_context7.t2, 'saveFailed');
+                return _context7.abrupt("return", null);
+              case 27:
+              case "end":
+                return _context7.stop();
+            }
+          }, _callee7, null, [[5, 23]]);
+        }))();
+      },
+      removeQueryView: function removeQueryView(id) {
+        var _this7 = this;
+        return _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime.mark(function _callee8() {
+          var prepared, views;
+          return _regeneratorRuntime.wrap(function _callee8$(_context8) {
+            while (1) switch (_context8.prev = _context8.next) {
+              case 0:
+                _context8.next = 2;
+                return _this7.prepareQueryViews();
+              case 2:
+                prepared = _context8.sent;
+                if (prepared) {
+                  _context8.next = 5;
+                  break;
+                }
+                return _context8.abrupt("return", false);
+              case 5:
+                if (_this7.queryViews.some(function (view) {
+                  return view.id === id;
+                })) {
+                  _context8.next = 8;
+                  break;
+                }
+                _this7.setQueryViewError(new QueryViewError('notFound'), 'saveFailed');
+                return _context8.abrupt("return", false);
+              case 8:
+                views = _this7.queryViews.filter(function (view) {
+                  return view.id !== id;
+                });
+                _context8.next = 11;
+                return _this7.persistQueryViews(views, prepared);
+              case 11:
+                _context8.t0 = !_context8.sent;
+                if (_context8.t0) {
+                  _context8.next = 14;
+                  break;
+                }
+                _context8.t0 = !isPreparedCurrent(prepared);
+              case 14:
+                if (!_context8.t0) {
+                  _context8.next = 16;
+                  break;
+                }
+                return _context8.abrupt("return", false);
+              case 16:
+                if (_this7.activeQueryViewId === id) _this7.activeQueryViewId = '';
+                return _context8.abrupt("return", true);
+              case 18:
+              case "end":
+                return _context8.stop();
+            }
+          }, _callee8);
+        }))();
+      },
+      applyQueryView: function applyQueryView(id) {
+        var _this8 = this;
+        return _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime.mark(function _callee9() {
+          var prepared, view;
+          return _regeneratorRuntime.wrap(function _callee9$(_context9) {
+            while (1) switch (_context9.prev = _context9.next) {
+              case 0:
+                _context9.next = 2;
+                return _this8.prepareQueryViews();
+              case 2:
+                prepared = _context9.sent;
+                if (prepared) {
+                  _context9.next = 5;
+                  break;
+                }
+                return _context9.abrupt("return", false);
+              case 5:
+                view = _this8.queryViews.find(function (item) {
+                  return item.id === id;
+                });
+                if (view) {
+                  _context9.next = 9;
+                  break;
+                }
+                _this8.setQueryViewError(new QueryViewError('notFound'), 'applyFailed');
+                return _context9.abrupt("return", false);
+              case 9:
+                return _context9.abrupt("return", _this8.applyQueryViewState(cloneModel(view), prepared, id));
+              case 10:
+              case "end":
+                return _context9.stop();
+            }
+          }, _callee9);
+        }))();
+      },
+      resetQueryView: function resetQueryView() {
+        var _this9 = this;
+        return _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime.mark(function _callee10() {
+          var prepared;
+          return _regeneratorRuntime.wrap(function _callee10$(_context10) {
+            while (1) switch (_context10.prev = _context10.next) {
+              case 0:
+                _context10.next = 2;
+                return _this9.prepareQueryViews();
+              case 2:
+                prepared = _context10.sent;
+                if (prepared) {
+                  _context10.next = 5;
+                  break;
+                }
+                return _context10.abrupt("return", false);
+              case 5:
+                return _context10.abrupt("return", _this9.applyQueryViewState(cloneModel(prepared.state.defaults), prepared, ''));
+              case 6:
+              case "end":
+                return _context10.stop();
+            }
+          }, _callee10);
+        }))();
+      },
+      applyQueryViewState: function applyQueryViewState(view, prepared, id) {
+        var _this10 = this;
+        return _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime.mark(function _callee11() {
+          var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, state, epoch, token, current, columns, defaults, searchDefaults, resolved, search, table, header;
+          return _regeneratorRuntime.wrap(function _callee11$(_context11) {
+            while (1) switch (_context11.prev = _context11.next) {
+              case 0:
+                state = prepared.state, epoch = prepared.epoch;
+                token = ++state.apply;
+                current = function current() {
+                  return !state.unmounted && state.epoch === epoch && state.apply === token;
+                };
+                _this10.queryViewApplying = true;
+                _this10.queryViewError = '';
+                _this10.queryViewErrorDetail = null;
+                _context11.prev = 6;
+                _context11.next = 9;
+                return _this10.$nextTick();
+              case 9:
+                if (current()) {
+                  _context11.next = 11;
+                  break;
+                }
+                return _context11.abrupt("return", false);
+              case 11:
+                columns = cloneModel(queryViewColumns(((_a = _this10.option) === null || _a === void 0 ? void 0 : _a.column) || _this10.tableOption.column));
+                defaults = cloneModel(state.defaults);
+                searchDefaults = formInitVal(((_c = (_b = _this10.$refs.headerSearch) === null || _b === void 0 ? void 0 : _b.option) === null || _c === void 0 ? void 0 : _c.column) || []);
+                Object.keys(searchDefaults).forEach(function (prop) {
+                  if (!defaults.fields.includes(prop)) defaults.search[prop] = cloneModel(searchDefaults[prop]);
+                });
+                resolved = resolveQueryView(view, defaults, columns);
+                applyQueryColumnState(columns, state.defaults.columns);
+                applyQueryColumnState(columns, resolved.columns);
+                _queryViewLeafColumns(columns).forEach(function (column) {
+                  column.filteredValue = cloneModel(resolved.filters[column.prop] || []);
+                });
+                _this10.queryViewSort = cloneModel(resolved.sort);
+                _this10.queryViewFilters = cloneModel(resolved.filters);
+                (_e = (_d = _this10.$refs.table) === null || _d === void 0 ? void 0 : _d.clearFilter) === null || _e === void 0 ? void 0 : _e.call(_d);
+                _this10.tableOption.column = columns;
+                _this10.tableOption.defaultSort = cloneModel(resolved.sort || {});
+                search = clearPreviousQuery(_this10.search || {}, resolved.search);
+                _this10.$emit('update:search', cloneModel(search));
+                (_h = (_g = (_f = _this10.$refs.headerSearch) === null || _f === void 0 ? void 0 : _f.$refs.form) === null || _g === void 0 ? void 0 : _g.setForm) === null || _h === void 0 ? void 0 : _h.call(_g, cloneModel(search));
+                _this10.$emit('update:page', _objectSpread$p(_objectSpread$p({}, cloneModel(_this10.page || {})), {}, {
+                  currentPage: 1,
+                  pageSize: resolved.pageSize || state.defaults.pageSize || 10
+                }));
+                _context11.next = 30;
+                return _this10.$nextTick();
+              case 30:
+                if (current()) {
+                  _context11.next = 32;
+                  break;
+                }
+                return _context11.abrupt("return", false);
+              case 32:
+                table = _this10.$refs.table;
+                (_j = table === null || table === void 0 ? void 0 : table.clearSort) === null || _j === void 0 ? void 0 : _j.call(table);
+                if (resolved.sort) (_k = table === null || table === void 0 ? void 0 : table.sort) === null || _k === void 0 ? void 0 : _k.call(table, resolved.sort.prop, resolved.sort.order);
+                (_l = _this10.doLayout) === null || _l === void 0 ? void 0 : _l.call(_this10);
+                (_m = _this10.saveColumnState) === null || _m === void 0 ? void 0 : _m.call(_this10, 'query-view');
+                _context11.next = 39;
+                return _this10.$nextTick();
+              case 39:
+                if (current()) {
+                  _context11.next = 41;
+                  break;
+                }
+                return _context11.abrupt("return", false);
+              case 41:
+                _this10.activeQueryViewId = id;
+                header = _this10.$refs.headerSearch;
+                if (typeof (header === null || header === void 0 ? void 0 : header.searchChange) === 'function') header.searchChange(cloneModel(search), function () {});else _this10.$emit('search-change', cloneModel(search), function () {});
+                if (current()) _this10.$emit('query-view-change', id ? cloneModel(resolved) : null);
+                return _context11.abrupt("return", true);
+              case 48:
+                _context11.prev = 48;
+                _context11.t0 = _context11["catch"](6);
+                if (current()) _this10.setQueryViewError(_context11.t0, 'applyFailed');
+                return _context11.abrupt("return", false);
+              case 52:
+                _context11.prev = 52;
+                if (current()) _this10.queryViewApplying = false;
+                return _context11.finish(52);
+              case 55:
+              case "end":
+                return _context11.stop();
+            }
+          }, _callee11, null, [[6, 48, 52, 55]]);
+        }))();
+      }
+    }
+  };
 
   var custom = {
     props: {
@@ -11084,9 +16527,9 @@
     }
   };
 
-  function ownKeys$l(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-  function _objectSpread$l(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$l(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$l(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-  var script$1d = {
+  function ownKeys$o(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+  function _objectSpread$o(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$o(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$o(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+  var script$1e = {
     name: 'form-temp',
     mixins: [slot],
     emits: ['update:modelValue', 'change', 'enter'],
@@ -11183,7 +16626,7 @@
       },
       getPlaceholder: getPlaceholder,
       getBind: function getBind(column) {
-        var params = _objectSpread$l(_objectSpread$l(_objectSpread$l({}, column), this.params), this.$uploadFun(column));
+        var params = _objectSpread$o(_objectSpread$o(_objectSpread$o({}, column), this.params), this.$uploadFun(column));
         ['value', 'className'].forEach(function (ele) {
           delete params[ele];
         });
@@ -11202,8 +16645,8 @@
     }
   };
 
-  var _hoisted_1$S = ["innerHTML"];
-  function render$1d(_ctx, _cache, $props, $setup, $data, $options) {
+  var _hoisted_1$T = ["innerHTML"];
+  function render$1e(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_custom = vue.resolveComponent("custom");
     return vue.openBlock(), vue.createElementBlock(vue.Fragment, null, [$props.render ? (vue.openBlock(), vue.createBlock(_component_custom, {
       key: 0,
@@ -11251,7 +16694,7 @@
       fn: vue.withCtx(function () {
         return [vue.createElementVNode("span", {
           innerHTML: $options.params.html
-        }, null, 8 /* PROPS */, _hoisted_1$S)];
+        }, null, 8 /* PROPS */, _hoisted_1$T)];
       }),
       key: "1"
     } : undefined, vue.renderList($props.columnSlot, function (item) {
@@ -11277,10 +16720,10 @@
     }, vue.toDisplayString($props.column.description), 3 /* TEXT, CLASS */))], 64 /* STABLE_FRAGMENT */)) : vue.createCommentVNode("v-if", true)], 64 /* STABLE_FRAGMENT */);
   }
 
-  script$1d.render = render$1d;
-  script$1d.__file = "packages/core/components/form/index.vue";
+  script$1e.render = render$1e;
+  script$1e.__file = "packages/core/components/form/index.vue";
 
-  var script$1c = {
+  var script$1d = {
     name: 'icon-temp',
     props: {
       small: Boolean,
@@ -11316,8 +16759,8 @@
     }
   };
 
-  var _hoisted_1$R = ["xlink:href"];
-  function render$1c(_ctx, _cache, $props, $setup, $data, $options) {
+  var _hoisted_1$S = ["xlink:href"];
+  function render$1d(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_icon = vue.resolveComponent("el-icon");
     return $props.text ? (vue.openBlock(), vue.createElementBlock("span", {
       key: 0,
@@ -11330,7 +16773,7 @@
       "aria-hidden": "true"
     }, [vue.createElementVNode("use", {
       "xlink:href": $props.text
-    }, null, 8 /* PROPS */, _hoisted_1$R)], 4 /* STYLE */)) : $options.isElementIcon ? (vue.openBlock(), vue.createBlock(_component_el_icon, {
+    }, null, 8 /* PROPS */, _hoisted_1$S)], 4 /* STYLE */)) : $options.isElementIcon ? (vue.openBlock(), vue.createBlock(_component_el_icon, {
       key: 1,
       size: $options.iconSize,
       color: $props.color,
@@ -11347,18 +16790,18 @@
     }, null, 6 /* CLASS, STYLE */))], 2 /* CLASS */)) : vue.createCommentVNode("v-if", true);
   }
 
-  script$1c.render = render$1c;
-  script$1c.__file = "packages/core/components/icon/index.vue";
+  script$1d.render = render$1d;
+  script$1d.__file = "packages/core/components/icon/index.vue";
 
   var count = {};
-  var script$1b = {
+  var script$1c = {
     name: "column-slot",
     inject: ["dynamic", "crud"],
     components: {
       custom: custom,
-      tableItemCard: script$1l,
-      formTemp: script$1d,
-      iconTemp: script$1c
+      tableItemCard: script$1o,
+      formTemp: script$1e,
+      iconTemp: script$1d
     },
     props: {
       column: Object,
@@ -11496,16 +16939,16 @@
     }
   };
 
-  var _hoisted_1$Q = {
+  var _hoisted_1$R = {
     key: 1
   };
-  var _hoisted_2$E = {
+  var _hoisted_2$F = {
     key: 0,
     "class": "avue-crud__img"
   };
-  var _hoisted_3$u = ["innerHTML"];
-  var _hoisted_4$s = ["title", "textContent"];
-  function render$1b(_ctx, _cache, $props, $setup, $data, $options) {
+  var _hoisted_3$w = ["innerHTML"];
+  var _hoisted_4$u = ["title", "textContent"];
+  function render$1c(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_form_temp = vue.resolveComponent("form-temp");
     var _component_el_tooltip = vue.resolveComponent("el-tooltip");
     var _component_el_form_item = vue.resolveComponent("el-form-item");
@@ -11556,7 +16999,7 @@
         }, {
           column: $props.column,
           $index: $index
-        }))) : (vue.openBlock(), vue.createElementBlock("span", _hoisted_1$Q, vue.toDisplayString($props.column.label), 1 /* TEXT */))];
+        }))) : (vue.openBlock(), vue.createElementBlock("span", _hoisted_1$R, vue.toDisplayString($props.column.label), 1 /* TEXT */))];
       }),
       "default": vue.withCtx(function (_ref2) {
         var row = _ref2.row,
@@ -11650,7 +17093,7 @@
           label: $options.handleDetail(row, $props.column)
         }) : (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
           key: 3
-        }, [['img', 'upload'].includes($props.column.type) ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_2$E, [(vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList($options.getImgList(row, $props.column), function (item, index) {
+        }, [['img', 'upload'].includes($props.column.type) ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_2$F, [(vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList($options.getImgList(row, $props.column), function (item, index) {
           return vue.openBlock(), vue.createElementBlock(vue.Fragment, {
             key: index
           }, [$options.isMediaType(item, $props.column.fileType) ? (vue.openBlock(), vue.createBlock(vue.resolveDynamicComponent($options.isMediaType(item, $props.column.fileType)), {
@@ -11703,27 +17146,27 @@
         }, null, 8 /* PROPS */, ["text"])) : $props.column.html ? (vue.openBlock(), vue.createElementBlock("span", {
           key: 5,
           innerHTML: $options.handleDetail(row, $props.column)
-        }, null, 8 /* PROPS */, _hoisted_3$u)) : (vue.openBlock(), vue.createElementBlock("span", {
+        }, null, 8 /* PROPS */, _hoisted_3$w)) : (vue.openBlock(), vue.createElementBlock("span", {
           key: 6,
           "class": vue.normalizeClass({
             'avue-crud__ellipsis': $props.column.ellipsis
           }),
           title: $props.column.ellipsis ? $options.handleDetail(row, $props.column) : '',
           textContent: vue.toDisplayString($options.handleDetail(row, $props.column))
-        }, null, 10 /* CLASS, PROPS */, _hoisted_4$s))], 64 /* STABLE_FRAGMENT */))];
+        }, null, 10 /* CLASS, PROPS */, _hoisted_4$u))], 64 /* STABLE_FRAGMENT */))];
       }),
       _: 3 /* FORWARDED */
     }, 8 /* PROPS */, ["prop", "grid-row", "label", "class-name", "label-class-name", "column-key", "filter-placement", "filtered-value", "filtered-multiple", "filters", "filter-method", "filter-multiple", "show-overflow-tooltip", "tooltip-formatter", "min-width", "sortable", "sort-method", "sort-orders", "sort-by", "resizable", "render-header", "align", "header-align", "width", "fixed"])) : vue.createCommentVNode("v-if", true);
   }
 
-  script$1b.render = render$1b;
-  script$1b.__file = "packages/element-plus/crud/column/column-slot.vue";
+  script$1c.render = render$1c;
+  script$1c.__file = "packages/element-plus/crud/column/column-slot.vue";
 
-  var script$1a = {
+  var script$1b = {
     name: "column-dynamic",
     components: {
-      columnSlot: script$1b,
-      tableItemCard: script$1l
+      columnSlot: script$1c,
+      tableItemCard: script$1o
     },
     inject: ["dynamic", "crud"],
     props: {
@@ -11738,10 +17181,10 @@
     }
   };
 
-  var _hoisted_1$P = {
+  var _hoisted_1$Q = {
     key: 1
   };
-  function render$1a(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$1b(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_column_dynamic = vue.resolveComponent("column-dynamic", true);
     var _component_column_slot = vue.resolveComponent("column-slot");
     return _ctx.getColumnProp($props.columnOption, 'hide') ? (vue.openBlock(), vue.createBlock(vue.resolveDynamicComponent($options.crud.tableColumnName), {
@@ -11777,7 +17220,7 @@
         }, {
           column: $props.columnOption,
           $index: $index
-        }))) : (vue.openBlock(), vue.createElementBlock("span", _hoisted_1$P, vue.toDisplayString($props.columnOption.label), 1 /* TEXT */))];
+        }))) : (vue.openBlock(), vue.createElementBlock("span", _hoisted_1$Q, vue.toDisplayString($props.columnOption.label), 1 /* TEXT */))];
       }),
       "default": vue.withCtx(function () {
         return [(vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList($props.columnOption.children, function (column) {
@@ -11817,17 +17260,17 @@
     }, 8 /* PROPS */, ["prop", "label", "class-name", "label-class-name", "filters", "filter-method", "filter-multiple", "show-overflow-tooltip", "tooltip-formatter", "min-width", "sortable", "render-header", "align", "header-align", "width", "fixed"])) : vue.createCommentVNode("v-if", true);
   }
 
-  script$1a.render = render$1a;
-  script$1a.__file = "packages/element-plus/crud/column/column-dynamic.vue";
+  script$1b.render = render$1b;
+  script$1b.__file = "packages/element-plus/crud/column/column-dynamic.vue";
 
-  var script$19 = create({
+  var script$1a = create({
     name: "crud",
     data: function data() {
       return {};
     },
     components: {
-      columnSlot: script$1b,
-      columnDynamic: script$1a
+      columnSlot: script$1c,
+      columnDynamic: script$1b
     },
     inject: ["crud"],
     provide: function provide() {
@@ -11910,7 +17353,7 @@
     }
   });
 
-  function render$19(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$1a(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_column_dynamic = vue.resolveComponent("column-dynamic");
     var _component_column_slot = vue.resolveComponent("column-slot");
     return vue.openBlock(), vue.createElementBlock(vue.Fragment, null, [vue.renderSlot(_ctx.$slots, "header"), vue.createCommentVNode(" 动态列 "), (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(_ctx.list, function (column) {
@@ -11949,10 +17392,10 @@
     }), 128 /* KEYED_FRAGMENT */)), vue.renderSlot(_ctx.$slots, "footer")], 64 /* STABLE_FRAGMENT */);
   }
 
-  script$19.render = render$19;
-  script$19.__file = "packages/element-plus/crud/column/column.vue";
+  script$1a.render = render$1a;
+  script$1a.__file = "packages/element-plus/crud/column/column.vue";
 
-  var script$18 = create({
+  var script$19 = create({
     name: "crud",
     data: function data() {
       return {
@@ -11960,7 +17403,7 @@
       };
     },
     components: {
-      tableItemCard: script$1l
+      tableItemCard: script$1o
     },
     mixins: [locale],
     inject: ["crud"],
@@ -12002,10 +17445,10 @@
     }
   });
 
-  var _hoisted_1$O = {
+  var _hoisted_1$P = {
     key: 1
   };
-  function render$18(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$19(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_icon_arrow_down = vue.resolveComponent("el-icon-arrow-down");
     var _component_el_icon = vue.resolveComponent("el-icon");
     var _component_el_button = vue.resolveComponent("el-button");
@@ -12031,7 +17474,7 @@
           key: 0
         }, scope, {
           size: _ctx.crud.size
-        })) : (vue.openBlock(), vue.createElementBlock("span", _hoisted_1$O, vue.toDisplayString(_ctx.crud.tableOption.menuTitle || _ctx.t("crud.menu")), 1 /* TEXT */))];
+        })) : (vue.openBlock(), vue.createElementBlock("span", _hoisted_1$P, vue.toDisplayString(_ctx.crud.tableOption.menuTitle || _ctx.t("crud.menu")), 1 /* TEXT */))];
       }),
       "default": vue.withCtx(function (_ref) {
         var row = _ref.row,
@@ -12271,10 +17714,10 @@
     }, 8 /* PROPS */, ["class-name", "label-class-name", "fixed", "label", "align", "header-align", "width"])) : vue.createCommentVNode("v-if", true)], 2112 /* STABLE_FRAGMENT, DEV_ROOT_FRAGMENT */);
   }
 
-  script$18.render = render$18;
-  script$18.__file = "packages/element-plus/crud/column/column-menu.vue";
+  script$19.render = render$19;
+  script$19.__file = "packages/element-plus/crud/column/column-menu.vue";
 
-  var script$17 = create({
+  var script$18 = create({
     name: "crud",
     data: function data() {
       return {
@@ -12284,7 +17727,7 @@
       };
     },
     components: {
-      tableItemCard: script$1l
+      tableItemCard: script$1o
     },
     mixins: [locale],
     inject: ["crud"],
@@ -12386,7 +17829,7 @@
     }
   });
 
-  function render$17(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$18(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock(vue.Fragment, null, [vue.createCommentVNode(" 折叠面板  "), _ctx.crud.tableOption.expand ? (vue.openBlock(), vue.createBlock(vue.resolveDynamicComponent(_ctx.crud.tableColumnName), {
       key: 0,
       type: "expand",
@@ -12433,24 +17876,28 @@
     }, 8 /* PROPS */, ["fixed", "label", "class-name", "label-class-name", "width", "index"])) : vue.createCommentVNode("v-if", true)], 64 /* STABLE_FRAGMENT */);
   }
 
-  script$17.render = render$17;
-  script$17.__file = "packages/element-plus/crud/column/column-default.vue";
+  script$18.render = render$18;
+  script$18.__file = "packages/element-plus/crud/column/column-default.vue";
 
-  function ownKeys$k(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-  function _objectSpread$k(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$k(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$k(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+  function ownKeys$n(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+  function _objectSpread$n(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$n(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$n(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
   var STORAGE_PREFIX = 'AVUE_COLUMN_STATE:';
   var STATE_KEYS = ['hide', 'fixed', 'filters', 'sortable', 'width'];
   var getStorage = function getStorage() {
     var type = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'localStorage';
-    if (typeof window === 'undefined') return null;
-    var storage = type === 'sessionStorage' ? window.sessionStorage : window.localStorage;
-    return storage || null;
+    try {
+      if (typeof window === 'undefined') return null;
+      var storage = type === 'sessionStorage' ? window.sessionStorage : window.localStorage;
+      return storage || null;
+    } catch (_a) {
+      return null;
+    }
   };
   var normalizeColumns = function normalizeColumns() {
     var columns = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
     if (Array.isArray(columns)) return columns;
     return Object.keys(columns).map(function (prop) {
-      return _objectSpread$k(_objectSpread$k({}, columns[prop]), {}, {
+      return _objectSpread$n(_objectSpread$n({}, columns[prop]), {}, {
         prop: columns[prop].prop || prop
       });
     });
@@ -12509,7 +17956,7 @@
     try {
       var value = storage.getItem(getColumnStateStorageKey(key));
       return value ? JSON.parse(value) : null;
-    } catch (error) {
+    } catch (_a) {
       return null;
     }
   };
@@ -12518,22 +17965,26 @@
     if (!storage || !key) return;
     try {
       storage.setItem(getColumnStateStorageKey(key), JSON.stringify(state));
-    } catch (error) {}
+    } catch (_a) {
+      // Persistence is optional when browser storage is blocked or full.
+    }
   };
   var removeColumnState = function removeColumnState(key, storageType) {
     var storage = getStorage(storageType);
     if (!storage || !key) return;
     try {
       storage.removeItem(getColumnStateStorageKey(key));
-    } catch (error) {}
+    } catch (_a) {
+      // A blocked cache must not prevent resetting the in-memory columns.
+    }
   };
 
-  function ownKeys$j(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-  function _objectSpread$j(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$j(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$j(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-  var script$16 = create({
+  function ownKeys$m(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+  function _objectSpread$m(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$m(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$m(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+  var script$17 = create({
     name: "crud",
-    mixins: [init("crud"), locale],
-    emits: ["update:modelValue", "tree-load", "selection-clear", "header-dragend", "expand-change", "current-row-change", "refresh-change", "selection-change", "select", "select-all", "sortable-change", "column-sortable-change", "filter", "filter-change", "sort-change", "row-dblclick", "row-click", "cell-mouse-enter", "cell-mouse-leave", "cell-click", "header-click", "tab-click", "enter", "error", "date-change", "grid-status-change", "update:search", "update:page", "search-icon-change", "search-change", "search-reset", "on-load", "current-change", "size-change", "row-contextmenu", "header-contextmenu", "cell-dblclick", "row-del", "row-save", "row-update", "change", "scroll", "column-state-change", "column-state-reset"],
+    mixins: [init("crud"), locale, queryView],
+    emits: ["update:modelValue", "tree-load", "selection-clear", "header-dragend", "expand-change", "current-row-change", "refresh-change", "selection-change", "select", "select-all", "sortable-change", "column-sortable-change", "filter", "filter-change", "sort-change", "row-dblclick", "row-click", "cell-mouse-enter", "cell-mouse-leave", "cell-click", "header-click", "tab-click", "enter", "error", "date-change", "grid-status-change", "update:search", "update:page", "search-icon-change", "search-change", "search-reset", "on-load", "current-change", "size-change", "row-contextmenu", "header-contextmenu", "cell-dblclick", "row-del", "row-save", "row-update", "change", "scroll", "column-state-change", "column-state-reset", "import-submit", "import-success", "query-view-change"],
     directives: {
       permission: permission
     },
@@ -12543,26 +17994,28 @@
       };
     },
     components: {
-      tableCard: script$1m,
-      tableItemCard: script$1l,
-      column: script$19,
-      columnDefault: script$17,
+      tableCard: script$1p,
+      tableItemCard: script$1o,
+      column: script$1a,
+      columnDefault: script$18,
       //其它列,
-      columnMenu: script$18,
+      columnMenu: script$19,
       //操作栏，
-      tablePage: script$1k,
+      tablePage: script$1n,
       //分页
-      headerSearch: script$1j,
+      headerSearch: script$1m,
       //搜索
-      headerMenu: script$1i,
+      headerMenu: script$1k,
       //菜单头部
-      dialogColumn: script$1h,
+      dialogColumn: script$1j,
       //显隐列
-      dialogFilter: script$1g,
+      dialogFilter: script$1i,
       //过滤器
-      dialogForm: script$1f,
+      dialogForm: script$1h,
       //分页
-      dialogExcel: script$1e //导出
+      dialogExcel: script$1g,
+      //导出
+      dialogImport: script$1f
     },
     data: function data() {
       return {
@@ -12574,6 +18027,7 @@
         list: [],
         listError: {},
         tableForm: {},
+        tableFormSnapshot: null,
         tableHeight: undefined,
         tableIndex: -1,
         tableSelect: [],
@@ -12595,9 +18049,15 @@
       this.initFun();
     },
     computed: {
+      dataToolsEnabled: function dataToolsEnabled() {
+        return this.validData(this.tableOption.dataToolsBtn, config$1.dataToolsBtn);
+      },
+      queryViewEnabled: function queryViewEnabled() {
+        return this.dataToolsEnabled && this.validData(this.tableOption.queryViewBtn, config$1.queryViewBtn);
+      },
       columnVirtualizeOption: function columnVirtualizeOption() {
         return this.columnOption.map(function (ele) {
-          return _objectSpread$j(_objectSpread$j({}, ele), {
+          return _objectSpread$m(_objectSpread$m({}, ele), {
             key: ele.prop,
             title: ele.label,
             dataKey: ele.prop
@@ -12729,7 +18189,13 @@
     watch: {
       modelValue: {
         handler: function handler(val) {
-          this.tableForm = val;
+          // The parent may echo an emitted snapshot after another local edit.
+          // That acknowledgment must not replace the newer editable values.
+          if (this.tableFormSnapshot !== null && isModelEqual(val, this.tableFormSnapshot)) return;
+          if (!isModelEqual(val, this.tableForm)) {
+            this.tableForm = cloneModel(val);
+            this.tableFormSnapshot = null;
+          }
         },
         immediate: true,
         deep: true
@@ -12823,7 +18289,7 @@
     },
     methods: {
       initFun: function initFun() {
-        this.initTableMethods(["scrollTo", "setScrollTop", "setScrollLeft", "columns", "doLayout", "updateKeyChildren", "getHalfSelectionRows", "toggleAllSelection", "toggleRowSelection", "toggleRowExpansion", "setCurrentRow", "clearFilter", "clearSort"]);
+        this.initTableMethods(["scrollTo", "setScrollTop", "setScrollLeft", "columns", "doLayout", "updateKeyChildren", "getHalfSelectionRows", "toggleAllSelection", "toggleRowSelection", "toggleRowExpansion", "setCurrentRow", "clearFilter", "clearSort", "sort"]);
       },
       initTableMethods: function initTableMethods(methods) {
         var _this2 = this;
@@ -13036,10 +18502,14 @@
       },
       //筛选回调用
       filterChange: function filterChange(filters) {
+        this.captureQueryFilters(filters);
+        if (this.queryViewApplying) return;
         this.$emit("filter-change", filters);
       },
       // 排序回调
       sortChange: function sortChange(val) {
+        this.captureQuerySort(val);
+        if (this.queryViewApplying) return;
         this.$emit("sort-change", val);
       },
       // 行双击
@@ -13190,30 +18660,44 @@
       getPropRef: function getPropRef(prop) {
         return this.$refs.dialogForm.$refs.tableForm.getPropRef(prop);
       },
+      rowImport: function rowImport() {
+        var _this$$refs$dialogImp;
+        return (_this$$refs$dialogImp = this.$refs.dialogImport) === null || _this$$refs$dialogImp === void 0 ? void 0 : _this$$refs$dialogImp.handleShow();
+      },
+      handleFormModelValue: function handleFormModelValue(value) {
+        if (!isModelEqual(value, this.tableForm)) {
+          this.tableForm = cloneModel(value);
+        }
+        this.setVal();
+      },
       setVal: function setVal() {
-        this.$emit("update:modelValue", this.tableForm);
-        this.$emit("change", this.tableForm);
+        var force = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : false;
+        if (!force && isModelEqual(this.tableForm, this.tableFormSnapshot)) return;
+        var snapshot = cloneModel(this.tableForm);
+        this.tableFormSnapshot = snapshot;
+        this.$emit("update:modelValue", cloneModel(snapshot));
+        this.$emit("change", cloneModel(snapshot));
       },
       // 编辑
       rowEdit: function rowEdit(row, index) {
-        this.tableForm = this.deepClone(row);
+        this.tableForm = cloneModel(row);
         this.tableIndex = index;
-        this.setVal();
+        this.setVal(true);
         this.$refs.dialogForm.show("edit");
       },
       //复制
       rowCopy: function rowCopy(row) {
-        this.tableForm = this.deepClone(row);
+        this.tableForm = cloneModel(row);
         delete this.tableForm[this.rowKey];
         this.tableIndex = -1;
-        this.setVal();
+        this.setVal(true);
         this.$refs.dialogForm.show("add");
       },
       //查看
       rowView: function rowView(row, index) {
-        this.tableForm = this.deepClone(row);
+        this.tableForm = cloneModel(row);
         this.tableIndex = index;
-        this.setVal();
+        this.setVal(true);
         this.$refs.dialogForm.show("view");
       },
       // 删除
@@ -13349,7 +18833,7 @@
     }
   });
 
-  function render$16(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$17(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_header_search = vue.resolveComponent("header-search");
     var _component_header_menu = vue.resolveComponent("header-menu");
     var _component_el_icon_circle_check_filled = vue.resolveComponent("el-icon-circle-check-filled");
@@ -13365,6 +18849,7 @@
     var _component_dialog_excel = vue.resolveComponent("dialog-excel");
     var _component_dialog_column = vue.resolveComponent("dialog-column");
     var _component_dialog_filter = vue.resolveComponent("dialog-filter");
+    var _component_dialog_import = vue.resolveComponent("dialog-import");
     var _directive_loading = vue.resolveDirective("loading");
     return vue.openBlock(), vue.createElementBlock("div", {
       "class": vue.normalizeClass(_ctx.b({
@@ -13620,16 +19105,19 @@
       ref: "dialogColumn"
     }, null, 512 /* NEED_PATCH */), vue.createVNode(_component_dialog_filter, {
       ref: "dialogFilter"
-    }, null, 512 /* NEED_PATCH */)], 2 /* CLASS */);
+    }, null, 512 /* NEED_PATCH */), _ctx.tableOption.importBtn ? (vue.openBlock(), vue.createBlock(_component_dialog_import, {
+      key: 1,
+      ref: "dialogImport"
+    }, null, 512 /* NEED_PATCH */)) : vue.createCommentVNode("v-if", true)], 2 /* CLASS */);
   }
 
-  script$16.render = render$16;
-  script$16.__file = "packages/element-plus/crud/index.vue";
+  script$17.render = render$17;
+  script$17.__file = "packages/element-plus/crud/index.vue";
 
-  function ownKeys$i(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-  function _objectSpread$i(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$i(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$i(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+  function ownKeys$l(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+  function _objectSpread$l(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$l(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$l(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
   var allowedTags$1 = new Set(['A', 'AUDIO', 'B', 'BR', 'CODE', 'EM', 'FILE', 'I', 'IMG', 'LI', 'MAP', 'OL', 'P', 'PRE', 'STRONG', 'UL', 'VIDEO']);
-  var script$15 = create({
+  var script$16 = create({
     name: "chat",
     mixins: [locale],
     emits: ['update:modelValue', 'change', 'submit', 'keyadd', 'keysend', 'message-add', 'upload', 'preview', 'notification-error'],
@@ -13766,7 +19254,7 @@
           if (!valid) return;
           var detail = _this.getDetail(_this.upload);
           _this.upload.box = false;
-          _this.$emit('upload', _objectSpread$i(_objectSpread$i({}, _this.upload), {}, {
+          _this.$emit('upload', _objectSpread$l(_objectSpread$l({}, _this.upload), {}, {
             detail: detail
           }));
           _this.$emit('submit', detail);
@@ -14010,35 +19498,35 @@
     }
   });
 
-  var _hoisted_1$N = {
+  var _hoisted_1$O = {
     ref: "chatAudio",
     preload: "none"
   };
-  var _hoisted_2$D = ["src"];
-  var _hoisted_3$t = ["src"];
-  var _hoisted_4$r = ["src"];
-  var _hoisted_5$o = {
+  var _hoisted_2$E = ["src"];
+  var _hoisted_3$v = ["src"];
+  var _hoisted_4$t = ["src"];
+  var _hoisted_5$p = {
     "class": "web__logo"
   };
-  var _hoisted_6$l = ["src", "alt"];
-  var _hoisted_7$i = {
+  var _hoisted_6$m = ["src", "alt"];
+  var _hoisted_7$j = {
     key: 1,
     "class": "web__logo-avatar"
   };
-  var _hoisted_8$g = {
+  var _hoisted_8$h = {
     "class": "web__logo-info"
   };
-  var _hoisted_9$e = {
+  var _hoisted_9$f = {
     "class": "web__logo-name"
   };
-  var _hoisted_10$c = {
+  var _hoisted_10$d = {
     key: 0,
     "class": "web__logo-dept"
   };
-  var _hoisted_11$a = {
+  var _hoisted_11$b = {
     "class": "web__content"
   };
-  var _hoisted_12$9 = {
+  var _hoisted_12$a = {
     key: 0,
     "class": "web__empty"
   };
@@ -14081,7 +19569,7 @@
   var _hoisted_27 = ["src"];
   var _hoisted_28 = ["src"];
   var _hoisted_29 = ["src"];
-  function render$15(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$16(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_icon_picture = vue.resolveComponent("el-icon-picture");
     var _component_el_icon = vue.resolveComponent("el-icon");
     var _component_el_button = vue.resolveComponent("el-button");
@@ -14101,21 +19589,21 @@
     return vue.openBlock(), vue.createElementBlock("div", {
       "class": vue.normalizeClass(_ctx.b()),
       style: vue.normalizeStyle(_ctx.heightStyleName)
-    }, [vue.createElementVNode("audio", _hoisted_1$N, [vue.createElementVNode("source", {
+    }, [vue.createElementVNode("audio", _hoisted_1$O, [vue.createElementVNode("source", {
       src: _ctx.audio[0],
       type: "audio/ogg"
-    }, null, 8 /* PROPS */, _hoisted_2$D), vue.createElementVNode("source", {
+    }, null, 8 /* PROPS */, _hoisted_2$E), vue.createElementVNode("source", {
       src: _ctx.audio[1],
       type: "audio/mpeg"
-    }, null, 8 /* PROPS */, _hoisted_3$t), vue.createElementVNode("source", {
+    }, null, 8 /* PROPS */, _hoisted_3$v), vue.createElementVNode("source", {
       src: _ctx.audio[2],
       type: "audio/wav"
-    }, null, 8 /* PROPS */, _hoisted_4$r)], 512 /* NEED_PATCH */), vue.createElementVNode("header", _hoisted_5$o, [_ctx.config.img ? (vue.openBlock(), vue.createElementBlock("img", {
+    }, null, 8 /* PROPS */, _hoisted_4$t)], 512 /* NEED_PATCH */), vue.createElementVNode("header", _hoisted_5$p, [_ctx.config.img ? (vue.openBlock(), vue.createElementBlock("img", {
       key: 0,
       src: _ctx.config.img,
       "class": "web__logo-img",
       alt: _ctx.config.name || ''
-    }, null, 8 /* PROPS */, _hoisted_6$l)) : (vue.openBlock(), vue.createElementBlock("span", _hoisted_7$i, vue.toDisplayString(_ctx.headerInitial), 1 /* TEXT */)), vue.createElementVNode("div", _hoisted_8$g, [vue.createElementVNode("p", _hoisted_9$e, vue.toDisplayString(_ctx.config.name || '在线客服'), 1 /* TEXT */), _ctx.config.dept ? (vue.openBlock(), vue.createElementBlock("p", _hoisted_10$c, vue.toDisplayString(_ctx.config.dept), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true)]), vue.renderSlot(_ctx.$slots, "header")]), vue.createElementVNode("div", _hoisted_11$a, [vue.createElementVNode("section", {
+    }, null, 8 /* PROPS */, _hoisted_6$m)) : (vue.openBlock(), vue.createElementBlock("span", _hoisted_7$j, vue.toDisplayString(_ctx.headerInitial), 1 /* TEXT */)), vue.createElementVNode("div", _hoisted_8$h, [vue.createElementVNode("p", _hoisted_9$f, vue.toDisplayString(_ctx.config.name || '在线客服'), 1 /* TEXT */), _ctx.config.dept ? (vue.openBlock(), vue.createElementBlock("p", _hoisted_10$d, vue.toDisplayString(_ctx.config.dept), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true)]), vue.renderSlot(_ctx.$slots, "header")]), vue.createElementVNode("div", _hoisted_11$b, [vue.createElementVNode("section", {
       "class": "web__panel",
       style: vue.normalizeStyle(_ctx.widthStyleName)
     }, [vue.createElementVNode("div", {
@@ -14125,7 +19613,7 @@
       onClick: _cache[0] || (_cache[0] = function () {
         return _ctx.handleContentClick && _ctx.handleContentClick.apply(_ctx, arguments);
       })
-    }, [!_ctx.list.length ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_12$9, "暂无消息，开始聊天吧")) : (vue.openBlock(true), vue.createElementBlock(vue.Fragment, {
+    }, [!_ctx.list.length ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_12$a, "暂无消息，开始聊天吧")) : (vue.openBlock(true), vue.createElementBlock(vue.Fragment, {
       key: 1
     }, vue.renderList(_ctx.list, function (item) {
       return vue.openBlock(), vue.createElementBlock("div", {
@@ -14449,11 +19937,11 @@
     }, 8 /* PROPS */, ["modelValue", "append-to-body", "onClosed"])], 6 /* CLASS, STYLE */);
   }
 
-  script$15.render = render$15;
-  script$15.__file = "packages/element-plus/chat/index.vue";
+  script$16.render = render$16;
+  script$16.__file = "packages/element-plus/chat/index.vue";
 
-  function ownKeys$h(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-  function _objectSpread$h(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$h(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$h(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+  function ownKeys$k(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+  function _objectSpread$k(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$k(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$k(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
   var defaultProps = {
     avatar: 'avatar',
     author: 'author',
@@ -14461,7 +19949,7 @@
     time: 'time'
   };
   var allowedTags = new Set(['A', 'B', 'BLOCKQUOTE', 'BR', 'CODE', 'EM', 'I', 'IMG', 'LI', 'OL', 'P', 'PRE', 'STRONG', 'UL']);
-  var script$14 = create({
+  var script$15 = create({
     name: 'comment',
     emits: ['avatar-click'],
     props: {
@@ -14499,7 +19987,7 @@
     },
     computed: {
       fieldProps: function fieldProps() {
-        return _objectSpread$h(_objectSpread$h(_objectSpread$h({}, defaultProps), this.option && this.option.props || {}), this.props || {});
+        return _objectSpread$k(_objectSpread$k(_objectSpread$k({}, defaultProps), this.option && this.option.props || {}), this.props || {});
       },
       avatar: function avatar() {
         return this.data[this.fieldProps.avatar];
@@ -14584,10 +20072,10 @@
     }
   });
 
-  var _hoisted_1$M = ["disabled", "aria-label"];
-  var _hoisted_2$C = ["src", "alt"];
-  var _hoisted_3$s = ["innerHTML"];
-  function render$14(_ctx, _cache, $props, $setup, $data, $options) {
+  var _hoisted_1$N = ["disabled", "aria-label"];
+  var _hoisted_2$D = ["src", "alt"];
+  var _hoisted_3$u = ["innerHTML"];
+  function render$15(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("article", {
       "class": vue.normalizeClass(_ctx.b({
         reverse: _ctx.reverse
@@ -14606,10 +20094,10 @@
       src: _ctx.avatar,
       alt: _ctx.avatarAlt,
       "class": vue.normalizeClass(_ctx.b('avatar'))
-    }, null, 10 /* CLASS, PROPS */, _hoisted_2$C)) : (vue.openBlock(), vue.createElementBlock("span", {
+    }, null, 10 /* CLASS, PROPS */, _hoisted_2$D)) : (vue.openBlock(), vue.createElementBlock("span", {
       key: 1,
       "class": vue.normalizeClass(_ctx.b('avatar-fallback'))
-    }, vue.toDisplayString(_ctx.authorInitial), 3 /* TEXT, CLASS */))], 10 /* CLASS, PROPS */, _hoisted_1$M)) : vue.createCommentVNode("v-if", true), vue.createElementVNode("div", {
+    }, vue.toDisplayString(_ctx.authorInitial), 3 /* TEXT, CLASS */))], 10 /* CLASS, PROPS */, _hoisted_1$N)) : vue.createCommentVNode("v-if", true), vue.createElementVNode("div", {
       "class": vue.normalizeClass(_ctx.b('main'))
     }, [vue.createElementVNode("header", {
       "class": vue.normalizeClass(_ctx.b('header'))
@@ -14631,7 +20119,7 @@
       key: 0,
       "class": vue.normalizeClass(_ctx.b('body')),
       innerHTML: _ctx.formattedBody
-    }, null, 10 /* CLASS, PROPS */, _hoisted_3$s)) : vue.createCommentVNode("v-if", true), _ctx.$slots.footer ? (vue.openBlock(), vue.createElementBlock("footer", {
+    }, null, 10 /* CLASS, PROPS */, _hoisted_3$u)) : vue.createCommentVNode("v-if", true), _ctx.$slots.footer ? (vue.openBlock(), vue.createElementBlock("footer", {
       key: 1,
       "class": vue.normalizeClass(_ctx.b('footer'))
     }, [vue.renderSlot(_ctx.$slots, "footer", {
@@ -14639,10 +20127,10 @@
     })], 2 /* CLASS */)) : vue.createCommentVNode("v-if", true)], 2 /* CLASS */)], 2 /* CLASS */);
   }
 
-  script$14.render = render$14;
-  script$14.__file = "packages/element-plus/comment/index.vue";
+  script$15.render = render$15;
+  script$15.__file = "packages/element-plus/comment/index.vue";
 
-  var script$13 = create({
+  var script$14 = create({
     name: 'form',
     inject: ["formSafe"],
     mixins: [locale],
@@ -14664,7 +20152,7 @@
     }
   });
 
-  function render$13(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$14(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_button = vue.resolveComponent("el-button");
     var _component_el_col = vue.resolveComponent("el-col");
     return _ctx.validData(_ctx.formSafe.tableOption.menuBtn, true) ? (vue.openBlock(), vue.createBlock(_component_el_col, {
@@ -14735,8 +20223,8 @@
     }, 8 /* PROPS */, ["span", "md", "xs", "style", "class"])) : vue.createCommentVNode("v-if", true);
   }
 
-  script$13.render = render$13;
-  script$13.__file = "packages/element-plus/form/menu.vue";
+  script$14.render = render$14;
+  script$14.__file = "packages/element-plus/form/menu.vue";
 
   var mock = (function (column, dicData, defaultForm, run) {
     if (!run) return;
@@ -14898,16 +20386,16 @@
     xsSpan: 24
   };
 
-  function ownKeys$g(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-  function _objectSpread$g(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$g(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$g(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-  var script$12 = create({
+  function ownKeys$j(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+  function _objectSpread$j(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$j(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$j(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+  var script$13 = create({
     name: "form",
     mixins: [init("form")],
-    emits: ["update:modelValue", "update:status", "reset-change", "mock-change", "tab-click", "submit", "error"],
+    emits: ["update:modelValue", "update:status", "reset-change", "mock-change", "tab-click", "submit", "error", "control-error"],
     components: {
-      formTemp: script$1d,
-      formMenu: script$13,
-      iconTemp: script$1c
+      formTemp: script$1e,
+      formMenu: script$14,
+      iconTemp: script$1d
     },
     data: function data() {
       return {
@@ -14917,12 +20405,11 @@
         tableOption: {},
         form: {},
         formCreate: false,
-        formList: [],
-        formBind: {},
-        // 防止内存泄露的计数器，移到组件实例中
-        count: {},
-        // 保存定时器ID，用于清理
-        timers: []
+        formSnapshot: undefined,
+        formOptionSource: null,
+        formUnmounted: false,
+        formCascaderValues: {},
+        formBind: {}
       };
     },
     provide: function provide() {
@@ -14931,22 +20418,35 @@
       };
     },
     watch: {
+      tableOption: function tableOption(value) {
+        var _this = this;
+        if (!this.formCreate || value === this.formOptionSource) return;
+        var defaults = formInitVal(this.propOption);
+        Object.keys(defaults).forEach(function (prop) {
+          if (!Object.prototype.hasOwnProperty.call(_this.form, prop)) {
+            _this.form[prop] = cloneModel(defaults[prop]);
+          }
+        });
+        this.setControl();
+        this.setLabel();
+      },
       modelValue: {
         handler: function handler(val) {
           if (this.formCreate) {
-            this.setForm();
+            this.setForm(val);
           }
         },
         deep: true
       },
       form: {
-        handler: function handler(val) {
+        handler: function handler() {
           if (this.formCreate) {
             this.setLabel();
             this.setVal();
           }
         },
-        deep: true
+        deep: true,
+        flush: "post"
       },
       tabsActive: {
         handler: function handler(val) {
@@ -14974,9 +20474,9 @@
         return this.tableOption.size || this.$AVUE.formSize || this.$AVUE.size;
       },
       columnSlot: function columnSlot() {
-        var _this = this;
+        var _this2 = this;
         return Object.keys(this.$slots).filter(function (item) {
-          return !_this.propOption.map(function (ele) {
+          return !_this2.propOption.map(function (ele) {
             return ele.prop;
           }).includes(item);
         });
@@ -15018,12 +20518,13 @@
         return this.columnOption.length;
       },
       dynamicOption: function dynamicOption() {
-        var _this2 = this;
+        var _this3 = this;
         var list = [];
-        this.propOption.forEach(function (ele) {
-          if (ele.type == "dynamic" && _this2.vaildDisplay(ele)) {
-            list.push(ele);
-          }
+        this.columnOption.forEach(function (group, index) {
+          if (!_this3.vaildDisplay(group) || !_this3.isGroupShow(group, index, _this3.isVerifyAll)) return;
+          group.column.forEach(function (ele) {
+            if (ele.type == "dynamic" && _this3.vaildDisplay(ele)) list.push(ele);
+          });
         });
         return list;
       },
@@ -15039,13 +20540,13 @@
         return list;
       },
       columnOption: function columnOption() {
-        var _this3 = this;
+        var _this4 = this;
         var processColumnDetails = function processColumnDetails(list) {
           list.forEach(function (groupItem, groupIndex) {
             groupItem.column = getColumn(groupItem.column) || [];
             groupItem.column.forEach(function (column, columnIndex) {
-              if (column.display !== false && !_this3.isMobile) {
-                column = calcCount(column, _this3.tableOption.span || _this3.config.span, columnIndex === 0);
+              if (column.display !== false && !_this4.isMobile) {
+                column = calcCount(column, _this4.tableOption.span || _this4.config.span, columnIndex === 0);
               }
             });
             groupItem.column = calcCascader(groupItem.column);
@@ -15059,7 +20560,7 @@
 
         // 处理分组配置
         var processedGroups = (tableOption.group || []).map(function (groupItem) {
-          return _objectSpread$g(_objectSpread$g({}, groupItem), {}, {
+          return _objectSpread$j(_objectSpread$j({}, groupItem), {}, {
             column: getColumn(groupItem.column)
           });
         });
@@ -15130,13 +20631,8 @@
       }
     },
     mounted: function mounted() {
-      var _this4 = this;
       this.initFun();
-      // 保存定时器ID，用于清理
-      var timerId = setTimeout(function () {
-        _this4.dataFormat();
-      });
-      this.timers.push(timerId);
+      this.dataFormat();
     },
     methods: {
       getComponent: getComponent,
@@ -15167,110 +20663,235 @@
       },
       dataFormat: function dataFormat() {
         var _this6 = this;
-        var formDefault = formInitVal(this.propOption);
-        var formValue = this.modelValue;
-        var form = {};
-        Object.entries(Object.assign(formDefault, formValue)).forEach(function (ele) {
-          var key = ele[0],
-            value = ele[1];
-          if (_this6.validatenull(formValue[key])) {
-            form[key] = value;
-          } else {
-            form[key] = formValue[key];
-          }
-        });
-        this.form = form;
+        this.formCreate = false;
+        this.clearFormWatchers();
+        this.form = cloneModel(_objectSpread$j(_objectSpread$j({}, formInitVal(this.propOption)), this.modelValue || {}));
+        this.formCascaderValues = {};
         this.setLabel();
         this.setControl();
+        this.formCreate = true;
         this.setVal();
-        // 保存定时器ID，用于清理
-        var timerId = setTimeout(function () {
-          _this6.formCreate = true;
-          _this6.clearValidate();
+        this.$nextTick(function () {
+          if (!_this6.formUnmounted) _this6.clearValidate();
         });
-        this.timers.push(timerId);
+      },
+      clearFormWatchers: function clearFormWatchers() {
+        Object.values(this.formBind).forEach(function (watchers) {
+          watchers.forEach(function (stop) {
+            return stop();
+          });
+        });
+        this.formBind = {};
       },
       setControl: function setControl() {
         var _this7 = this;
+        this.clearFormWatchers();
+        this.formOptionSource = this.tableOption;
+        this.objectOption = Object.fromEntries(this.propOption.map(function (column) {
+          return [column.prop, column];
+        }));
+        var register = function register(prop, stop) {
+          (_this7.formBind[prop] || (_this7.formBind[prop] = [])).push(stop);
+        };
+        // Resolve bound values before a control callback reads the whole form.
         this.propOption.forEach(function (column) {
-          var prop = column.prop;
-          var bind = column.bind;
-          var control = column.control;
-          // 防止重复创建watcher，如果已存在则先清理
-          if (_this7.formBind[prop]) {
-            _this7.formBind[prop].forEach(function (unWatch) {
-              if (typeof unWatch === "function") {
-                unWatch();
-              }
-            });
-            delete _this7.formBind[prop];
-          }
-          var bindList = [];
+          var prop = column.prop,
+            bind = column.bind;
           if (bind) {
-            var formProp = _this7.$watch("form." + prop, function (n, o) {
-              setAsVal(_this7.form, bind, n);
-            });
-            var formDeep = _this7.$watch("form." + bind, function (n, o) {
-              _this7.form[prop] = n;
-            });
-            bindList.push(formProp);
-            bindList.push(formDeep);
-            _this7.form[prop] = getAsVal(_this7.form, bind);
+            var bound = get(_this7.form, bind);
+            if (bound === undefined && !has(_this7.modelValue || {}, toPath(bind))) {
+              setAsVal(_this7.form, bind, cloneModel(_this7.form[prop]));
+            } else {
+              _this7.form[prop] = cloneModel(bound);
+            }
+            register(prop, _this7.$watch(function () {
+              return _this7.form[prop];
+            }, function (value) {
+              if (!isModelEqual(get(_this7.form, bind), value)) {
+                setAsVal(_this7.form, bind, cloneModel(value));
+              }
+            }, {
+              deep: true
+            }));
+            register(prop, _this7.$watch(function () {
+              return get(_this7.form, bind);
+            }, function (value) {
+              if (!isModelEqual(_this7.form[prop], value)) {
+                _this7.form[prop] = cloneModel(value);
+              }
+            }, {
+              deep: true
+            }));
           }
+        });
+        this.propOption.forEach(function (column) {
+          var prop = column.prop,
+            control = column.control;
           if (control) {
+            var active = true;
+            var sequence = 0;
+            var hasValue = false;
+            var previousValue;
+            register(prop, function () {
+              active = false;
+            });
             var callback = function callback() {
+              if (!active || _this7.formUnmounted) return;
+              if (hasValue && isModelEqual(previousValue, _this7.form[prop])) return;
+              var value = cloneModel(_this7.form[prop]);
+              previousValue = value;
+              hasValue = true;
+              var requestId = ++sequence;
+              var isCurrent = function isCurrent() {
+                return active && !_this7.formUnmounted && requestId === sequence && isModelEqual(value, _this7.form[prop]);
+              };
               var controlResolve = function controlResolve(list) {
-                Object.keys(list).forEach(function (item) {
-                  var ele = Object.assign(_this7.objectOption[item] || {}, list[item]);
-                  _this7.objectOption[item] = ele;
-                  if (list[item].dicData) _this7.DIC[item] = list[item].dicData;
+                if (!isCurrent()) return;
+                Object.keys(list || {}).forEach(function (item) {
+                  var target = _this7.objectOption[item];
+                  if (!target || !list[item]) return;
+                  syncModel(target, list[item]);
+                  if (Object.prototype.hasOwnProperty.call(list[item], "dicData")) {
+                    _this7.invalidateDicRequest("update:".concat(item), item);
+                    _this7.DIC[item] = _normalizeDicData(list[item].dicData || [], target.props, target.dataType);
+                  }
                 });
               };
-              var result = _this7.form["$" + column.prop] || _this7.form[column.prop];
-              var controlList = control(_this7.form[column.prop], _this7.form, result, column) || {};
-              if (controlList instanceof Promise) {
-                controlList.then(function (res) {
-                  controlResolve(res);
+              var controlReject = function controlReject(error) {
+                if (isCurrent()) _this7.$emit("control-error", {
+                  prop: prop,
+                  error: error
                 });
-              } else {
-                controlResolve(controlList);
+              };
+              try {
+                var _this7$form;
+                // Control callbacks may write through the parent's v-model. Publish
+                // the current edit first so that write cannot restore an older source.
+                if (_this7.formCreate) {
+                  _this7.setLabel();
+                  _this7.setVal();
+                }
+                var result = (_this7$form = _this7.form["$" + prop]) !== null && _this7$form !== void 0 ? _this7$form : _this7.form[prop];
+                var list = control(_this7.form[prop], _this7.form, result, column);
+                if (list && typeof list.then === "function") {
+                  Promise.resolve(list).then(controlResolve)["catch"](controlReject);
+                } else {
+                  controlResolve(list);
+                }
+              } catch (error) {
+                controlReject(error);
               }
             };
-            var formControl = _this7.$watch("form." + prop, function (n, o) {
-              callback();
-            });
-            bindList.push(formControl);
+            // Publish the edited model before callbacks that use the parent's v-model.
+            register(prop, _this7.$watch(function () {
+              return _this7.form[prop];
+            }, callback, {
+              deep: true,
+              flush: "post"
+            }));
             callback();
           }
-          if (bindList.length > 0) {
-            _this7.formBind[prop] = bindList;
+          if (column.cascader && column.cascader.length) {
+            _this7.formCascaderValues[prop] = cloneModel(_this7.form[prop]);
+            register(prop, _this7.$watch(function () {
+              return _this7.form[prop];
+            }, function (value) {
+              if (isModelEqual(value, _this7.formCascaderValues[prop])) return;
+              _this7.formCascaderValues[prop] = cloneModel(value);
+              _this7.handleChange(_this7.propOption, column);
+            }, {
+              deep: true
+            }));
+            _this7.handleChange(_this7.propOption, column, false);
           }
         });
       },
       setForm: function setForm() {
         var _this8 = this;
-        Object.keys(this.modelValue).forEach(function (ele) {
-          _this8.form[ele] = _this8.modelValue[ele];
+        var value = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : this.modelValue;
+        // A queued parent echo must not overwrite edits made after that emission.
+        if (isModelEqual(value, this.formSnapshot)) return;
+        // Compare both ends before merging. A parent can edit the alias while
+        // carrying an unchanged bound value in the same v-model object.
+        var bindings = this.propOption.map(function (column) {
+          var hasAlias = Object.prototype.hasOwnProperty.call(value || {}, column.prop);
+          var hasBound = column.bind && Object.prototype.hasOwnProperty.call(value || {}, toPath(column.bind)[0]);
+          var boundChanged = hasBound && !isModelEqual(get(_this8.form, column.bind), get(value, column.bind));
+          var useAlias = column.bind && hasAlias && !boundChanged && !isModelEqual(_this8.form[column.prop], value[column.prop]);
+          return {
+            column: column,
+            hasAlias: hasAlias,
+            hasBound: hasBound,
+            useAlias: useAlias
+          };
+        });
+        if (!syncModel(this.form, value)) return;
+        var preserved = new Set();
+        bindings.forEach(function (_ref) {
+          var column = _ref.column,
+            hasAlias = _ref.hasAlias,
+            hasBound = _ref.hasBound,
+            useAlias = _ref.useAlias;
+          if (hasBound || hasAlias) {
+            preserved.add(column.prop);
+          }
+          if (useAlias) {
+            setAsVal(_this8.form, column.bind, cloneModel(_this8.form[column.prop]));
+          } else if (hasBound) {
+            var bound = get(_this8.form, column.bind);
+            if (!isModelEqual(_this8.form[column.prop], bound)) {
+              _this8.form[column.prop] = cloneModel(bound);
+            }
+          }
+        });
+        var changed = this.propOption.filter(function (column) {
+          return column.cascader && column.cascader.length && !isModelEqual(_this8.form[column.prop], _this8.formCascaderValues[column.prop]);
+        });
+        var affected = new Set();
+        // Detail responses retain explicit child values; partial parent patches
+        // clear omitted descendants before any new dictionary captures the form.
+        changed.forEach(function (column) {
+          var visited = new Set([column.prop]);
+          _this8.clearCascader(_this8.propOption, column, visited, preserved);
+          visited.forEach(function (prop) {
+            return affected.add(prop);
+          });
+        });
+        this.propOption.forEach(function (column) {
+          if (!affected.has(column.prop) || !column.cascader || !column.cascader.length) return;
+          _this8.formCascaderValues[column.prop] = cloneModel(_this8.form[column.prop]);
+          _this8.handleChange(_this8.propOption, column, false, preserved);
         });
       },
+      setFieldValue: function setFieldValue(column, value) {
+        if (!isModelEqual(this.form[column.prop], value)) {
+          this.form[column.prop] = cloneModel(value);
+        }
+      },
       setVal: function setVal() {
-        this.$emit("update:modelValue", this.form);
-        this.$emit("change", this.form);
+        if (this.formUnmounted) return;
+        var snapshot = cloneModel(this.form);
+        if (this.tableOption.filterNull === true) filterParams(snapshot, [""], false);
+        if (isModelEqual(this.formSnapshot, snapshot)) return;
+        this.formSnapshot = snapshot;
+        this.$emit("update:modelValue", cloneModel(snapshot));
+        this.$emit("change", cloneModel(snapshot));
       },
       setLabel: function setLabel() {
         var _this9 = this;
-        if (this.tableOption.filterNull === true) {
-          this.form = filterParams(this.form, [""], false);
-        }
         if (this.tableOption.filterDic == true) {
           this.form = filterParams(this.form, ["$"], false);
         } else {
           this.propOption.forEach(function (column) {
             var result;
             var DIC = _this9.DIC[column.prop];
-            if (_this9.validatenull(DIC)) return;
+            if (!Object.prototype.hasOwnProperty.call(_this9.DIC, column.prop)) return;
+            if (_this9.validatenull(DIC)) {
+              delete _this9.form["$".concat(column.prop)];
+              return;
+            }
             result = detail(_this9.form, column, _this9.tableOption, DIC);
-            if (result) {
+            if (!_this9.validatenull(result)) {
               _this9.form["$".concat(column.prop)] = result;
             } else {
               delete _this9.form["$".concat(column.prop)];
@@ -15302,88 +20923,88 @@
       getPropRef: function getPropRef(prop) {
         return this.$refs[prop][0];
       },
-      handleChange: function handleChange(list, column) {
+      clearCascader: function clearCascader(list, column) {
         var _this10 = this;
-        this.$nextTick(function () {
-          var cascader = column.cascader;
-          var str = cascader.join(",");
-          cascader.forEach(function (item) {
-            var columnNextProp = item;
-            var value = _this10.form[column.prop];
-            // 下一个节点
-            var columnNext = _this10.findObject(list, columnNextProp);
-            if (_this10.validatenull(columnNext)) return;
-            // 如果不是首次加载则清空全部关联节点的属性值和字典值
-            if (_this10.formList.includes(str)) {
-              //清空子类字典列表和值
-              cascader.forEach(function (ele) {
-                _this10.form[ele] = blankVal(_this10.form[ele]);
-                _this10.DIC[ele] = [];
-              });
-            }
-            /**
-             * 1.判断当前节点是否有下级节点
-             * 2.判断当前节点是否有值
-             */
-            if (_this10.validatenull(cascader) || _this10.validatenull(value) || _this10.validatenull(columnNext)) {
-              return;
-            }
-            // 根据当前节点值获取下一个节点的字典
-            _this10.requestDic({
-              column: columnNext,
-              value: value,
-              form: _this10.form
-            }, "form-cascader:".concat(columnNextProp)).then(function (res) {
-              if (!res) return;
-              //首次加载的放入队列记录
-              if (!_this10.formList.includes(str)) _this10.formList.push(str);
-              // 修改字典
-              var dic = res || [];
-              _this10.DIC[columnNextProp] = dic;
-              if (!_this10.validatenull(dic) && !_this10.validatenull(dic) && !_this10.validatenull(columnNext.cascaderIndex) && _this10.validatenull(_this10.form[columnNextProp])) {
-                _this10.form[columnNextProp] = dic[columnNext.cascaderIndex][(columnNext.props || {}).value || DIC_PROPS$1.value];
+        var visited = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : new Set();
+        var preserved = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : new Set();
+        (column.cascader || []).forEach(function (prop) {
+          if (visited.has(prop)) return;
+          visited.add(prop);
+          _this10.invalidateDicRequest("form-cascader:".concat(prop), prop);
+          var child = _this10.findObject(list, prop);
+          if (!preserved.has(prop)) {
+            var value = blankVal(_this10.form[prop]);
+            _this10.formCascaderValues[prop] = cloneModel(value);
+            if (!isModelEqual(_this10.form[prop], value)) _this10.form[prop] = value;
+            if (child && child.bind) setAsVal(_this10.form, child.bind, cloneModel(value));
+          }
+          _this10.DIC[prop] = [];
+          if (child) _this10.clearCascader(list, child, visited, preserved);
+        });
+      },
+      handleChange: function handleChange(list, column) {
+        var _this11 = this;
+        var clear = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : true;
+        var preserved = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : new Set();
+        if (this.formUnmounted) return;
+        if (clear) this.clearCascader(list, column, new Set([column.prop]), preserved);
+        var value = cloneModel(this.form[column.prop]);
+        (column.cascader || []).forEach(function (prop) {
+          var child = _this11.findObject(list, prop);
+          if (!child || prop === column.prop) return;
+          _this11.invalidateDicRequest("form-cascader:".concat(prop), prop);
+          _this11.DIC[prop] = [];
+          if (_this11.validatenull(value)) return;
+          _this11.requestDic({
+            column: child,
+            value: value,
+            form: _this11.form
+          }, "form-cascader:".concat(prop)).then(function (dic) {
+            if (!dic || _this11.formUnmounted) return;
+            _this11.DIC[prop] = dic;
+            var selected = dic[child.cascaderIndex];
+            if (selected && !preserved.has(prop) && _this11.validatenull(_this11.form[prop])) {
+              _this11.form[prop] = cloneModel(selected[(child.props || {}).value || DIC_PROPS$1.value]);
+              if (child.bind) setAsVal(_this11.form, child.bind, cloneModel(_this11.form[prop]));
+              if (preserved.size && child.cascader && child.cascader.length) {
+                _this11.formCascaderValues[prop] = cloneModel(_this11.form[prop]);
+                _this11.handleChange(list, child, false, preserved);
               }
-            });
+            }
           });
         });
       },
       handlePrint: function handlePrint() {
         this.$Print(this.$el);
       },
-      propChange: function propChange(option, column) {
-        var _this11 = this;
+      propChange: function propChange(_option, column) {
+        var _this12 = this;
         var key = column.prop;
-        // 使用组件实例的count而不是全局变量
-        // 当字段类型为 cascader 或 upload 时，值发生变化需要进行字段验证
         if (column.type === "cascader" || column.type === "upload") {
           this.$nextTick(function () {
-            // 调用validateField方法验证当前字段
-            _this11.validateField(key)["catch"](function (error) {});
+            if (_this12.formUnmounted) return;
+            var validation = _this12.validateField(key);
+            if (validation && typeof validation["catch"] === "function") {
+              validation["catch"](function () {});
+            }
           });
         }
-        if (!this.count[key]) {
-          if (column.cascader) this.handleChange(option, column);
-        }
-        this.count[key] = true;
-        this.$nextTick(function () {
-          return _this11.count[key] = false;
-        });
       },
       handleMock: function handleMock() {
-        var _this12 = this;
+        var _this13 = this;
         if (!this.isMock) return;
         this.columnOption.forEach(function (column) {
-          var form = mock(column.column, _this12.DIC, _this12.form, _this12.isMock);
-          if (!_this12.validatenull(form)) {
+          var form = mock(column.column, _this13.DIC, _this13.form, _this13.isMock);
+          if (!_this13.validatenull(form)) {
             Object.keys(form).forEach(function (ele) {
-              _this12.form[ele] = form[ele];
+              _this13.form[ele] = form[ele];
             });
           }
         });
         // 保存定时器ID，用于清理
         this.$nextTick(function () {
-          _this12.clearValidate();
-          _this12.$emit("mock-change", _this12.form);
+          _this13.clearValidate();
+          _this13.$emit("mock-change", _this13.form);
         });
       },
       vaildDetail: function vaildDetail(column) {
@@ -15432,50 +21053,147 @@
         return this.validData(column[key], true);
       },
       validateCellForm: function validateCellForm() {
-        var _this13 = this;
+        var _this14 = this;
         return new Promise(function (resolve) {
-          _this13.$refs.form.validate(function (valid, msg) {
+          _this14.$refs.form.validate(function (valid, msg) {
             resolve(msg);
           });
         });
       },
       validate: function validate(callback) {
-        var _this14 = this;
-        this.$refs.form.validate(function (valid, msg) {
-          var dynamicList = [];
-          var dynamicName = [];
-          var dynamicError = {};
-          _this14.dynamicOption.forEach(function (ele) {
-            var isForm = ele.children.type === "form";
-            dynamicName.push(ele.prop);
-            if (isForm) {
-              if (!_this14.validatenull(_this14.$refs[ele.prop][0].$refs.temp.$refs.main)) {
-                _this14.$refs[ele.prop][0].$refs.temp.$refs.main.forEach(function (ele) {
-                  dynamicList.push(ele.validateCellForm());
+        var _this15 = this;
+        return _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime.mark(function _callee() {
+          var active, current, failure, parent, tasks, enqueue, results, result, valid;
+          return _regeneratorRuntime.wrap(function _callee$(_context) {
+            while (1) switch (_context.prev = _context.next) {
+              case 0:
+                _context.next = 2;
+                return _this15.$nextTick();
+              case 2:
+                if (!_this15.formUnmounted) {
+                  _context.next = 4;
+                  break;
+                }
+                return _context.abrupt("return");
+              case 4:
+                active = _this15.activeName;
+                current = function current() {
+                  return !_this15.formUnmounted && (_this15.isVerifyAll || _this15.activeName === active);
+                };
+                failure = function failure(error) {
+                  if (error && error.fields) return cloneModel(error.fields);
+                  if (error && _typeof$1(error) === "object" && !(error instanceof Error) && !error.message) return cloneModel(error);
+                  return {
+                    _error: [{
+                      message: String((error === null || error === void 0 ? void 0 : error.message) || error || "Validation failed")
+                    }]
+                  };
+                };
+                _context.next = 9;
+                return new Promise(function (resolve) {
+                  var done = function done(valid, errors) {
+                    return resolve({
+                      valid: valid,
+                      errors: errors || {}
+                    });
+                  };
+                  try {
+                    var pending = _this15.$refs.form.validate(done);
+                    if (pending && typeof pending["catch"] === "function") pending["catch"](function (error) {
+                      return done(false, failure(error));
+                    });
+                  } catch (error) {
+                    done(false, failure(error));
+                  }
                 });
-              }
-            } else {
-              dynamicList.push(_this14.$refs[ele.prop][0].$refs.temp.$refs.main.validateCellForm());
+              case 9:
+                parent = _context.sent;
+                if (current()) {
+                  _context.next = 12;
+                  break;
+                }
+                return _context.abrupt("return");
+              case 12:
+                tasks = [];
+                enqueue = function enqueue(prop, child, rowIndex) {
+                  tasks.push(Promise.resolve().then(function () {
+                    if (!child || typeof child.validateCellForm !== "function") throw new Error("Dynamic form \"".concat(prop, "\" is unavailable"));
+                    return child.validateCellForm();
+                  })["catch"](failure).then(function (errors) {
+                    return {
+                      prop: prop,
+                      rowIndex: rowIndex,
+                      errors: errors
+                    };
+                  }));
+                };
+                _this15.dynamicOption.forEach(function (column) {
+                  var _field$$refs$temp, _column$children;
+                  if (_this15.$slots[column.prop]) return;
+                  var wrapper = _this15.$refs[column.prop];
+                  var field = Array.isArray(wrapper) ? wrapper[0] : wrapper;
+                  var main = field === null || field === void 0 || (_field$$refs$temp = field.$refs.temp) === null || _field$$refs$temp === void 0 ? void 0 : _field$$refs$temp.$refs.main;
+                  if (((_column$children = column.children) === null || _column$children === void 0 ? void 0 : _column$children.type) === "form") {
+                    var _this15$form$column$p;
+                    var rows = Array.isArray(main) ? main : main ? [main] : [];
+                    rows.forEach(function (child, index) {
+                      var _child$tableData;
+                      var rowIndex = Number.isInteger((_child$tableData = child.tableData) === null || _child$tableData === void 0 ? void 0 : _child$tableData.index) ? child.tableData.index : index;
+                      enqueue(column.prop, child, rowIndex);
+                    });
+                    if (!rows.length && (_this15$form$column$p = _this15.form[column.prop]) !== null && _this15$form$column$p !== void 0 && _this15$form$column$p.length) enqueue(column.prop);
+                  } else enqueue(column.prop, main);
+                });
+                _context.next = 17;
+                return Promise.all(tasks);
+              case 17:
+                results = _context.sent;
+                if (current()) {
+                  _context.next = 20;
+                  break;
+                }
+                return _context.abrupt("return");
+              case 20:
+                result = cloneModel(parent.errors);
+                results.forEach(function (_ref2) {
+                  var prop = _ref2.prop,
+                    rowIndex = _ref2.rowIndex,
+                    errors = _ref2.errors;
+                  if (_this15.validatenull(errors)) return;
+                  var fields = cloneModel(errors);
+                  if (rowIndex !== undefined) {
+                    fields = {};
+                    Object.keys(errors).forEach(function (key) {
+                      var path = "".concat(rowIndex, ".").concat(key);
+                      var issues = Array.isArray(errors[key]) ? errors[key] : [errors[key]];
+                      fields[path] = issues.map(function (issue) {
+                        return _objectSpread$j(_objectSpread$j({}, issue && _typeof$1(issue) === "object" ? cloneModel(issue) : {
+                          message: String(issue)
+                        }), {}, {
+                          field: "".concat(prop, ".").concat(path),
+                          rowIndex: rowIndex
+                        });
+                      });
+                    });
+                  }
+                  var previous = result[prop];
+                  result[prop] = _objectSpread$j(_objectSpread$j({}, Array.isArray(previous) ? {
+                    _self: previous
+                  } : previous), fields);
+                });
+                valid = parent.valid && _this15.validatenull(result);
+                if (valid) _this15.show();
+                callback && callback(valid, _this15.hide, result);
+                return _context.abrupt("return", valid);
+              case 26:
+              case "end":
+                return _context.stop();
             }
-          });
-          Promise.all(dynamicList).then(function (res) {
-            res.forEach(function (error, index) {
-              if (!_this14.validatenull(error)) {
-                dynamicError[dynamicName[index]] = error;
-              }
-            });
-            var result = Object.assign(dynamicError, msg);
-            if (_this14.validatenull(result)) {
-              _this14.show();
-              callback && callback(true, _this14.hide, result);
-            } else {
-              callback && callback(false, _this14.hide, result);
-            }
-          });
-        });
+          }, _callee);
+        }))();
       },
       resetForm: function resetForm() {
-        var _this15 = this;
+        var _this16 = this;
         var reset = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : true;
         if (reset) {
           var propList = this.propOption.map(function (ele) {
@@ -15484,8 +21202,8 @@
           this.form = clearVal(this.form, propList, (this.tableOption.filterParams || []).concat([this.rowKey]));
         }
         this.$nextTick(function () {
-          _this15.clearValidate();
-          _this15.$emit("reset-change");
+          _this16.clearValidate();
+          _this16.$emit("reset-change");
         });
       },
       show: function show() {
@@ -15495,12 +21213,13 @@
         this.allDisabled = false;
       },
       submit: function submit() {
-        var _this16 = this;
+        var _this17 = this;
         this.validate(function (valid, hide, msg) {
           if (valid) {
-            _this16.$emit("submit", filterParams(_this16.form, ["$"]), _this16.hide);
+            var filters = _this17.tableOption.filterNull === true ? ["", "$"] : ["$"];
+            _this17.$emit("submit", filterParams(_this17.form, filters), _this17.hide);
           } else {
-            _this16.$emit("error", msg);
+            _this17.$emit("error", msg);
           }
         });
       },
@@ -15516,43 +21235,13 @@
       }
     },
     beforeUnmount: function beforeUnmount() {
-      var _this17 = this;
-      // 清理所有定时器，防止内存泄露
-      this.timers.forEach(function (timerId) {
-        if (timerId) {
-          clearTimeout(timerId);
-        }
-      });
-      this.timers = [];
-
-      // 清理所有watcher
-      Object.keys(this.formBind).forEach(function (ele) {
-        _this17.formBind[ele].forEach(function (unWatch) {
-          if (typeof unWatch === "function") {
-            unWatch();
-          }
-        });
-      });
-
-      // 清理formBind对象
-      this.formBind = {};
-
-      // 清理formList数组
-      this.formList = [];
-
-      // 清理count对象
-      this.count = {};
-
-      // 清理form对象的引用
-      this.form = {};
-    },
-    unmounted: function unmounted() {
-      // 保留原有的unmounted钩子以确保兼容性
+      this.formUnmounted = true;
+      this.clearFormWatchers();
     }
   });
 
-  var _hoisted_1$L = ["innerHTML"];
-  function render$12(_ctx, _cache, $props, $setup, $data, $options) {
+  var _hoisted_1$M = ["innerHTML"];
+  function render$13(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_icon_temp = vue.resolveComponent("icon-temp");
     var _component_el_tab_pane = vue.resolveComponent("el-tab-pane");
     var _component_el_tabs = vue.resolveComponent("el-tabs");
@@ -15715,9 +21404,9 @@
                                   disabled: _ctx.getDisabled(column),
                                   enter: _ctx.tableOption.enter,
                                   size: _ctx.size,
-                                  modelValue: _ctx.form[column.prop],
+                                  "model-value": _ctx.form[column.prop],
                                   "onUpdate:modelValue": function onUpdateModelValue($event) {
-                                    return _ctx.form[column.prop] = $event;
+                                    return _ctx.setFieldValue(column, $event);
                                   },
                                   onEnter: _ctx.submit,
                                   "column-slot": _ctx.columnSlot,
@@ -15743,7 +21432,7 @@
                                       }, scope))];
                                     })
                                   };
-                                })]), 1040 /* FULL_PROPS, DYNAMIC_SLOTS */, ["column", "box-type", "dic", "props", "propsHttp", "render", "row", "clearValidate", "table-data", "readonly", "disabled", "enter", "size", "modelValue", "onUpdate:modelValue", "onEnter", "column-slot", "onChange"]))])];
+                                })]), 1040 /* FULL_PROPS, DYNAMIC_SLOTS */, ["column", "box-type", "dic", "props", "propsHttp", "render", "row", "clearValidate", "table-data", "readonly", "disabled", "enter", "size", "model-value", "onUpdate:modelValue", "onEnter", "column-slot", "onChange"]))])];
                               }),
                               _: 2 /* DYNAMIC */
                             }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["disabled", "content", "placement", "trigger-keys"]))];
@@ -15773,7 +21462,7 @@
                               content: vue.withCtx(function () {
                                 return [vue.createElementVNode("div", {
                                   innerHTML: column.labelTip
-                                }, null, 8 /* PROPS */, _hoisted_1$L)];
+                                }, null, 8 /* PROPS */, _hoisted_1$M)];
                               }),
                               "default": vue.withCtx(function () {
                                 return [vue.createVNode(_component_el_icon, null, {
@@ -15854,8 +21543,8 @@
     }, 8 /* PROPS */, ["status-icon", "model", "scroll-to-error", "hide-required-asterisk", "require-asterisk-position", "scroll-into-view-options", "label-suffix", "size", "label-position", "label-width"])], 6 /* CLASS, STYLE */);
   }
 
-  script$12.render = render$12;
-  script$12.__file = "packages/element-plus/form/index.vue";
+  script$13.render = render$13;
+  script$13.__file = "packages/element-plus/form/index.vue";
 
   function props () {
     return {
@@ -16008,15 +21697,17 @@
       watch: {
         text: {
           handler: function handler(val) {
-            this.handleChange(val);
+            var changed = this.handleChange(val);
             this.handleTextValue && this.handleTextValue(val);
+            return changed;
           },
           deep: true
         },
         modelValue: {
           handler: function handler(val) {
-            this.initVal();
-            this.handleModelValue && this.handleModelValue(val);
+            if (this.initVal() !== false) {
+              this.handleModelValue && this.handleModelValue(val);
+            }
           },
           deep: true
         }
@@ -16096,18 +21787,33 @@
       },
       created: function created() {
         this.initVal();
+      },
+      mounted: function mounted() {
+        var _this2 = this;
+        // Native controls can validate immediately after emitting their new value.
+        // Publish replacements first, while keeping deep mutations and hooks batched.
+        this.$watch('text', function (value) {
+          return _this2.handleChange(value);
+        }, {
+          flush: 'sync'
+        });
       }
     };
   }
 
+  var publishedModels = new WeakMap();
   function event () {
     return {
+      beforeUnmount: function beforeUnmount() {
+        publishedModels["delete"](this);
+      },
       methods: {
         bindEvent: function bindEvent(name, params) {
-          var item = _findNode(this.dic, this.props, this.text);
+          var dic = typeof this.getDicData === 'function' ? this.getDicData() : this.dic;
+          var item = _findNode(dic, this.props, this.text);
           params = Object.assign(params, {
             column: this.column,
-            dic: this.dic,
+            dic: dic,
             item: item
           }, this.tableData);
           if (typeof this[name] === 'function') {
@@ -16122,8 +21828,20 @@
           this.$emit(name, params);
         },
         initVal: function initVal$1() {
+          var _this = this;
           this.stringMode = typeof this.modelValue == 'string';
-          this.text = initVal(this.modelValue, this);
+          var published = publishedModels.get(this);
+          var acknowledged = published && (isModelEqual(published.value, this.modelValue) || published.pending.some(function (value) {
+            return isModelEqual(value, _this.modelValue);
+          }));
+          if (acknowledged && !isModelEqual(this.modelValue, this.formatModelValue(this.text))) {
+            // An acknowledged model may arrive after a newer local deep edit.
+            return false;
+          }
+          var value = initVal(this.modelValue, this);
+          if (!isModelEqual(this.text, value)) {
+            this.text = cloneModel(value);
+          }
         },
         getLabelText: function getLabelText(item) {
           if (this.validatenull(item)) return '';
@@ -16150,7 +21868,28 @@
             event: event
           });
         },
-        handleChange: function handleChange(value) {
+        emitModelValue: function emitModelValue(value) {
+          var _this2 = this;
+          var previous = publishedModels.get(this);
+          if (previous && isModelEqual(previous.value, value)) return;
+          var pending = (previous === null || previous === void 0 ? void 0 : previous.pending) || [];
+          if (previous && !previous.settled) pending.push(previous.value);
+          var published = {
+            value: cloneModel(value),
+            pending: pending,
+            settled: false
+          };
+          // Record before emitting so reentrant or manually forwarded updates converge.
+          publishedModels.set(this, published);
+          this.$emit('update:modelValue', cloneModel(value));
+          this.$nextTick(function () {
+            if (publishedModels.get(_this2) !== published) return;
+            published.pending.length = 0;
+            published.settled = true;
+          });
+          return published;
+        },
+        formatModelValue: function formatModelValue(value) {
           var result = value;
           if (this.isJson) {
             result = JSON.stringify(value);
@@ -16160,16 +21899,27 @@
               result = value.join(this.separator);
             }
           }
-          this.bindEvent('change', {
-            value: result
+          return result;
+        },
+        handleChange: function handleChange(value) {
+          var _this3 = this;
+          var result = this.formatModelValue(value);
+          var published = this.emitModelValue(result);
+          if (!published) return;
+          // Form publishes bindings, cascades and its outer model during the Vue flush.
+          // Notify business listeners afterwards, without reporting superseded edits.
+          return this.$nextTick(function () {
+            if (publishedModels.get(_this3) !== published) return;
+            _this3.bindEvent('change', {
+              value: cloneModel(published.value)
+            });
           });
-          this.$emit('update:modelValue', result);
         }
       }
     };
   }
 
-  var script$11 = create({
+  var script$12 = create({
     name: "checkbox",
     props: {
       fill: String,
@@ -16188,13 +21938,26 @@
       };
     },
     watch: {
-      dic: function dic() {
-        this.handleCheckChange();
+      dic: {
+        handler: function handler() {
+          this.handleCheckChange();
+        },
+        deep: true
       },
       text: {
-        handler: function handler(val) {
+        handler: function handler() {
           this.handleCheckChange();
-        }
+        },
+        deep: true
+      },
+      valueKey: function valueKey() {
+        this.handleCheckChange();
+      },
+      disabledKey: function disabledKey() {
+        this.handleCheckChange();
+      },
+      all: function all() {
+        this.handleCheckChange();
       }
     },
     created: function created() {},
@@ -16206,26 +21969,46 @@
         var availableOptions = this.dic.filter(function (item) {
           return !item[_this.disabledKey];
         });
-        this.text = val ? availableOptions.map(function (ele) {
-          return ele[_this.valueKey];
-        }) : [];
-        this.isIndeterminate = false;
+        var selected = Array.isArray(this.text) ? cloneModel(this.text) : [];
+        var values = availableOptions.map(function (item) {
+          return item[_this.valueKey];
+        });
+        if (val) {
+          values.forEach(function (value) {
+            if (!selected.some(function (item) {
+              return isModelEqual(item, value);
+            })) selected.push(cloneModel(value));
+          });
+          this.text = selected;
+        } else {
+          this.text = selected.filter(function (value) {
+            return !values.some(function (item) {
+              return isModelEqual(item, value);
+            });
+          });
+        }
+        this.handleCheckChange();
       },
       handleCheckChange: function handleCheckChange() {
         var _this2 = this;
-        var value = this.text;
         if (!this.all) return;
-        var availableCount = this.dic.filter(function (item) {
+        var selected = Array.isArray(this.text) ? this.text : [];
+        var available = this.dic.filter(function (item) {
           return !item[_this2.disabledKey];
+        });
+        var availableCount = available.length;
+        var checkedCount = available.filter(function (item) {
+          return selected.some(function (value) {
+            return isModelEqual(value, item[_this2.valueKey]);
+          });
         }).length;
-        var checkedCount = value.length;
-        this.checkAll = checkedCount === availableCount;
+        this.checkAll = availableCount > 0 && checkedCount === availableCount;
         this.isIndeterminate = checkedCount > 0 && checkedCount < availableCount;
       }
     }
   });
 
-  function render$11(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$12(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_checkbox = vue.resolveComponent("el-checkbox");
     var _component_el_checkbox_group = vue.resolveComponent("el-checkbox-group");
     return vue.openBlock(), vue.createElementBlock("div", {
@@ -16280,10 +22063,10 @@
     }, 8 /* PROPS */, ["modelValue", "onChange", "disabled", "size", "fill", "text-color", "min", "max", "onClick"])], 2 /* CLASS */);
   }
 
-  script$11.render = render$11;
-  script$11.__file = "packages/element-plus/checkbox/index.vue";
+  script$12.render = render$12;
+  script$12.__file = "packages/element-plus/checkbox/index.vue";
 
-  var script$10 = create({
+  var script$11 = create({
     name: "date",
     mixins: [props(), event(), locale],
     props: {
@@ -16336,14 +22119,14 @@
     }
   });
 
-  var _hoisted_1$K = {
+  var _hoisted_1$L = {
     "class": "el-date-table-cell"
   };
-  var _hoisted_2$B = {
+  var _hoisted_2$C = {
     key: 1,
     "class": "el-date-table-cell__text"
   };
-  function render$10(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$11(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_date_picker = vue.resolveComponent("el-date-picker");
     return vue.openBlock(), vue.createElementBlock("div", {
       "class": vue.normalizeClass(_ctx.b())
@@ -16382,21 +22165,21 @@
       disabled: _ctx.disabled
     }, {
       "default": vue.withCtx(function (cell) {
-        return [vue.createElementVNode("div", _hoisted_1$K, [_ctx.$slots["default"] ? vue.renderSlot(_ctx.$slots, "default", {
+        return [vue.createElementVNode("div", _hoisted_1$L, [_ctx.$slots["default"] ? vue.renderSlot(_ctx.$slots, "default", {
           key: 0,
           item: cell
-        }) : (vue.openBlock(), vue.createElementBlock("span", _hoisted_2$B, vue.toDisplayString(cell.renderText || cell.text), 1 /* TEXT */))])];
+        }) : (vue.openBlock(), vue.createElementBlock("span", _hoisted_2$C, vue.toDisplayString(cell.renderText || cell.text), 1 /* TEXT */))])];
       }),
       _: 3 /* FORWARDED */
     }, 8 /* PROPS */, ["type", "modelValue", "popper-class", "size", "cell-class-name", "editable", "unlink-panels", "single-panel", "default-value", "default-time", "range-separator", "start-placeholder", "end-placeholder", "format", "clearable", "shortcuts", "disabled-date", "disabled-hours", "disabled-minutes", "disabled-seconds", "value-format", "placeholder", "prefix-icon", "show-now", "onBlur", "onFocus", "onClick", "readonly", "disabled"])], 2 /* CLASS */);
   }
 
-  script$10.render = render$10;
-  script$10.__file = "packages/element-plus/date/index.vue";
+  script$11.render = render$11;
+  script$11.__file = "packages/element-plus/date/index.vue";
 
-  function ownKeys$f(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-  function _objectSpread$f(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$f(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$f(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-  var script$$ = create({
+  function ownKeys$i(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+  function _objectSpread$i(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$i(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$i(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+  var script$10 = create({
     name: 'draggable',
     emits: ['move', 'resize', 'change', 'focus', 'blur', 'over', 'out'],
     props: {
@@ -16633,7 +22416,7 @@
         this.active = true;
         this.focusRoot();
         this.handleMouseDown('resize');
-        var start = _objectSpread$f(_objectSpread$f({}, this.getPointerState(event)), {}, {
+        var start = _objectSpread$i(_objectSpread$i({}, this.getPointerState(event)), {}, {
           position: position
         });
         this.bindDocumentDrag(function (moveEvent) {
@@ -16696,7 +22479,7 @@
           deltaX: delta.x,
           deltaY: delta.y
         }));
-        this.$emit('change', _objectSpread$f({
+        this.$emit('change', _objectSpread$i({
           type: 'resize'
         }, this.getState()));
       },
@@ -16787,13 +22570,13 @@
           left: getFixed(delta.x),
           top: getFixed(delta.y)
         });
-        this.$emit('change', _objectSpread$f({
+        this.$emit('change', _objectSpread$i({
           type: 'move'
         }, this.getState()));
       },
       getState: function getState() {
         var extra = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
-        return _objectSpread$f({
+        return _objectSpread$i({
           index: this.index,
           width: this.baseWidth,
           height: this.baseHeight,
@@ -16861,7 +22644,7 @@
       },
       handleMouseDown: function handleMouseDown(type) {
         this.moveActive = true;
-        this.$emit('focus', _objectSpread$f({
+        this.$emit('focus', _objectSpread$i({
           type: type
         }, this.getState()));
       },
@@ -16872,9 +22655,9 @@
     }
   });
 
-  var _hoisted_1$J = ["aria-label"];
-  var _hoisted_2$A = ["onPointerdown"];
-  function render$$(_ctx, _cache, $props, $setup, $data, $options) {
+  var _hoisted_1$K = ["aria-label"];
+  var _hoisted_2$B = ["onPointerdown"];
+  function render$10(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("div", {
       ref: "root",
       "class": vue.normalizeClass(_ctx.b({
@@ -16922,7 +22705,7 @@
         onPointerdown: vue.withModifiers(function ($event) {
           return _ctx.rangeMove($event, item.classname);
         }, ["stop", "prevent"])
-      }, null, 46 /* CLASS, STYLE, PROPS, NEED_HYDRATION */, _hoisted_2$A);
+      }, null, 46 /* CLASS, STYLE, PROPS, NEED_HYDRATION */, _hoisted_2$B);
     }), 128 /* KEYED_FRAGMENT */)) : vue.createCommentVNode("v-if", true), vue.withDirectives(vue.createElementVNode("div", {
       "class": vue.normalizeClass(_ctx.b('menu')),
       style: vue.normalizeStyle(_ctx.styleMenuName)
@@ -16935,13 +22718,13 @@
     }, [vue.renderSlot(_ctx.$slots, "default")], 2 /* CLASS */), !_ctx.disabled && _ctx.mask ? (vue.openBlock(), vue.createElementBlock("div", {
       key: 2,
       "class": vue.normalizeClass(_ctx.b('mask'))
-    }, null, 2 /* CLASS */)) : vue.createCommentVNode("v-if", true)], 2 /* CLASS */)], 46 /* CLASS, STYLE, PROPS, NEED_HYDRATION */, _hoisted_1$J);
+    }, null, 2 /* CLASS */)) : vue.createCommentVNode("v-if", true)], 2 /* CLASS */)], 46 /* CLASS, STYLE, PROPS, NEED_HYDRATION */, _hoisted_1$K);
   }
 
-  script$$.render = render$$;
-  script$$.__file = "packages/element-plus/draggable/index.vue";
+  script$10.render = render$10;
+  script$10.__file = "packages/element-plus/draggable/index.vue";
 
-  var script$_ = create({
+  var script$$ = create({
     name: 'flow',
     emits: ['click', 'change-node-site'],
     props: {
@@ -16983,7 +22766,7 @@
     }
   });
 
-  function render$_(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$$(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_icon_rank = vue.resolveComponent("el-icon-rank");
     var _component_el_icon = vue.resolveComponent("el-icon");
     return vue.openBlock(), vue.createElementBlock("div", {
@@ -17027,16 +22810,16 @@
     })], 2 /* CLASS */)], 2 /* CLASS */)], 38 /* CLASS, STYLE, NEED_HYDRATION */);
   }
 
-  script$_.render = render$_;
-  script$_.__file = "packages/element-plus/flow/node.vue";
+  script$$.render = render$$;
+  script$$.__file = "packages/element-plus/flow/node.vue";
 
-  function ownKeys$e(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-  function _objectSpread$e(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$e(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$e(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-  var script$Z = create({
+  function ownKeys$h(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+  function _objectSpread$h(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$h(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$h(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+  var script$_ = create({
     name: 'flow',
     mixins: [locale],
     components: {
-      flowNode: script$_
+      flowNode: script$$
     },
     emits: ['update:modelValue', 'click', 'node-click', 'node-add', 'node-remove', 'node-change', 'line-add', 'line-remove', 'change', 'ready', 'error'],
     props: {
@@ -17216,7 +22999,7 @@
         if (!this.jsPlumb) return;
         this.jsPlumb.ready(function () {
           if (!_this2.jsPlumb) return;
-          _this2.jsPlumb.importDefaults(_objectSpread$e(_objectSpread$e({}, _this2.jsplumbSetting), {}, {
+          _this2.jsPlumb.importDefaults(_objectSpread$h(_objectSpread$h({}, _this2.jsplumbSetting), {}, {
             ConnectionsDetachable: _this2.editable
           }));
           _this2.bindJsPlumbEvents();
@@ -17392,7 +23175,7 @@
           this.notifyError("\u8282\u70B9 ".concat(nodeId, " \u5DF2\u5B58\u5728"));
           return null;
         }
-        var node = _objectSpread$e({
+        var node = _objectSpread$h({
           id: nodeId,
           name: name,
           left: 0,
@@ -17455,8 +23238,8 @@
     }
   });
 
-  var _hoisted_1$I = ["id"];
-  function render$Z(_ctx, _cache, $props, $setup, $data, $options) {
+  var _hoisted_1$J = ["id"];
+  function render$_(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_flow_node = vue.resolveComponent("flow-node");
     return vue.openBlock(), vue.createElementBlock("div", {
       "class": vue.normalizeClass(_ctx.b({
@@ -17501,16 +23284,16 @@
         }),
         _: 2 /* DYNAMIC */
       }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["id", "node", "active", "node-width", "node-height", "editable", "onClick", "onChangeNodeSite"])) : vue.createCommentVNode("v-if", true)], 64 /* STABLE_FRAGMENT */);
-    }), 128 /* KEYED_FRAGMENT */))], 14 /* CLASS, STYLE, PROPS */, _hoisted_1$I)], 6 /* CLASS, STYLE */);
+    }), 128 /* KEYED_FRAGMENT */))], 14 /* CLASS, STYLE, PROPS */, _hoisted_1$J)], 6 /* CLASS, STYLE */);
   }
 
-  script$Z.render = render$Z;
-  script$Z.__file = "packages/element-plus/flow/index.vue";
+  script$_.render = render$_;
+  script$_.__file = "packages/element-plus/flow/index.vue";
 
-  var script$Y = create({
+  var script$Z = create({
     name: "group",
     components: {
-      iconTemp: script$1c
+      iconTemp: script$1d
     },
     empit: ['change'],
     data: function data() {
@@ -17569,7 +23352,7 @@
     }
   });
 
-  function render$Y(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$Z(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_icon_temp = vue.resolveComponent("icon-temp");
     var _component_el_collapse_item = vue.resolveComponent("el-collapse-item");
     var _component_el_collapse = vue.resolveComponent("el-collapse");
@@ -17625,10 +23408,10 @@
     }, 8 /* PROPS */, ["onChange", "modelValue"])], 2 /* CLASS */)) : vue.createCommentVNode("v-if", true);
   }
 
-  script$Y.render = render$Y;
-  script$Y.__file = "packages/element-plus/group/index.vue";
+  script$Z.render = render$Z;
+  script$Z.__file = "packages/element-plus/group/index.vue";
 
-  var script$X = create({
+  var script$Y = create({
     name: "license",
     emits: ["ready", "change", "error", "asset-error", "download"],
     props: {
@@ -18077,19 +23860,19 @@
     }
   });
 
-  var _hoisted_1$H = {
+  var _hoisted_1$I = {
     key: 0
   };
-  var _hoisted_2$z = {
+  var _hoisted_2$A = {
     key: 1
   };
-  var _hoisted_3$r = {
+  var _hoisted_3$t = {
     key: 2
   };
-  var _hoisted_4$q = {
+  var _hoisted_4$s = {
     key: 3
   };
-  function render$X(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$Y(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("div", {
       "class": vue.normalizeClass(_ctx.b())
     }, [vue.createElementVNode("div", {
@@ -18109,17 +23892,17 @@
         'is-ready': _ctx.draw,
         'is-error': _ctx.error
       }])
-    }, [_ctx.loading ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_1$H, "素材加载中")) : _ctx.error ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_2$z, "生成失败")) : _ctx.draw ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_3$r, "已生成，可导出图片或 PDF")) : (vue.openBlock(), vue.createElementBlock("span", _hoisted_4$q, "等待生成"))], 2 /* CLASS */)) : vue.createCommentVNode("v-if", true), vue.renderSlot(_ctx.$slots, "default", {
+    }, [_ctx.loading ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_1$I, "素材加载中")) : _ctx.error ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_2$A, "生成失败")) : _ctx.draw ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_3$t, "已生成，可导出图片或 PDF")) : (vue.openBlock(), vue.createElementBlock("span", _hoisted_4$s, "等待生成"))], 2 /* CLASS */)) : vue.createCommentVNode("v-if", true), vue.renderSlot(_ctx.$slots, "default", {
       ready: _ctx.draw,
       loading: _ctx.loading,
       error: _ctx.error
     })], 2 /* CLASS */);
   }
 
-  script$X.render = render$X;
-  script$X.__file = "packages/element-plus/license/index.vue";
+  script$Y.render = render$Y;
+  script$Y.__file = "packages/element-plus/license/index.vue";
 
-  var script$W = create({
+  var script$X = create({
     name: "time",
     mixins: [props(), event(), locale],
     data: function data() {
@@ -18162,7 +23945,7 @@
     }
   });
 
-  function render$W(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$X(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("div", {
       "class": vue.normalizeClass(_ctx.b())
     }, [(vue.openBlock(), vue.createBlock(vue.resolveDynamicComponent(_ctx.componentName), {
@@ -18198,11 +23981,11 @@
     }, null, 40 /* PROPS, NEED_HYDRATION */, ["modelValue", "popper-class", "is-range", "size", "editable", "disabled-hours", "disabled-minutes", "disabled-seconds", "default-value", "range-separator", "onVisibleChange", "arrow-control", "start-placeholder", "end-placeholder", "format", "readonly", "clearable", "start", "end", "step", "max-time", "min-time", "value-format", "placeholder", "onClick", "disabled"]))], 2 /* CLASS */);
   }
 
-  script$W.render = render$W;
-  script$W.__file = "packages/element-plus/time/index.vue";
+  script$X.render = render$X;
+  script$X.__file = "packages/element-plus/time/index.vue";
 
-  function ownKeys$d(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-  function _objectSpread$d(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$d(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$d(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+  function ownKeys$g(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+  function _objectSpread$g(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$g(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$g(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
   var defaultPhoneCodeOptions = [{
     code: '+86',
     flag: '🇨🇳',
@@ -18318,7 +24101,7 @@
     AUD: 'A$',
     CAD: 'C$'
   };
-  var script$V = create({
+  var script$W = create({
     name: "input",
     mixins: [props(), event(), locale],
     emits: ['update:modelValue', 'click', 'focus', 'blur', 'change', 'id-card-valid', 'code-complete', 'uscc-valid'],
@@ -18722,7 +24505,7 @@
         return list.map(function (item) {
           var flag = item.flag || '';
           var name = item.name || (item.nameKey ? _this.t(item.nameKey) : item.code);
-          return _objectSpread$d(_objectSpread$d({}, item), {}, {
+          return _objectSpread$g(_objectSpread$g({}, item), {}, {
             name: name,
             label: item.label || [flag, item.code].filter(Boolean).join(' ')
           });
@@ -19327,42 +25110,42 @@
     }
   });
 
-  var _hoisted_1$G = {
+  var _hoisted_1$H = {
     key: 0,
     "class": "avue-input__phone"
   };
-  var _hoisted_2$y = {
+  var _hoisted_2$z = {
     style: {
       "float": "left"
     }
   };
-  var _hoisted_3$q = {
+  var _hoisted_3$s = {
     style: {
       "float": "right",
       "color": "#8492a6",
       "font-size": "12px"
     }
   };
-  var _hoisted_4$p = {
+  var _hoisted_4$r = {
     "class": "avue-input__code"
   };
-  var _hoisted_5$n = ["value", "disabled", "readonly", "onInput", "onKeydown"];
-  var _hoisted_6$k = {
+  var _hoisted_5$o = ["value", "disabled", "readonly", "onInput", "onKeydown"];
+  var _hoisted_6$l = {
     "class": "avue-input__plate"
   };
-  var _hoisted_7$h = {
+  var _hoisted_7$i = {
     "class": "avue-input__ip"
   };
-  var _hoisted_8$f = ["value", "disabled", "readonly", "onInput", "onKeydown"];
-  var _hoisted_9$d = {
+  var _hoisted_8$g = ["value", "disabled", "readonly", "onInput", "onKeydown"];
+  var _hoisted_9$e = {
     key: 0,
     "class": "avue-input__ip-dot"
   };
-  var _hoisted_10$b = {
+  var _hoisted_10$c = {
     "class": "avue-input__mac"
   };
-  var _hoisted_11$9 = ["value", "disabled", "readonly", "onInput", "onKeydown"];
-  var _hoisted_12$8 = {
+  var _hoisted_11$a = ["value", "disabled", "readonly", "onInput", "onKeydown"];
+  var _hoisted_12$9 = {
     key: 0,
     "class": "avue-input__mac-sep"
   };
@@ -19378,7 +25161,7 @@
   var _hoisted_16$4 = {
     "class": "avue-input__uscc-valid"
   };
-  function render$V(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$W(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_option = vue.resolveComponent("el-option");
     var _component_el_select = vue.resolveComponent("el-select");
     var _component_el_input = vue.resolveComponent("el-input");
@@ -19386,7 +25169,7 @@
     var _component_el_tooltip = vue.resolveComponent("el-tooltip");
     return vue.openBlock(), vue.createElementBlock("div", {
       "class": vue.normalizeClass(_ctx.b())
-    }, [vue.createCommentVNode(" 手机号输入（带国际区号，需要特殊布局） "), _ctx.isPhone ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_1$G, [vue.createVNode(_component_el_select, {
+    }, [vue.createCommentVNode(" 手机号输入（带国际区号，需要特殊布局） "), _ctx.isPhone ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_1$H, [vue.createVNode(_component_el_select, {
       modelValue: _ctx.phoneCode,
       "onUpdate:modelValue": _cache[0] || (_cache[0] = function ($event) {
         return _ctx.phoneCode = $event;
@@ -19408,7 +25191,7 @@
             value: item.code
           }, {
             "default": vue.withCtx(function () {
-              return [vue.createElementVNode("span", _hoisted_2$y, vue.toDisplayString(item.name), 1 /* TEXT */), vue.createElementVNode("span", _hoisted_3$q, vue.toDisplayString(item.code), 1 /* TEXT */)];
+              return [vue.createElementVNode("span", _hoisted_2$z, vue.toDisplayString(item.name), 1 /* TEXT */), vue.createElementVNode("span", _hoisted_3$s, vue.toDisplayString(item.code), 1 /* TEXT */)];
             }),
             _: 2 /* DYNAMIC */
           }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["label", "value"]);
@@ -19440,7 +25223,7 @@
       }
     }, null, 8 /* PROPS */, ["size", "clearable", "modelValue", "onClick", "maxlength", "prefix-icon", "suffix-icon", "readonly", "placeholder", "onFocus", "onBlur", "disabled"])])) : _ctx.isCode ? (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
       key: 1
-    }, [vue.createCommentVNode(" 验证码输入（分段输入框） "), vue.createElementVNode("div", _hoisted_4$p, [(vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(_ctx.codeValues, function (val, index) {
+    }, [vue.createCommentVNode(" 验证码输入（分段输入框） "), vue.createElementVNode("div", _hoisted_4$r, [(vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(_ctx.codeValues, function (val, index) {
       return vue.openBlock(), vue.createElementBlock("input", {
         key: index,
         type: "text",
@@ -19470,10 +25253,10 @@
         ref: function ref(el) {
           return _ctx.codeRefs[index] = el;
         }
-      }, null, 42 /* CLASS, PROPS, NEED_HYDRATION */, _hoisted_5$n);
+      }, null, 42 /* CLASS, PROPS, NEED_HYDRATION */, _hoisted_5$o);
     }), 128 /* KEYED_FRAGMENT */))])], 64 /* STABLE_FRAGMENT */)) : _ctx.isPlate ? (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
       key: 2
-    }, [vue.createCommentVNode(" 车牌号输入（省份选择 + 车牌号） "), vue.createElementVNode("div", _hoisted_6$k, [vue.createVNode(_component_el_select, {
+    }, [vue.createCommentVNode(" 车牌号输入（省份选择 + 车牌号） "), vue.createElementVNode("div", _hoisted_6$l, [vue.createVNode(_component_el_select, {
       modelValue: _ctx.plateProvince,
       "onUpdate:modelValue": _cache[6] || (_cache[6] = function ($event) {
         return _ctx.plateProvince = $event;
@@ -19516,7 +25299,7 @@
       }
     }, null, 8 /* PROPS */, ["size", "clearable", "modelValue", "onClick", "readonly", "placeholder", "onFocus", "onBlur", "onInput", "disabled"])])], 64 /* STABLE_FRAGMENT */)) : _ctx.isIp ? (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
       key: 3
-    }, [vue.createCommentVNode(" IP地址输入（4段输入框） "), vue.createElementVNode("div", _hoisted_7$h, [(vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(_ctx.ipSegments, function (seg, index) {
+    }, [vue.createCommentVNode(" IP地址输入（4段输入框） "), vue.createElementVNode("div", _hoisted_7$i, [(vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(_ctx.ipSegments, function (seg, index) {
       return vue.openBlock(), vue.createElementBlock(vue.Fragment, {
         key: index
       }, [vue.createElementVNode("input", {
@@ -19544,10 +25327,10 @@
         ref: function ref(el) {
           return _ctx.ipRefs[index] = el;
         }
-      }, null, 42 /* CLASS, PROPS, NEED_HYDRATION */, _hoisted_8$f), index < 3 ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_9$d, ".")) : vue.createCommentVNode("v-if", true)], 64 /* STABLE_FRAGMENT */);
+      }, null, 42 /* CLASS, PROPS, NEED_HYDRATION */, _hoisted_8$g), index < 3 ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_9$e, ".")) : vue.createCommentVNode("v-if", true)], 64 /* STABLE_FRAGMENT */);
     }), 128 /* KEYED_FRAGMENT */))])], 64 /* STABLE_FRAGMENT */)) : _ctx.isMac ? (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
       key: 4
-    }, [vue.createCommentVNode(" MAC地址输入（6段输入框） "), vue.createElementVNode("div", _hoisted_10$b, [(vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(_ctx.macSegments, function (seg, index) {
+    }, [vue.createCommentVNode(" MAC地址输入（6段输入框） "), vue.createElementVNode("div", _hoisted_10$c, [(vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(_ctx.macSegments, function (seg, index) {
       return vue.openBlock(), vue.createElementBlock(vue.Fragment, {
         key: index
       }, [vue.createElementVNode("input", {
@@ -19575,7 +25358,7 @@
         ref: function ref(el) {
           return _ctx.macRefs[index] = el;
         }
-      }, null, 42 /* CLASS, PROPS, NEED_HYDRATION */, _hoisted_11$9), index < 5 ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_12$8, vue.toDisplayString(_ctx.macSeparator), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true)], 64 /* STABLE_FRAGMENT */);
+      }, null, 42 /* CLASS, PROPS, NEED_HYDRATION */, _hoisted_11$a), index < 5 ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_12$9, vue.toDisplayString(_ctx.macSeparator), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true)], 64 /* STABLE_FRAGMENT */);
     }), 128 /* KEYED_FRAGMENT */))])], 64 /* STABLE_FRAGMENT */)) : (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
       key: 5
     }, [vue.createCommentVNode(" 统一输入框（货币、银行卡、身份证、邮箱、社会信用代码、默认类型） "), vue.createVNode(_component_el_input, {
@@ -19679,10 +25462,10 @@
     } : undefined]), 1032 /* PROPS, DYNAMIC_SLOTS */, ["class", "size", "clearable", "modelValue", "onClick", "type", "maxlength", "minlength", "show-password", "rows", "autosize", "prefix-icon", "suffix-icon", "readonly", "placeholder", "show-word-limit", "onFocus", "onBlur", "onInput", "disabled", "autocomplete", "formatter", "parser"])], 64 /* STABLE_FRAGMENT */))], 2 /* CLASS */);
   }
 
-  script$V.render = render$V;
-  script$V.__file = "packages/element-plus/input/index.vue";
+  script$W.render = render$W;
+  script$W.__file = "packages/element-plus/input/index.vue";
 
-  var script$U = create({
+  var script$V = create({
     name: "radio",
     mixins: [props(), event()],
     data: function data() {
@@ -19699,7 +25482,7 @@
     methods: {}
   });
 
-  function render$U(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$V(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_radio_group = vue.resolveComponent("el-radio-group");
     return vue.openBlock(), vue.createElementBlock("div", {
       "class": vue.normalizeClass(_ctx.b())
@@ -19732,10 +25515,10 @@
     }, 8 /* PROPS */, ["modelValue", "size", "onClick", "disabled"])], 2 /* CLASS */);
   }
 
-  script$U.render = render$U;
-  script$U.__file = "packages/element-plus/radio/index.vue";
+  script$V.render = render$V;
+  script$V.__file = "packages/element-plus/radio/index.vue";
 
-  var script$T = create({
+  var script$U = create({
     name: "select",
     mixins: [props(), event(), locale],
     emits: ["update:modelValue", "click", "focus", "blur", "change", "end-reached", "dic-error"],
@@ -19814,9 +25597,48 @@
           this.netDic = val;
         },
         immediate: true
+      },
+      text: {
+        handler: function handler() {
+          this.updateCheckState();
+        },
+        deep: true
+      },
+      netDic: {
+        handler: function handler() {
+          this.updateCheckState();
+        },
+        deep: true
+      },
+      valueKey: function valueKey() {
+        this.updateCheckState();
+      },
+      disabledKey: function disabledKey() {
+        this.updateCheckState();
+      },
+      groupsKey: function groupsKey() {
+        this.updateCheckState();
+      },
+      multiple: function multiple() {
+        this.updateCheckState();
       }
     },
     computed: {
+      isGroup: function isGroup() {
+        var _this = this;
+        return this.netDic.some(function (item) {
+          return Array.isArray(item[_this.groupsKey]);
+        });
+      },
+      checkableOptions: function checkableOptions() {
+        var _this2 = this;
+        var options = this.isGroup ? this.netDic.reduce(function (list, group) {
+          return group[_this2.disabledKey] ? list : list.concat(group[_this2.groupsKey] || []);
+        }, []) : this.netDic;
+        return options.filter(function (item) {
+          return !item[_this2.disabledKey];
+        });
+      },
       classNameKey: function classNameKey() {
         return this.props.className || "className";
       },
@@ -19838,27 +25660,30 @@
       this.sortable = null;
     },
     methods: {
-      handleModelValue: function handleModelValue(val) {
+      handleModelValue: function handleModelValue() {
         if (!this.validatenull(this.text)) {
           if (this.remote && !this.created) {
             this.created = true;
             this.handleRemoteMethod(this.multiple ? this.text.join(DIC_SPLIT) : this.text);
           }
         }
-        if (this.multiple) {
-          if (this.text.length == 0) {
-            this.checked = false;
-            this.indeterminate = false;
-          } else if (this.text.length == this.netDic.length) {
-            this.checked = true;
-            this.indeterminate = false;
-          } else {
-            this.indeterminate = true;
-          }
-        }
+        this.updateCheckState();
+      },
+      updateCheckState: function updateCheckState() {
+        var _this3 = this;
+        if (!this.multiple) return;
+        var selected = Array.isArray(this.text) ? this.text : [];
+        var available = this.checkableOptions;
+        var count = available.filter(function (item) {
+          return selected.some(function (value) {
+            return isModelEqual(value, item[_this3.valueKey]);
+          });
+        }).length;
+        this.checked = available.length > 0 && count === available.length;
+        this.indeterminate = count > 0 && count < available.length;
       },
       setSort: function setSort() {
-        var _this = this;
+        var _this4 = this;
         if (!window.Sortable) {
           packages.logs("Sortable");
           return;
@@ -19867,45 +25692,62 @@
         this.sortable = window.Sortable.create(el, {
           animation: 100,
           onEnd: function onEnd(evt) {
-            var targetRow = _this.modelValue.splice(evt.oldIndex, 1)[0];
-            _this.modelValue.splice(evt.newIndex, 0, targetRow);
+            var _ref = evt || {},
+              oldIndex = _ref.oldIndex,
+              newIndex = _ref.newIndex;
+            if (!Array.isArray(_this4.text) || !Number.isInteger(oldIndex) || !Number.isInteger(newIndex) || oldIndex < 0 || newIndex < 0 || oldIndex >= _this4.text.length || newIndex >= _this4.text.length || oldIndex === newIndex) return;
+            var values = _toConsumableArray(_this4.text);
+            var _values$splice = values.splice(oldIndex, 1),
+              _values$splice2 = _slicedToArray(_values$splice, 1),
+              targetRow = _values$splice2[0];
+            values.splice(newIndex, 0, targetRow);
+            _this4.text = values;
           }
         });
       },
       handleRemoteMethod: function handleRemoteMethod(query) {
-        var _this2 = this;
+        var _this5 = this;
         var requestId = ++this.remoteRequestId;
         this.loading = true;
         sendDic({
           column: this.column,
           value: query
         }, this).then(function (res) {
-          if (_this2.remoteUnmounted || requestId !== _this2.remoteRequestId) return;
-          _this2.netDic = res;
+          if (_this5.remoteUnmounted || requestId !== _this5.remoteRequestId) return;
+          _this5.netDic = res;
         })["catch"](function (error) {
-          if (_this2.remoteUnmounted || requestId !== _this2.remoteRequestId) return;
-          _this2.$emit("dic-error", {
+          if (_this5.remoteUnmounted || requestId !== _this5.remoteRequestId) return;
+          _this5.$emit("dic-error", {
             type: "select-remote",
             error: error
           });
         })["finally"](function () {
-          if (!_this2.remoteUnmounted && requestId === _this2.remoteRequestId) {
-            _this2.loading = false;
+          if (!_this5.remoteUnmounted && requestId === _this5.remoteRequestId) {
+            _this5.loading = false;
           }
         });
       },
       checkChange: function checkChange(val) {
-        var _this3 = this;
-        this.text = [];
-        this.checked = val;
-        this.indeterminate = false;
+        var _this6 = this;
+        var selected = Array.isArray(this.text) ? cloneModel(this.text) : [];
+        var values = this.checkableOptions.map(function (item) {
+          return item[_this6.valueKey];
+        });
         if (val) {
-          this.text = this.netDic.filter(function (ele) {
-            return !ele[_this3.disabledKey];
-          }).map(function (ele) {
-            return ele[_this3.valueKey];
+          values.forEach(function (value) {
+            if (!selected.some(function (item) {
+              return isModelEqual(item, value);
+            })) selected.push(cloneModel(value));
+          });
+          this.text = selected;
+        } else {
+          this.text = selected.filter(function (value) {
+            return !values.some(function (item) {
+              return isModelEqual(item, value);
+            });
           });
         }
+        this.updateCheckState();
       },
       handleremoveTag: function handleremoveTag(tagValue) {
         if (this.removeTag && typeof this.removeTag === 'function') {
@@ -19928,10 +25770,10 @@
     }
   });
 
-  function render$T(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$U(_ctx, _cache, $props, $setup, $data, $options) {
+    var _component_el_checkbox = vue.resolveComponent("el-checkbox");
     var _component_el_option = vue.resolveComponent("el-option");
     var _component_el_option_group = vue.resolveComponent("el-option-group");
-    var _component_el_checkbox = vue.resolveComponent("el-checkbox");
     return vue.openBlock(), vue.createBlock(vue.resolveDynamicComponent(_ctx.componentName), {
       ref: "main",
       "class": vue.normalizeClass(_ctx.b()),
@@ -19984,15 +25826,32 @@
           "class": vue.normalizeClass(_ctx.b('desc'))
         }, vue.toDisplayString(scope.item[_ctx.descKey]), 3 /* TEXT, CLASS */)) : vue.createCommentVNode("v-if", true)], 64 /* STABLE_FRAGMENT */))], 64 /* STABLE_FRAGMENT */)) : (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
           key: 1
-        }, [_ctx.isGroup ? (vue.openBlock(true), vue.createElementBlock(vue.Fragment, {
-          key: 0
+        }, [_ctx.all && _ctx.multiple ? (vue.openBlock(), vue.createElementBlock("div", {
+          key: 0,
+          "class": vue.normalizeClass(_ctx.b('check'))
+        }, [vue.createVNode(_component_el_checkbox, {
+          modelValue: _ctx.checked,
+          "onUpdate:modelValue": _cache[0] || (_cache[0] = function ($event) {
+            return _ctx.checked = $event;
+          }),
+          disabled: _ctx.disabled,
+          indeterminate: _ctx.indeterminate,
+          onChange: _ctx.checkChange
+        }, {
+          "default": vue.withCtx(function () {
+            return [vue.createTextVNode(vue.toDisplayString(_ctx.t('check.checkAll')), 1 /* TEXT */)];
+          }),
+          _: 1 /* STABLE */
+        }, 8 /* PROPS */, ["modelValue", "disabled", "indeterminate", "onChange"])], 2 /* CLASS */)) : vue.createCommentVNode("v-if", true), _ctx.isGroup ? (vue.openBlock(true), vue.createElementBlock(vue.Fragment, {
+          key: 1
         }, vue.renderList(_ctx.netDic, function (item, index) {
           return vue.openBlock(), vue.createBlock(_component_el_option_group, {
             key: index,
-            label: _ctx.getLabelText(item)
+            label: _ctx.getLabelText(item),
+            disabled: item[_ctx.disabledKey]
           }, {
             "default": vue.withCtx(function () {
-              return [(vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(item[_ctx.groupsKey], function (citem, cindex) {
+              return [(vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(item[_ctx.groupsKey], function (citem) {
                 return vue.openBlock(), vue.createBlock(_component_el_option, {
                   key: citem[_ctx.valueKey],
                   "class": vue.normalizeClass(citem[_ctx.classNameKey]),
@@ -20018,26 +25877,10 @@
               }), 128 /* KEYED_FRAGMENT */))];
             }),
             _: 2 /* DYNAMIC */
-          }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["label"]);
-        }), 128 /* KEYED_FRAGMENT */)) : (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
-          key: 1
-        }, [vue.createElementVNode("div", {
-          "class": vue.normalizeClass(_ctx.b('check'))
-        }, [_ctx.all && _ctx.multiple ? (vue.openBlock(), vue.createBlock(_component_el_checkbox, {
-          key: 0,
-          modelValue: _ctx.checked,
-          "onUpdate:modelValue": _cache[0] || (_cache[0] = function ($event) {
-            return _ctx.checked = $event;
-          }),
-          disabled: _ctx.disabled,
-          indeterminate: _ctx.indeterminate,
-          onChange: _ctx.checkChange
-        }, {
-          "default": vue.withCtx(function () {
-            return [vue.createTextVNode(vue.toDisplayString(_ctx.t('check.checkAll')), 1 /* TEXT */)];
-          }),
-          _: 1 /* STABLE */
-        }, 8 /* PROPS */, ["modelValue", "disabled", "indeterminate", "onChange"])) : vue.createCommentVNode("v-if", true)], 2 /* CLASS */), (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(_ctx.netDic, function (item, index) {
+          }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["label", "disabled"]);
+        }), 128 /* KEYED_FRAGMENT */)) : (vue.openBlock(true), vue.createElementBlock(vue.Fragment, {
+          key: 2
+        }, vue.renderList(_ctx.netDic, function (item) {
           return vue.openBlock(), vue.createBlock(_component_el_option, {
             key: item[_ctx.valueKey],
             "class": vue.normalizeClass(item[_ctx.classNameKey]),
@@ -20060,18 +25903,25 @@
             }),
             _: 2 /* DYNAMIC */
           }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["class", "disabled", "label", "value"]);
-        }), 128 /* KEYED_FRAGMENT */))], 64 /* STABLE_FRAGMENT */))], 64 /* STABLE_FRAGMENT */))];
+        }), 128 /* KEYED_FRAGMENT */))], 64 /* STABLE_FRAGMENT */))];
       }),
       _: 3 /* FORWARDED */
     }, 40 /* PROPS, NEED_HYDRATION */, ["class", "modelValue", "size", "options", "props", "loading", "loading-text", "value-on-clear", "multiple", "filterable", "remote", "readonly", "no-match-text", "no-data-text", "remote-method", "popper-class", "popper-append-to-body", "collapse-tags", "collapse-tags-tooltip", "max-collapse-tags", "clearable", "placeholder", "onFocus", "onBlur", "onClick", "onRemoveTag", "onEndReached", "multiple-limit", "allow-create", "default-first-option", "disabled"]);
   }
 
-  script$T.render = render$T;
-  script$T.__file = "packages/element-plus/select/index.vue";
+  script$U.render = render$U;
+  script$U.__file = "packages/element-plus/select/index.vue";
 
-  var script$S = create({
+  var script$T = create({
     name: "cascader",
     mixins: [props(), event()],
+    data: function data() {
+      return {
+        netDic: [],
+        lazyRevision: 0,
+        lazyUnmounted: false
+      };
+    },
     props: {
       clearValidate: Function,
       effect: {
@@ -20125,6 +25975,16 @@
         type: String
       }
     },
+    watch: {
+      dic: {
+        handler: function handler(value) {
+          this.lazyRevision++;
+          this.netDic = cloneModel(Array.isArray(value) ? value : []);
+        },
+        immediate: true,
+        deep: true
+      }
+    },
     computed: {
       allProps: function allProps() {
         var _this = this;
@@ -20141,18 +26001,22 @@
           leaf: this.leafKey,
           lazy: this.lazy,
           lazyLoad: function lazyLoad(node, resolve) {
+            var revision = _this.lazyRevision;
+            var settled = false;
             var callback = function callback(list) {
-              var _findDic = function findDic(list, value, children) {
-                list.forEach(function (ele) {
-                  if (ele[_this.valueKey] == value) {
-                    ele[_this.childrenKey] = children;
-                  } else if (ele[_this.childrenKey]) {
-                    _findDic(ele[_this.childrenKey]);
-                  }
-                });
-              };
-              _findDic(_this.dic, node[_this.valueKey], list);
-              resolve(list);
+              if (settled) return;
+              settled = true;
+              var children = cloneModel(Array.isArray(list) ? list : []);
+              _this.$nextTick(function () {
+                if (_this.lazyUnmounted || revision !== _this.lazyRevision) return;
+                if (node.root || node.level === 0) {
+                  _this.netDic = children;
+                } else {
+                  var target = _findNode(_this.netDic, _this.props, node.value);
+                  if (target) target[_this.childrenKey] = children;
+                }
+                resolve(children);
+              });
             };
             _this.lazyLoad && _this.lazyLoad(node, callback);
           }
@@ -20161,14 +26025,13 @@
     },
     created: function created() {},
     mounted: function mounted() {},
+    beforeUnmount: function beforeUnmount() {
+      this.lazyUnmounted = true;
+      this.lazyRevision++;
+    },
     methods: {
-      handleValueChange: function handleValueChange(val) {
-        var _this2 = this;
-        setTimeout(function () {
-          if (!_this2.validatenull(val) && _this2.rules && _this2.clearValidate) {
-            _this2.clearValidate(_this2.prop);
-          }
-        });
+      getDicData: function getDicData() {
+        return this.netDic;
       },
       getCheckedNodes: function getCheckedNodes() {
         var leafOnly = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : false;
@@ -20177,17 +26040,16 @@
     }
   });
 
-  var _hoisted_1$F = {
+  var _hoisted_1$G = {
     key: 1
   };
-  function render$S(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$T(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_cascader = vue.resolveComponent("el-cascader");
     return vue.openBlock(), vue.createBlock(_component_el_cascader, {
       ref: "cascader",
-      options: _ctx.dic,
+      options: _ctx.netDic,
       "class": vue.normalizeClass(_ctx.b()),
       onClick: _ctx.handleClick,
-      onChange: _ctx.handleValueChange,
       modelValue: _ctx.text,
       "onUpdate:modelValue": _cache[0] || (_cache[0] = function ($event) {
         return _ctx.text = $event;
@@ -20220,16 +26082,16 @@
           key: 0,
           data: data,
           node: node
-        }) : (vue.openBlock(), vue.createElementBlock("span", _hoisted_1$F, vue.toDisplayString(data[_ctx.labelKey]), 1 /* TEXT */))];
+        }) : (vue.openBlock(), vue.createElementBlock("span", _hoisted_1$G, vue.toDisplayString(data[_ctx.labelKey]), 1 /* TEXT */))];
       }),
       _: 3 /* FORWARDED */
-    }, 8 /* PROPS */, ["options", "class", "onClick", "onChange", "modelValue", "placeholder", "props", "size", "effect", "virtual-scroll", "fit-input-width", "height", "item-size", "clearable", "show-all-levels", "filterable", "popper-class", "separator", "disabled", "show-checked-strategy", "collapse-tags", "collapse-tags-tooltip", "max-collapse-tags", "onFocus", "onBlur"]);
+    }, 8 /* PROPS */, ["options", "class", "onClick", "modelValue", "placeholder", "props", "size", "effect", "virtual-scroll", "fit-input-width", "height", "item-size", "clearable", "show-all-levels", "filterable", "popper-class", "separator", "disabled", "show-checked-strategy", "collapse-tags", "collapse-tags-tooltip", "max-collapse-tags", "onFocus", "onBlur"]);
   }
 
-  script$S.render = render$S;
-  script$S.__file = "packages/element-plus/cascader/index.vue";
+  script$T.render = render$T;
+  script$T.__file = "packages/element-plus/cascader/index.vue";
 
-  var script$R = create({
+  var script$S = create({
     name: "input-color",
     mixins: [props(), event()],
     props: {
@@ -20253,7 +26115,7 @@
     }
   });
 
-  function render$R(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$S(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_color_picker = vue.resolveComponent("el-color-picker");
     var _component_el_input = vue.resolveComponent("el-input");
     return vue.openBlock(), vue.createElementBlock("div", {
@@ -20292,10 +26154,10 @@
     }, 8 /* PROPS */, ["prefix-icon", "suffix-icon", "placeholder", "modelValue", "size", "readonly", "onClick", "clearable", "disabled"])], 2 /* CLASS */);
   }
 
-  script$R.render = render$R;
-  script$R.__file = "packages/element-plus/input-color/index.vue";
+  script$S.render = render$S;
+  script$S.__file = "packages/element-plus/input-color/index.vue";
 
-  var script$Q = create({
+  var script$R = create({
     name: "input-number",
     mixins: [props(), event()],
     data: function data() {
@@ -20351,7 +26213,7 @@
     methods: {}
   });
 
-  function render$Q(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$R(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_input_number = vue.resolveComponent("el-input-number");
     return vue.openBlock(), vue.createBlock(_component_el_input_number, {
       modelValue: _ctx.text,
@@ -20401,16 +26263,18 @@
     } : undefined]), 1032 /* PROPS, DYNAMIC_SLOTS */, ["modelValue", "class", "onClick", "onFocus", "onBlur", "precision", "placeholder", "step-strictly", "size", "min", "align", "max", "step", "clearable", "readonly", "controls-position", "controls", "disabled-scientific", "disabled"]);
   }
 
-  script$Q.render = render$Q;
-  script$Q.__file = "packages/element-plus/input-number/index.vue";
+  script$R.render = render$R;
+  script$R.__file = "packages/element-plus/input-number/index.vue";
 
-  var script$P = create({
+  var script$Q = create({
     name: "input-tree",
     mixins: [props(), event()],
     data: function data() {
       return {
         netDic: [],
-        loading: false
+        loading: false,
+        lazyRevision: 0,
+        lazyUnmounted: false
       };
     },
     props: {
@@ -20471,53 +26335,47 @@
     watch: {
       dic: {
         handler: function handler(val) {
-          this.netDic = val;
+          this.lazyRevision++;
+          this.netDic = cloneModel(Array.isArray(val) ? val : []);
         },
-        immediate: true
-      },
-      netDic: {
-        handler: function handler() {
-          this.init();
-        },
-        immediate: true
+        immediate: true,
+        deep: true
       }
     },
     computed: {
       keysList: function keysList() {
-        return this.multiple ? this.text : [this.text || ''];
+        var _this$text;
+        return this.multiple ? this.text : [(_this$text = this.text) !== null && _this$text !== void 0 ? _this$text : ''];
       },
       treeProps: function treeProps() {
+        var _this = this;
+        var _disabled = this.props.disabled || DIC_PROPS$1.disabled;
         return Object.assign(this.deepClone(DIC_PROPS$1), this.props, {
-          isLeaf: this.leafKey
+          isLeaf: this.leafKey,
+          disabled: function disabled(data, node) {
+            var original = typeof _disabled === 'function' ? _disabled(data, node) : data[_disabled];
+            var children = data[_this.childrenKey];
+            var isParent = Array.isArray(children) && children.length > 0 || data[_this.leafKey] === false || node && node.isLeaf === false;
+            return Boolean(original || !_this.parent && isParent);
+          }
         });
       }
     },
+    beforeUnmount: function beforeUnmount() {
+      this.lazyUnmounted = true;
+      this.lazyRevision++;
+    },
     methods: {
-      handleTextValue: function handleTextValue(value) {
-        this.init();
+      getDicData: function getDicData() {
+        return this.netDic;
       },
       getHalfList: function getHalfList() {
-        var _this = this;
+        var _this2 = this;
         var list = this.$refs.tree.getCheckedNodes(false, true);
         list = list.map(function (ele) {
-          return ele[_this.valueKey];
+          return ele[_this2.valueKey];
         });
         return list;
-      },
-      init: function init() {
-        this.disabledParentNode(this.dic, this.parent);
-      },
-      disabledParentNode: function disabledParentNode(dic, parent) {
-        var _this2 = this;
-        dic.forEach(function (ele) {
-          var children = ele[_this2.childrenKey];
-          if (!_this2.validatenull(children)) {
-            if (!parent) {
-              ele.disabled = true;
-            }
-            _this2.disabledParentNode(children, parent);
-          }
-        });
       },
       checkChange: function checkChange(checkedNodes, checkedKeys, halfCheckedNodes, halfCheckedKeys) {
         if (typeof this.checked === "function") this.checked(checkedNodes, checkedKeys, halfCheckedNodes, halfCheckedKeys);
@@ -20527,31 +26385,35 @@
       },
       handleLoad: function handleLoad(node, resolve) {
         var _this3 = this;
+        var revision = this.lazyRevision;
+        var settled = false;
         var callback = function callback(list) {
-          var _findDic = function findDic(list, value, children) {
-            list.forEach(function (ele) {
-              if (ele[_this3.valueKey] == value) {
-                ele[_this3.childrenKey] = children;
-              } else if (ele[_this3.childrenKey]) {
-                _findDic(ele[_this3.childrenKey]);
-              }
-            });
-          };
-          _findDic(_this3.netDic, node.key, list);
-          resolve(list);
+          if (settled) return;
+          settled = true;
+          var children = cloneModel(Array.isArray(list) ? list : []);
+          _this3.$nextTick(function () {
+            if (_this3.lazyUnmounted || revision !== _this3.lazyRevision) return;
+            if (node.level === 0) {
+              _this3.netDic = children;
+            } else {
+              var target = _findNode(_this3.netDic, _this3.props, node.key);
+              if (target) target[_this3.childrenKey] = children;
+            }
+            resolve(children);
+          });
         };
         this.treeLoad && this.treeLoad(node, callback);
       }
     }
   });
 
-  var _hoisted_1$E = {
+  var _hoisted_1$F = {
     key: 1,
     style: {
       "margin-left": "8px"
     }
   };
-  function render$P(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$Q(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_tree_select = vue.resolveComponent("el-tree-select");
     return vue.openBlock(), vue.createBlock(_component_el_tree_select, {
       ref: "tree",
@@ -20604,7 +26466,7 @@
           value: _ctx.valueKey,
           node: node,
           item: data
-        }) : (vue.openBlock(), vue.createElementBlock("span", _hoisted_1$E, [vue.createElementVNode("span", null, vue.toDisplayString(_ctx.getLabelText(data)), 1 /* TEXT */), data[_ctx.descKey] ? (vue.openBlock(), vue.createElementBlock("span", {
+        }) : (vue.openBlock(), vue.createElementBlock("span", _hoisted_1$F, [vue.createElementVNode("span", null, vue.toDisplayString(_ctx.getLabelText(data)), 1 /* TEXT */), data[_ctx.descKey] ? (vue.openBlock(), vue.createElementBlock("span", {
           key: 0,
           "class": vue.normalizeClass(_ctx.b('desc'))
         }, vue.toDisplayString(data[_ctx.descKey]), 3 /* TEXT, CLASS */)) : vue.createCommentVNode("v-if", true)]))];
@@ -20613,10 +26475,10 @@
     }, 8 /* PROPS */, ["class", "cache-data", "modelValue", "loading", "lazy", "load", "size", "onCheck", "filter-node-method", "loading-text", "collapse-tags", "clearable", "placeholder", "popper-class", "popper-append-to-body", "multiple", "node-key", "show-checkbox", "filterable", "check-strictly", "disabled", "accordion", "icon-class", "indent", "onFocus", "onBlur", "check-on-click-leaf", "default-checked-keys", "default-expanded-keys", "default-expand-all", "check-on-click-node", "expand-on-click-node", "onNodeClick", "props", "data"]);
   }
 
-  script$P.render = render$P;
-  script$P.__file = "packages/element-plus/input-tree/index.vue";
+  script$Q.render = render$Q;
+  script$Q.__file = "packages/element-plus/input-tree/index.vue";
 
-  var script$O = create({
+  var script$P = create({
     name: "input-map",
     mixins: [props(), event(), locale],
     props: {
@@ -20642,13 +26504,24 @@
       }
     },
     data: function data() {
+      var mapId = uuid();
       return {
         formattedAddress: "",
         address: "",
         poi: {},
         marker: null,
         map: null,
-        box: false
+        box: false,
+        mapInputId: "map-input-".concat(mapId),
+        mapContainerId: "map-container-".concat(mapId),
+        mapResultId: "map-result-".concat(mapId),
+        mapRequestId: 0,
+        mapSession: 0,
+        mapUnmounted: false,
+        poiPicker: null,
+        poiPickedHandler: null,
+        mapClickHandler: null,
+        mapCloseTimer: null
       };
     },
     watch: {
@@ -20657,11 +26530,13 @@
       },
       modelValue: function modelValue(val) {
         if (this.validatenull(val)) {
+          this.clearMarker();
           this.poi = {};
           this.address = "";
         }
       },
       text: function text(val) {
+        this.mapRequestId++;
         if (!this.validatenull(val)) {
           this.poi = {
             longitude: val[0],
@@ -20676,24 +26551,37 @@
           var _this = this;
           if (this.box) {
             this.$nextTick(function () {
-              return _this.init(function () {
-                if (_this.longitude && _this.latitude) {
+              if (_this.mapUnmounted || !_this.box) return;
+              _this.init(function () {
+                if (_this.hasCoordinates) {
                   _this.addMarker(_this.longitude, _this.latitude);
                   _this.getAddress(_this.longitude, _this.latitude);
                 }
               });
             });
-          }
+          } else this.destroyMap();
         },
         immediate: true
       }
     },
+    beforeUnmount: function beforeUnmount() {
+      this.mapUnmounted = true;
+      if (this.mapCloseTimer !== null) clearTimeout(this.mapCloseTimer);
+      this.destroyMap();
+    },
     computed: {
       longitude: function longitude() {
-        return this.text[0];
+        var _this$text;
+        return (_this$text = this.text) === null || _this$text === void 0 ? void 0 : _this$text[0];
       },
       latitude: function latitude() {
-        return this.text[1];
+        var _this$text2;
+        return (_this$text2 = this.text) === null || _this$text2 === void 0 ? void 0 : _this$text2[1];
+      },
+      hasCoordinates: function hasCoordinates() {
+        return [this.longitude, this.latitude].every(function (value) {
+          return value !== undefined && value !== null && value !== '' && Number.isFinite(Number(value));
+        });
       },
       title: function title() {
         return this.disabled || this.readonly ? this.t('common.view') : this.t('common.select');
@@ -20701,6 +26589,7 @@
     },
     methods: {
       handleTextValue: function handleTextValue(val) {
+        this.mapRequestId++;
         if (!this.validatenull(val)) {
           this.poi = {
             longitude: val[0],
@@ -20711,7 +26600,7 @@
         }
       },
       handleModelValue: function handleModelValue(val) {
-        if (this.validatenull(val)) this.poi = {};
+        if (this.validatenull(val)) this.clear();
       },
       clear: function clear() {
         this.poi = {};
@@ -20724,10 +26613,12 @@
       handleClear: function handleClear() {
         var _this2 = this;
         this.text = [];
-        this.poi = {};
+        this.clear();
         this.handleChange(this.text);
-        setTimeout(function () {
-          _this2.box = false;
+        if (this.mapCloseTimer !== null) clearTimeout(this.mapCloseTimer);
+        this.mapCloseTimer = setTimeout(function () {
+          _this2.mapCloseTimer = null;
+          if (!_this2.mapUnmounted) _this2.box = false;
         }, 0);
       },
       setVal: function setVal() {
@@ -20735,6 +26626,9 @@
         this.handleChange(this.text);
       },
       handleShow: function handleShow() {
+        if (this.mapUnmounted) return;
+        if (this.mapCloseTimer !== null) clearTimeout(this.mapCloseTimer);
+        this.mapCloseTimer = null;
         this.$refs.main.blur();
         this.box = true;
       },
@@ -20748,6 +26642,7 @@
       },
       //清空坐标
       clearMarker: function clearMarker() {
+        this.mapRequestId++;
         if (this.marker) {
           this.marker.setMap(null);
           this.marker = null;
@@ -20756,13 +26651,21 @@
       //获取坐标
       getAddress: function getAddress(R, P) {
         var _this3 = this;
-        //回调函数
+        var requestId = ++this.mapRequestId;
+        var marker = this.marker;
+        var map = this.map;
+        var session = this.mapSession;
+        var current = function current() {
+          return !_this3.mapUnmounted && _this3.box && requestId === _this3.mapRequestId && session === _this3.mapSession && marker && marker === _this3.marker && map === _this3.map;
+        };
         var geocoder = new window.AMap.Geocoder({});
         geocoder.getAddress([R, P], function (status, result) {
-          if (status === "complete" && result.info === "OK") {
+          if (!current()) return;
+          if (status === "complete" && (result === null || result === void 0 ? void 0 : result.info) === "OK" && result.regeocode) {
             _this3.mapChange && _this3.mapChange(result);
+            if (!current()) return;
             var regeocode = result.regeocode;
-            _this3.poi = Object.assign(regeocode, {
+            _this3.poi = Object.assign({}, regeocode, {
               longitude: R,
               latitude: P
             });
@@ -20777,36 +26680,60 @@
             // 点标记中的文本
             var markerSpan = document.createElement("span");
             markerSpan.className = "avue-input-map__marker";
-            markerSpan.innerHTML = _this3.poi.formattedAddress;
+            markerSpan.textContent = _this3.poi.formattedAddress;
             markerContent.appendChild(markerSpan);
-            _this3.marker.setContent(markerContent); //更新点标记内容
+            marker.setContent(markerContent); //更新点标记内容
           }
         });
       },
       handleClose: function handleClose() {
-        window.poiPicker.clearSearchResults();
+        this.destroyMap();
+      },
+      destroyMap: function destroyMap() {
+        this.mapSession++;
+        this.clearMarker();
+        if (this.poiPicker) {
+          var _this$poiPicker$off, _this$poiPicker, _this$poiPicker$clear, _this$poiPicker2, _this$poiPicker$destr, _this$poiPicker3;
+          (_this$poiPicker$off = (_this$poiPicker = this.poiPicker).off) === null || _this$poiPicker$off === void 0 || _this$poiPicker$off.call(_this$poiPicker, 'poiPicked', this.poiPickedHandler);
+          (_this$poiPicker$clear = (_this$poiPicker2 = this.poiPicker).clearSearchResults) === null || _this$poiPicker$clear === void 0 || _this$poiPicker$clear.call(_this$poiPicker2);
+          (_this$poiPicker$destr = (_this$poiPicker3 = this.poiPicker).destroy) === null || _this$poiPicker$destr === void 0 || _this$poiPicker$destr.call(_this$poiPicker3);
+        }
+        if (this.map) {
+          var _this$map$off, _this$map, _this$map$destroy, _this$map2;
+          (_this$map$off = (_this$map = this.map).off) === null || _this$map$off === void 0 || _this$map$off.call(_this$map, 'click', this.mapClickHandler);
+          (_this$map$destroy = (_this$map2 = this.map).destroy) === null || _this$map$destroy === void 0 || _this$map$destroy.call(_this$map2);
+        }
+        this.map = null;
+        this.poiPicker = null;
+        this.poiPickedHandler = null;
+        this.mapClickHandler = null;
       },
       addClick: function addClick() {
         var _this4 = this;
-        this.map.on("click", function (e) {
+        var map = this.map;
+        this.mapClickHandler = function (e) {
+          if (_this4.mapUnmounted || !_this4.box || _this4.map !== map) return;
           if (_this4.disabled || _this4.readonly) return;
           var lnglat = e.lnglat;
           var P = lnglat.lat;
           var R = lnglat.lng;
           _this4.addMarker(R, P);
           _this4.getAddress(R, P);
-        });
+        };
+        map.on("click", this.mapClickHandler);
       },
       init: function init(callback) {
         var _this5 = this;
+        if (this.mapUnmounted || !this.box) return;
+        this.destroyMap();
         if (!window.AMap) {
           packages.logs("Map");
           return;
         }
-        this.map = new window.AMap.Map("map__container", Object.assign({
+        this.map = new window.AMap.Map(this.mapContainerId, Object.assign({
           zoom: 13,
           center: function () {
-            if (_this5.longitude && _this5.latitude) return [_this5.longitude, _this5.latitude];
+            if (_this5.hasCoordinates) return [_this5.longitude, _this5.latitude];
           }()
         }, this.params));
         this.initPoip();
@@ -20819,14 +26746,17 @@
           packages.logs("MapUi");
           return;
         }
+        var map = this.map;
+        var session = this.mapSession;
         window.AMapUI.loadUI(["misc/PoiPicker"], function (PoiPicker) {
+          if (_this6.mapUnmounted || !_this6.box || _this6.map !== map || _this6.mapSession !== session) return;
           var poiPicker = new PoiPicker({
-            input: "map__input",
+            input: _this6.mapInputId,
             placeSearchOptions: {
               map: _this6.map,
               pageSize: 10
             },
-            searchResultsContainer: "map__result"
+            searchResultsContainer: _this6.mapResultId
           });
           //初始化poiPicker
           _this6.poiPickerReady(poiPicker);
@@ -20834,13 +26764,14 @@
       },
       poiPickerReady: function poiPickerReady(poiPicker) {
         var _this7 = this;
-        window.poiPicker = poiPicker;
+        this.poiPicker = poiPicker;
         //选取了某个POI
-        poiPicker.on("poiPicked", function (poiResult) {
+        this.poiPickedHandler = function (poiResult) {
+          if (_this7.mapUnmounted || !_this7.box || _this7.poiPicker !== poiPicker) return;
           _this7.clearMarker();
           var source = poiResult.source,
             poi = poiResult.item;
-          _this7.poi = Object.assign(poi, {
+          _this7.poi = Object.assign({}, poi, {
             formattedAddress: poi.name,
             longitude: poi.location.lng,
             latitude: poi.location.lat
@@ -20848,18 +26779,21 @@
           if (source !== "search") {
             poiPicker.searchByKeyword(poi.name);
           }
-        });
+        };
+        poiPicker.on("poiPicked", this.poiPickedHandler);
       }
     }
   });
 
-  var _hoisted_1$D = {
+  var _hoisted_1$E = {
     key: 0
   };
-  var _hoisted_2$x = {
+  var _hoisted_2$y = ["id"];
+  var _hoisted_3$r = ["id"];
+  var _hoisted_4$q = {
     "class": "avue-dialog__footer"
   };
-  function render$O(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$P(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_input = vue.resolveComponent("el-input");
     var _component_el_button = vue.resolveComponent("el-button");
     var _component_el_dialog = vue.resolveComponent("el-dialog");
@@ -20882,7 +26816,7 @@
       onFocus: _ctx.handleShow,
       onClick: _ctx.handleClick,
       placeholder: _ctx.placeholder
-    }, null, 8 /* PROPS */, ["prefix-icon", "suffix-icon", "size", "onClear", "clearable", "rows", "autosize", "disabled", "model-value", "onFocus", "onClick", "placeholder"]), _ctx.box ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_1$D, [vue.createVNode(_component_el_dialog, {
+    }, null, 8 /* PROPS */, ["prefix-icon", "suffix-icon", "size", "onClear", "clearable", "rows", "autosize", "disabled", "model-value", "onFocus", "onClick", "placeholder"]), _ctx.box ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_1$E, [vue.createVNode(_component_el_dialog, {
       "class": "avue-dialog",
       width: _ctx.dialogWidth,
       "before-close": _ctx.beforeClose,
@@ -20901,7 +26835,7 @@
           "class": vue.normalizeClass(_ctx.b('content'))
         }, [vue.createVNode(_component_el_input, {
           "class": vue.normalizeClass(_ctx.b('content-input')),
-          id: "map__input",
+          id: _ctx.mapInputId,
           size: _ctx.size,
           onClear: _ctx.clear,
           readonly: _ctx.disabled,
@@ -20911,16 +26845,16 @@
           }),
           clearable: "",
           placeholder: _ctx.t('map.searchPlaceholder')
-        }, null, 8 /* PROPS */, ["class", "size", "onClear", "readonly", "modelValue", "placeholder"]), vue.createElementVNode("div", {
+        }, null, 8 /* PROPS */, ["class", "id", "size", "onClear", "readonly", "modelValue", "placeholder"]), vue.createElementVNode("div", {
           "class": vue.normalizeClass(_ctx.b('content-box'))
         }, [vue.createElementVNode("div", {
-          id: "map__container",
+          id: _ctx.mapContainerId,
           "class": vue.normalizeClass(_ctx.b('content-container')),
           tabindex: "0"
-        }, null, 2 /* CLASS */), vue.createElementVNode("div", {
-          id: "map__result",
+        }, null, 10 /* CLASS, PROPS */, _hoisted_2$y), vue.createElementVNode("div", {
+          id: _ctx.mapResultId,
           "class": vue.normalizeClass(_ctx.b('content-result'))
-        }, null, 2 /* CLASS */)], 2 /* CLASS */)], 2 /* CLASS */)) : vue.createCommentVNode("v-if", true), vue.createElementVNode("span", _hoisted_2$x, [!(_ctx.disabled || _ctx.readonly) ? (vue.openBlock(), vue.createBlock(_component_el_button, {
+        }, null, 10 /* CLASS, PROPS */, _hoisted_3$r)], 2 /* CLASS */)], 2 /* CLASS */)) : vue.createCommentVNode("v-if", true), vue.createElementVNode("span", _hoisted_4$q, [!(_ctx.disabled || _ctx.readonly) ? (vue.openBlock(), vue.createBlock(_component_el_button, {
           key: 0,
           type: "primary",
           size: _ctx.size,
@@ -20937,13 +26871,13 @@
     }, 8 /* PROPS */, ["width", "before-close", "append-to-body", "title", "onClose", "modelValue"])])) : vue.createCommentVNode("v-if", true)], 2 /* CLASS */);
   }
 
-  script$O.render = render$O;
-  script$O.__file = "packages/element-plus/input-map/index.vue";
+  script$P.render = render$P;
+  script$P.__file = "packages/element-plus/input-map/index.vue";
 
-  var script$N = create({
+  var script$O = create({
     name: "input-icon",
     components: {
-      iconTemp: script$1c
+      iconTemp: script$1d
     },
     mixins: [props(), event(), locale],
     props: {
@@ -21024,11 +26958,11 @@
     }
   });
 
-  var _hoisted_1$C = {
+  var _hoisted_1$D = {
     key: 0
   };
-  var _hoisted_2$w = ["onClick"];
-  function render$N(_ctx, _cache, $props, $setup, $data, $options) {
+  var _hoisted_2$x = ["onClick"];
+  function render$O(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_icon_temp = vue.resolveComponent("icon-temp");
     var _component_el_input = vue.resolveComponent("el-input");
     var _component_avue_tabs = vue.resolveComponent("avue-tabs");
@@ -21061,7 +26995,7 @@
         }, null, 8 /* PROPS */, ["onClick", "text", "small"])];
       }),
       _: 1 /* STABLE */
-    }, 8 /* PROPS */, ["prefix-icon", "suffix-icon", "placeholder", "modelValue", "popper-class", "size", "onClear", "clearable", "disabled", "onClick", "onFocus"]), _ctx.box ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_1$C, [vue.createVNode(_component_el_dialog, {
+    }, 8 /* PROPS */, ["prefix-icon", "suffix-icon", "placeholder", "modelValue", "popper-class", "size", "onClear", "clearable", "disabled", "onClick", "onFocus"]), _ctx.box ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_1$D, [vue.createVNode(_component_el_dialog, {
       "class": "avue-dialog",
       title: _ctx.placeholder,
       "before-close": _ctx.beforeClose,
@@ -21100,17 +27034,17 @@
             size: item.size,
             small: _ctx.size === 'small',
             color: item.color
-          }, null, 8 /* PROPS */, ["text", "size", "small", "color"]), vue.createElementVNode("p", null, vue.toDisplayString(item.label || item.value), 1 /* TEXT */)], 10 /* CLASS, PROPS */, _hoisted_2$w);
+          }, null, 8 /* PROPS */, ["text", "size", "small", "color"]), vue.createElementVNode("p", null, vue.toDisplayString(item.label || item.value), 1 /* TEXT */)], 10 /* CLASS, PROPS */, _hoisted_2$x);
         }), 128 /* KEYED_FRAGMENT */)), _cache[3] || (_cache[3] = vue.createTextVNode("　 "))], 2 /* CLASS */)];
       }),
       _: 1 /* STABLE */
     }, 8 /* PROPS */, ["title", "before-close", "append-to-body", "modelValue", "width"])])) : vue.createCommentVNode("v-if", true)], 2 /* CLASS */);
   }
 
-  script$N.render = render$N;
-  script$N.__file = "packages/element-plus/input-icon/index.vue";
+  script$O.render = render$O;
+  script$O.__file = "packages/element-plus/input-icon/index.vue";
 
-  var script$M = create({
+  var script$N = create({
     name: "input-tag",
     mixins: [props(), event()],
     data: function data() {
@@ -21143,23 +27077,13 @@
       }
     },
     created: function created() {},
-    mounted: function mounted() {},
-    methods: {
-      handleValueChange: function handleValueChange(val) {
-        var _this = this;
-        setTimeout(function () {
-          if (!_this.validatenull(val) && _this.rules && _this.clearValidate) {
-            _this.clearValidate(_this.prop);
-          }
-        });
-      }
-    }
+    mounted: function mounted() {}
   });
 
-  var _hoisted_1$B = {
+  var _hoisted_1$C = {
     key: 1
   };
-  function render$M(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$N(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_input_tag = vue.resolveComponent("el-input-tag");
     return vue.openBlock(), vue.createBlock(_component_el_input_tag, {
       modelValue: _ctx.text,
@@ -21170,7 +27094,6 @@
       onClick: _ctx.handleClick,
       onFocus: _ctx.handleFocus,
       onBlur: _ctx.handleBlur,
-      onChange: _ctx.handleValueChange,
       placeholder: _ctx.placeholder,
       size: _ctx.size,
       min: _ctx.min,
@@ -21185,7 +27108,7 @@
         return [_ctx.$slots["default"] ? vue.renderSlot(_ctx.$slots, "default", {
           key: 0,
           value: value
-        }) : (vue.openBlock(), vue.createElementBlock("span", _hoisted_1$B, vue.toDisplayString(value), 1 /* TEXT */))];
+        }) : (vue.openBlock(), vue.createElementBlock("span", _hoisted_1$C, vue.toDisplayString(value), 1 /* TEXT */))];
       }),
       _: 2 /* DYNAMIC */
     }, [_ctx.prefix ? {
@@ -21208,15 +27131,16 @@
         }, vue.toDisplayString(_ctx.suffix), 1 /* TEXT */)];
       }),
       key: "1"
-    } : undefined]), 1032 /* PROPS, DYNAMIC_SLOTS */, ["modelValue", "class", "onClick", "onFocus", "onBlur", "onChange", "placeholder", "size", "min", "max", "draggable", "clearable", "readonly", "disabled"]);
+    } : undefined]), 1032 /* PROPS, DYNAMIC_SLOTS */, ["modelValue", "class", "onClick", "onFocus", "onBlur", "placeholder", "size", "min", "max", "draggable", "clearable", "readonly", "disabled"]);
   }
 
-  script$M.render = render$M;
-  script$M.__file = "packages/element-plus/input-tag/index.vue";
+  script$N.render = render$N;
+  script$N.__file = "packages/element-plus/input-tag/index.vue";
 
-  var script$L = create({
+  var script$M = create({
     name: "input-table",
     mixins: [props(), event(), locale],
+    emits: ["load-error"],
     data: function data() {
       return {
         object: [],
@@ -21226,8 +27150,16 @@
         loading: false,
         box: false,
         created: false,
-        data: []
+        data: [],
+        listRequestId: 0,
+        valueRequestId: 0,
+        loadUnmounted: false
       };
+    },
+    watch: {
+      box: function box(value) {
+        if (!value) this.cancelListLoad();
+      }
     },
     props: {
       beforeClose: Function,
@@ -21284,10 +27216,51 @@
       }
     },
     methods: {
-      handelBeforeClose: function handelBeforeClose(done) {
+      cancelListLoad: function cancelListLoad() {
+        this.listRequestId++;
+        this.loading = false;
+      },
+      loadData: function loadData(type, params, resolve, onError) {
         var _this2 = this;
+        if (this.loadUnmounted || typeof this.onLoad !== "function") return;
+        var field = type === "list" ? "listRequestId" : "valueRequestId";
+        var requestId = ++this[field];
+        var value = type === "value" ? cloneModel(params.value) : undefined;
+        var failed = false;
+        var isCurrent = function isCurrent() {
+          return !failed && !_this2.loadUnmounted && _this2[field] === requestId && (type !== "list" || _this2.box) && (type !== "value" || isModelEqual(value, _this2.text));
+        };
+        var reject = function reject(error) {
+          if (!isCurrent()) return;
+          failed = true;
+          if (type === "list") _this2.loading = false;
+          if (onError) onError();
+          _this2.$emit("load-error", {
+            type: type,
+            error: error
+          });
+        };
+        try {
+          var result = this.onLoad(cloneModel(params), function (data) {
+            if (!isCurrent()) return;
+            try {
+              resolve(data, isCurrent);
+            } catch (error) {
+              reject(error);
+            }
+          });
+          if (result && typeof result.then === "function") {
+            Promise.resolve(result)["catch"](reject);
+          }
+        } catch (error) {
+          reject(error);
+        }
+      },
+      handelBeforeClose: function handelBeforeClose(done) {
+        var _this3 = this;
         var callback = function callback() {
-          _this2.active = [];
+          _this3.cancelListLoad();
+          _this3.active = [];
           done();
         };
         if (typeof this.beforeClose === "function") {
@@ -21297,67 +27270,73 @@
         }
       },
       handleSelectionAllChange: function handleSelectionAllChange(val) {
-        var _this3 = this;
+        var _this4 = this;
         var ids = this.data.map(function (ele) {
-          return ele[_this3.valueKey];
+          return ele[_this4.valueKey];
         });
         var list = val.filter(function (ele) {
-          return ids.includes(ele[_this3.valueKey]);
+          return ids.includes(ele[_this4.valueKey]);
         });
         this.data.forEach(function (row) {
-          var index = _this3.active.findIndex(function (ele) {
-            return ele[_this3.valueKey] == row[_this3.valueKey];
+          var index = _this4.active.findIndex(function (ele) {
+            return ele[_this4.valueKey] == row[_this4.valueKey];
           });
           if (list.length == 0) {
-            if (index != -1) _this3.active.splice(index, 1);
+            if (index != -1) _this4.active.splice(index, 1);
           } else {
-            if (index == -1) _this3.active.push(row);
+            if (index == -1) _this4.active.push(row);
           }
         });
       },
       handleSelectionChange: function handleSelectionChange(val, row) {
-        var _this4 = this;
+        var _this5 = this;
         var checkbox = val.find(function (ele) {
-          return ele[_this4.valueKey] == row[_this4.valueKey];
+          return ele[_this5.valueKey] == row[_this5.valueKey];
         });
         if (checkbox) {
           this.active.push(row);
         } else {
           var index = this.active.findIndex(function (ele) {
-            return ele[_this4.valueKey] == row[_this4.valueKey];
+            return ele[_this5.valueKey] == row[_this5.valueKey];
           });
           if (index != -1) this.active.splice(index, 1);
         }
       },
       handleModelValue: function handleModelValue(val) {
         if (this.validatenull(val)) {
+          this.valueRequestId++;
           this.active = [];
           this.object = [];
         }
       },
       handleTextValue: function handleTextValue(val) {
-        var _this5 = this;
-        if (typeof this.onLoad == "function") {
-          this.onLoad({
-            value: this.text
-          }, function (data) {
-            var result = Array.isArray(data) ? data : [data];
-            var valArray = Array.isArray(val) ? val : [val];
-            var activeObjArray = valArray && valArray.length ? result.filter(function (item) {
-              return valArray.some(function (val) {
-                return val === item[_this5.valueKey];
-              });
-            }) : [];
-            _this5.active = _this5.deepClone(activeObjArray);
-            var activeObjArray2 = valArray && valArray.length ? valArray.map(function (item) {
-              var resultIndex = result.findIndex(function (val) {
-                return item === val[_this5.valueKey];
-              });
-              return resultIndex < 0 ? _defineProperty$1(_defineProperty$1({}, _this5.labelKey, item), _this5.valueKey, item) : result[resultIndex];
-            }) : [];
-            _this5.object = _this5.deepClone(activeObjArray2);
-          });
+        var _this6 = this;
+        if (this.validatenull(val)) {
+          this.valueRequestId++;
+          this.active = [];
+          this.object = [];
+          return;
         }
+        var value = cloneModel(val);
+        this.loadData("value", {
+          value: value
+        }, function (data) {
+          var result = (Array.isArray(data) ? data : [data]).filter(Boolean);
+          var valArray = Array.isArray(value) ? value : [value];
+          var activeObjArray = result.filter(function (item) {
+            return valArray.some(function (val) {
+              return val === item[_this6.valueKey];
+            });
+          });
+          _this6.active = cloneModel(activeObjArray);
+          var activeObjArray2 = valArray.map(function (item) {
+            var selected = result.find(function (row) {
+              return item === row[_this6.valueKey];
+            });
+            return selected || _defineProperty$1(_defineProperty$1({}, _this6.labelKey, item), _this6.valueKey, item);
+          });
+          _this6.object = cloneModel(activeObjArray2);
+        });
       },
       handleClear: function handleClear() {
         this.setVal([]);
@@ -21366,6 +27345,7 @@
       handleShow: function handleShow() {
         this.$refs.main.blur();
         if (this.disabled || this.readonly) return;
+        this.cancelListLoad();
         this.search = {};
         this.page = {
           currentPage: 1,
@@ -21375,9 +27355,9 @@
         this.box = true;
       },
       handleSubmit: function handleSubmit() {
-        var _this6 = this;
+        var _this7 = this;
         var callback = function callback() {
-          _this6.setVal();
+          _this7.setVal();
         };
         if (typeof this.beforeClose === "function") {
           this.beforeClose(callback);
@@ -21386,10 +27366,11 @@
         }
       },
       setVal: function setVal(value) {
-        var _this7 = this;
+        var _this8 = this;
+        this.valueRequestId++;
         this.object = this.deepClone(value || this.active);
         this.text = this.object.map(function (ele) {
-          return ele[_this7.valueKey];
+          return ele[_this8.valueKey];
         });
         this.box = false;
       },
@@ -21411,52 +27392,68 @@
         }
       },
       handleSearchChange: function handleSearchChange(form, done) {
-        this.loading = true;
+        if (this.loadUnmounted) return;
         this.page.currentPage = 1;
         this.onList({}, function () {
           done && done();
         });
       },
       onList: function onList(params, callback) {
-        var _this8 = this;
+        var _this9 = this;
+        if (this.loadUnmounted) return;
+        if (!this.box) {
+          this.loading = false;
+          callback && callback();
+          return;
+        }
         this.loading = true;
-        if (typeof this.onLoad == "function") {
-          this.onLoad({
-            page: this.page,
-            data: this.search
-          }, function (data) {
-            callback && callback();
-            _this8.page.total = data.total;
-            _this8.data = data.data;
-            _this8.loading = false;
-            if (_this8.isMultiple) {
-              var ids = _this8.object.map(function (ele) {
-                return ele[_this8.valueKey];
+        if (typeof this.onLoad !== "function") {
+          this.loading = false;
+          callback && callback();
+          return;
+        }
+        this.loadData("list", {
+          page: this.page,
+          data: this.search
+        }, function (result, isCurrent) {
+          var _result$total;
+          _this9.page.total = (_result$total = result === null || result === void 0 ? void 0 : result.total) !== null && _result$total !== void 0 ? _result$total : 0;
+          _this9.data = cloneModel(Array.isArray(result === null || result === void 0 ? void 0 : result.data) ? result.data : []);
+          _this9.loading = false;
+          callback && callback();
+          _this9.$nextTick(function () {
+            var crud = _this9.$refs.crud;
+            if (!isCurrent() || !crud) return;
+            if (_this9.isMultiple) {
+              var ids = _this9.object.map(function (ele) {
+                return ele[_this9.valueKey];
               });
-              var _data = _this8.data.filter(function (ele) {
-                return ids.includes(ele[_this8.valueKey]);
+              var selected = _this9.data.filter(function (ele) {
+                return ids.includes(ele[_this9.valueKey]);
               });
-              _this8.$nextTick(function () {
-                _this8.$refs.crud.toggleSelection(_data, true);
-              });
+              crud.toggleSelection(selected, true);
             } else {
-              var active = _this8.data.find(function (ele) {
-                return ele[_this8.valueKey] == _this8.text;
-              });
-              setTimeout(function () {
-                _this8.$refs.crud.setCurrentRow(active);
-              });
+              crud.setCurrentRow(_this9.data.find(function (ele) {
+                return ele[_this9.valueKey] == _this9.text;
+              }));
             }
           });
-        }
+        }, function () {
+          callback && callback();
+        });
       }
+    },
+    beforeUnmount: function beforeUnmount() {
+      this.loadUnmounted = true;
+      this.cancelListLoad();
+      this.valueRequestId++;
     }
   });
 
-  var _hoisted_1$A = {
+  var _hoisted_1$B = {
     "class": "avue-dialog__footer"
   };
-  function render$L(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$M(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_input = vue.resolveComponent("el-input");
     var _component_avue_crud = vue.resolveComponent("avue-crud");
     var _component_el_button = vue.resolveComponent("el-button");
@@ -21510,7 +27507,7 @@
           "onUpdate:page": _cache[1] || (_cache[1] = function ($event) {
             return _ctx.page = $event;
           })
-        }, null, 8 /* PROPS */, ["class", "option", "data", "table-loading", "onOnLoad", "onSearchChange", "onSearchReset", "onSelectAll", "onSelect", "rowClassName", "onCurrentRowChange", "search", "page"]), vue.createElementVNode("span", _hoisted_1$A, [vue.createVNode(_component_el_button, {
+        }, null, 8 /* PROPS */, ["class", "option", "data", "table-loading", "onOnLoad", "onSearchChange", "onSearchReset", "onSelectAll", "onSelect", "rowClassName", "onCurrentRowChange", "search", "page"]), vue.createElementVNode("span", _hoisted_1$B, [vue.createVNode(_component_el_button, {
           type: "primary",
           size: _ctx.size,
           icon: "el-icon-check",
@@ -21528,11 +27525,11 @@
     }, 8 /* PROPS */, ["class", "width", "before-close", "append-to-body", "title", "modelValue"])], 2 /* CLASS */);
   }
 
-  script$L.render = render$L;
-  script$L.__file = "packages/element-plus/input-table/index.vue";
+  script$M.render = render$M;
+  script$M.__file = "packages/element-plus/input-table/index.vue";
 
-  function ownKeys$c(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-  function _objectSpread$c(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$c(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$c(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+  function ownKeys$f(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+  function _objectSpread$f(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$f(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$f(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 
   // Cron Tab 子组件
   var CronTab = {
@@ -21579,16 +27576,16 @@
     },
     methods: {
       updateData: function updateData(key, value) {
-        this.$emit('update:modelValue', _objectSpread$c(_objectSpread$c({}, this.data), {}, _defineProperty$1({}, key, value)));
+        this.$emit('update:modelValue', _objectSpread$f(_objectSpread$f({}, this.data), {}, _defineProperty$1({}, key, value)));
       }
     },
     template: "\n    <div class=\"avue-input-cron__tab\">\n      <el-radio-group :model-value=\"data.type\" @update:model-value=\"val => updateData('type', val)\">\n        <div class=\"avue-input-cron__option\">\n          <el-radio label=\"every\">{{ t('cron.every', { label: typeLabel }) }}</el-radio>\n        </div>\n        <div class=\"avue-input-cron__option\" v-if=\"showNotSpecify\">\n          <el-radio label=\"notSpecify\">{{ t('cron.notSpecify') }}</el-radio>\n        </div>\n        <div class=\"avue-input-cron__option\">\n          <el-radio label=\"range\">{{ t('cron.range') }}</el-radio>\n          <span v-if=\"data.type === 'range'\" class=\"avue-input-cron__inline\">\n            {{ t('cron.from') }}\n            <el-input-number v-model=\"data.rangeStart\" :min=\"min\" :max=\"max\" size=\"small\" style=\"width:80px\" @change=\"val => updateData('rangeStart', val)\" />\n            {{ t('cron.to') }}\n            <el-input-number v-model=\"data.rangeEnd\" :min=\"min\" :max=\"max\" size=\"small\" style=\"width:80px\" @change=\"val => updateData('rangeEnd', val)\" />\n            {{ typeLabel }}\n          </span>\n        </div>\n        <div class=\"avue-input-cron__option\">\n          <el-radio label=\"step\">{{ t('cron.step') }}</el-radio>\n          <span v-if=\"data.type === 'step'\" class=\"avue-input-cron__inline\">\n            {{ t('cron.startingFrom') }}\n            <el-input-number v-model=\"data.stepStart\" :min=\"min\" :max=\"max\" size=\"small\" style=\"width:80px\" @change=\"val => updateData('stepStart', val)\" />\n            {{ typeLabel }}\n            {{ t('cron.everyInterval') }}\n            <el-input-number v-model=\"data.stepValue\" :min=\"1\" :max=\"max\" size=\"small\" style=\"width:80px\" @change=\"val => updateData('stepValue', val)\" />\n            {{ typeLabel }}\n          </span>\n        </div>\n        <div class=\"avue-input-cron__option\">\n          <el-radio label=\"specify\">{{ t('cron.specify') }}</el-radio>\n        </div>\n      </el-radio-group>\n      <div v-if=\"data.type === 'specify'\" class=\"avue-input-cron__specify\">\n        <el-checkbox-group :model-value=\"data.values\" @update:model-value=\"val => updateData('values', val)\">\n          <el-checkbox v-for=\"opt in options\" :key=\"opt.value\" :label=\"opt.value\">{{ opt.label }}</el-checkbox>\n        </el-checkbox-group>\n      </div>\n    </div>\n  "
   };
-  var script$K = create({
+  var script$L = create({
     name: "input-cron",
     components: {
       CronTab: CronTab,
-      iconTemp: script$1c
+      iconTemp: script$1d
     },
     mixins: [props(), event(), locale],
     props: {
@@ -21765,16 +27762,16 @@
             stepValue: 1
           }
         };
-        var base = _objectSpread$c(_objectSpread$c({}, defaults[type]), {}, {
+        var base = _objectSpread$f(_objectSpread$f({}, defaults[type]), {}, {
           values: []
         });
         if (part === '*') {
-          return _objectSpread$c(_objectSpread$c({}, base), {}, {
+          return _objectSpread$f(_objectSpread$f({}, base), {}, {
             type: 'every'
           });
         }
         if (part === '?') {
-          return _objectSpread$c(_objectSpread$c({}, base), {}, {
+          return _objectSpread$f(_objectSpread$f({}, base), {}, {
             type: 'notSpecify'
           });
         }
@@ -21783,7 +27780,7 @@
             _part$split2 = _slicedToArray(_part$split, 2),
             start = _part$split2[0],
             step = _part$split2[1];
-          return _objectSpread$c(_objectSpread$c({}, base), {}, {
+          return _objectSpread$f(_objectSpread$f({}, base), {}, {
             type: 'step',
             stepStart: parseInt(start) || 0,
             stepValue: parseInt(step) || 1
@@ -21794,7 +27791,7 @@
             _part$split4 = _slicedToArray(_part$split3, 2),
             _start = _part$split4[0],
             end = _part$split4[1];
-          return _objectSpread$c(_objectSpread$c({}, base), {}, {
+          return _objectSpread$f(_objectSpread$f({}, base), {}, {
             type: 'range',
             rangeStart: parseInt(_start),
             rangeEnd: parseInt(end)
@@ -21804,7 +27801,7 @@
           var values = part.split(',').map(function (v) {
             return parseInt(v);
           });
-          return _objectSpread$c(_objectSpread$c({}, base), {}, {
+          return _objectSpread$f(_objectSpread$f({}, base), {}, {
             type: 'specify',
             values: values
           });
@@ -21812,12 +27809,12 @@
         // 单个数字
         var num = parseInt(part);
         if (!isNaN(num)) {
-          return _objectSpread$c(_objectSpread$c({}, base), {}, {
+          return _objectSpread$f(_objectSpread$f({}, base), {}, {
             type: 'specify',
             values: [num]
           });
         }
-        return _objectSpread$c(_objectSpread$c({}, base), {}, {
+        return _objectSpread$f(_objectSpread$f({}, base), {}, {
           type: 'every'
         });
       },
@@ -21913,7 +27910,7 @@
     }
   });
 
-  function render$K(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$L(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_icon_temp = vue.resolveComponent("icon-temp");
     var _component_el_button = vue.resolveComponent("el-button");
     var _component_el_input = vue.resolveComponent("el-input");
@@ -22127,11 +28124,11 @@
     }, 8 /* PROPS */, ["title", "append-to-body", "modelValue"])], 2 /* CLASS */);
   }
 
-  script$K.render = render$K;
-  script$K.__file = "packages/element-plus/input-cron/index.vue";
+  script$L.render = render$L;
+  script$L.__file = "packages/element-plus/input-cron/index.vue";
 
   var OTP_TYPES = ["outlined", "filled", "underlined"];
-  var script$J = create({
+  var script$K = create({
     name: "input-otp",
     mixins: [props(), event()],
     emits: ["finish"],
@@ -22174,7 +28171,7 @@
     },
     methods: {
       handleChange: function handleChange(value) {
-        this.$emit("update:modelValue", value);
+        return this.emitModelValue(value);
       },
       handleNativeChange: function handleNativeChange(value) {
         this.bindEvent("change", {
@@ -22198,7 +28195,7 @@
     }
   });
 
-  function render$J(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$K(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_input_otp = vue.resolveComponent("el-input-otp");
     return vue.openBlock(), vue.createBlock(_component_el_input_otp, {
       ref: "inputOtp",
@@ -22234,10 +28231,10 @@
     } : undefined]), 1032 /* PROPS, DYNAMIC_SLOTS */, ["modelValue", "class", "length", "validator", "inputmode", "type", "size", "mask", "disabled", "separator", "validate-event", "readonly", "id", "aria-label", "onFocus", "onBlur", "onChange", "onFinish"]);
   }
 
-  script$J.render = render$J;
-  script$J.__file = "packages/element-plus/input-otp/index.vue";
+  script$K.render = render$K;
+  script$K.__file = "packages/element-plus/input-otp/index.vue";
 
-  var script$I = create({
+  var script$J = create({
     name: "mention",
     mixins: [props(), event()],
     emits: ["dic-error"],
@@ -22333,10 +28330,10 @@
     }
   });
 
-  var _hoisted_1$z = {
+  var _hoisted_1$A = {
     key: 1
   };
-  function render$I(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$J(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_mention = vue.resolveComponent("el-mention");
     return vue.openBlock(), vue.createBlock(_component_el_mention, {
       modelValue: _ctx.text,
@@ -22369,7 +28366,7 @@
           item: item,
           label: _ctx.labelKey,
           value: _ctx.valueKey
-        }) : (vue.openBlock(), vue.createElementBlock("span", _hoisted_1$z, vue.toDisplayString(item.label), 1 /* TEXT */))];
+        }) : (vue.openBlock(), vue.createElementBlock("span", _hoisted_1$A, vue.toDisplayString(item.label), 1 /* TEXT */))];
       }),
       _: 2 /* DYNAMIC */
     }, [_ctx.prepend ? {
@@ -22395,11 +28392,11 @@
     } : undefined]), 1032 /* PROPS, DYNAMIC_SLOTS */, ["modelValue", "class", "onClick", "onFocus", "onBlur", "placeholder", "size", "prefix", "options", "loading", "split", "whole", "check-is-whole", "clearable", "readonly", "disabled"]);
   }
 
-  script$I.render = render$I;
-  script$I.__file = "packages/element-plus/mention/index.vue";
+  script$J.render = render$J;
+  script$J.__file = "packages/element-plus/mention/index.vue";
 
-  function ownKeys$b(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-  function _objectSpread$b(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$b(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$b(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+  function ownKeys$e(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+  function _objectSpread$e(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$e(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$e(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
   var CAPTCHA_TYPES = ['slider', 'text', 'math', 'rotate', 'icon', 'sequence', 'drag', 'code', 'path'];
   var DEFAULT_TEXT_POOL = '春夏秋冬诚信安全智慧服务登录验证用户数据网络星辰山河风云花鸟';
   var CHOICE_COLORS = ['#f72585', '#4361ee', '#4cc9f0', '#38b000', '#f77f00', '#8338ec'];
@@ -22478,7 +28475,7 @@
   var toCssUrl = function toCssUrl(value) {
     return "url(".concat(JSON.stringify(String(value)), ")");
   };
-  var script$H = create({
+  var script$I = create({
     name: 'captcha',
     emits: ['update:modelValue', 'change', 'success', 'fail', 'refresh'],
     expose: ['refresh', 'reset', 'verify'],
@@ -22909,7 +28906,7 @@
             shapeIndex = shapeCandidates[randomInt(0, shapeCandidates.length - 1)];
           }
           var position = this.createSliderTargetPosition(targets);
-          targets.push(_objectSpread$b({
+          targets.push(_objectSpread$e({
             id: "target-".concat(index),
             correct: index === 0,
             shape: PUZZLE_SHAPES[shapeIndex]
@@ -23049,7 +29046,7 @@
         this.iconOptions = shuffle(options).map(function (item, index) {
           var position = _this2.createChoicePosition(positions, 16, options.length, index, 46);
           positions.push(position);
-          return _objectSpread$b(_objectSpread$b(_objectSpread$b({
+          return _objectSpread$e(_objectSpread$e(_objectSpread$e({
             id: "icon-".concat(item.value, "-").concat(index)
           }, item), position), {}, {
             color: CHOICE_COLORS[randomInt(0, CHOICE_COLORS.length - 1)],
@@ -23084,7 +29081,7 @@
         this.sequenceOptions = shuffle(options).map(function (item, index) {
           var position = _this3.createChoicePosition(positions, 16, options.length, index, 48);
           positions.push(position);
-          return _objectSpread$b(_objectSpread$b({}, item), position);
+          return _objectSpread$e(_objectSpread$e({}, item), position);
         });
       },
       createDragChallenge: function createDragChallenge() {
@@ -23122,7 +29119,7 @@
         return values.map(function (value, index) {
           var position = _this4.createChoicePosition(positions, top, values.length, index, optionSize);
           positions.push(position);
-          return _objectSpread$b(_objectSpread$b({
+          return _objectSpread$e(_objectSpread$e({
             id: "".concat(value, "-").concat(index),
             value: value
           }, position), {}, {
@@ -23238,7 +29235,7 @@
         this.message = '';
         this.dragStartX = event.clientX;
         this.dragStartY = event.clientY;
-        this.dragStartOffset = _objectSpread$b({}, this.dragOffset);
+        this.dragStartOffset = _objectSpread$e({}, this.dragOffset);
         window.addEventListener('pointermove', this.moveDrag);
         window.addEventListener('pointerup', this.finishDrag);
         window.addEventListener('pointercancel', this.finishDrag);
@@ -23421,18 +29418,18 @@
     }
   });
 
-  var _hoisted_1$y = ["d"];
-  var _hoisted_2$v = ["id"];
-  var _hoisted_3$p = ["d"];
-  var _hoisted_4$o = ["id"];
-  var _hoisted_5$m = ["href", "clip-path"];
-  var _hoisted_6$j = ["d", "fill"];
-  var _hoisted_7$g = ["d"];
-  var _hoisted_8$e = ["disabled"];
-  var _hoisted_9$c = ["disabled", "aria-label", "onClick"];
-  var _hoisted_10$a = ["disabled", "aria-label", "onClick"];
-  var _hoisted_11$8 = ["disabled"];
-  var _hoisted_12$7 = ["disabled"];
+  var _hoisted_1$z = ["d"];
+  var _hoisted_2$w = ["id"];
+  var _hoisted_3$q = ["d"];
+  var _hoisted_4$p = ["id"];
+  var _hoisted_5$n = ["href", "clip-path"];
+  var _hoisted_6$k = ["d", "fill"];
+  var _hoisted_7$h = ["d"];
+  var _hoisted_8$f = ["disabled"];
+  var _hoisted_9$d = ["disabled", "aria-label", "onClick"];
+  var _hoisted_10$b = ["disabled", "aria-label", "onClick"];
+  var _hoisted_11$9 = ["disabled"];
+  var _hoisted_12$8 = ["disabled"];
   var _hoisted_13$7 = ["disabled", "aria-label", "onClick"];
   var _hoisted_14$6 = ["disabled", "aria-label", "onClick"];
   var _hoisted_15$6 = ["disabled"];
@@ -23444,7 +29441,7 @@
   var _hoisted_21 = ["cx", "cy"];
   var _hoisted_22 = ["disabled"];
   var _hoisted_23 = ["disabled"];
-  function render$H(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$I(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("div", {
       "class": vue.normalizeClass([_ctx.b(), _ctx.b("is-".concat(_ctx.captchaType)), _defineProperty$1(_defineProperty$1(_defineProperty$1({}, _ctx.b('success'), _ctx.verified), _ctx.b('error'), _ctx.status === 'error'), _ctx.b('disabled'), _ctx.disabled)]),
       style: vue.normalizeStyle(_ctx.rootStyle)
@@ -23469,7 +29466,7 @@
       }, [vue.createElementVNode("path", {
         "class": vue.normalizeClass(_ctx.b('slider-target-path')),
         d: _ctx.getPuzzlePath(target.shape)
-      }, null, 10 /* CLASS, PROPS */, _hoisted_1$y)], 6 /* CLASS, STYLE */);
+      }, null, 10 /* CLASS, PROPS */, _hoisted_1$z)], 6 /* CLASS, STYLE */);
     }), 128 /* KEYED_FRAGMENT */)), (vue.openBlock(), vue.createElementBlock("svg", {
       "class": vue.normalizeClass(_ctx.b('slider-piece')),
       style: vue.normalizeStyle(_ctx.pieceStyle),
@@ -23480,7 +29477,7 @@
       id: _ctx.pieceClipId
     }, [vue.createElementVNode("path", {
       d: _ctx.piecePath
-    }, null, 8 /* PROPS */, _hoisted_3$p)], 8 /* PROPS */, _hoisted_2$v), vue.createElementVNode("linearGradient", {
+    }, null, 8 /* PROPS */, _hoisted_3$q)], 8 /* PROPS */, _hoisted_2$w), vue.createElementVNode("linearGradient", {
       id: _ctx.pieceGradientId,
       x1: "0",
       y1: "0",
@@ -23492,7 +29489,7 @@
     }, null, -1 /* HOISTED */), vue.createElementVNode("stop", {
       offset: "1",
       "stop-color": "#72adf2"
-    }, null, -1 /* HOISTED */)]), 8 /* PROPS */, _hoisted_4$o)]), _ctx.backgroundSource ? (vue.openBlock(), vue.createElementBlock("image", {
+    }, null, -1 /* HOISTED */)]), 8 /* PROPS */, _hoisted_4$p)]), _ctx.backgroundSource ? (vue.openBlock(), vue.createElementBlock("image", {
       key: 0,
       href: _ctx.backgroundSource,
       x: "0",
@@ -23501,14 +29498,14 @@
       height: "100",
       preserveAspectRatio: "xMidYMid slice",
       "clip-path": "url(#".concat(_ctx.pieceClipId, ")")
-    }, null, 8 /* PROPS */, _hoisted_5$m)) : (vue.openBlock(), vue.createElementBlock("path", {
+    }, null, 8 /* PROPS */, _hoisted_5$n)) : (vue.openBlock(), vue.createElementBlock("path", {
       key: 1,
       d: _ctx.piecePath,
       fill: "url(#".concat(_ctx.pieceGradientId, ")")
-    }, null, 8 /* PROPS */, _hoisted_6$j)), vue.createElementVNode("path", {
+    }, null, 8 /* PROPS */, _hoisted_6$k)), vue.createElementVNode("path", {
       "class": vue.normalizeClass(_ctx.b('slider-piece-outline')),
       d: _ctx.piecePath
-    }, null, 10 /* CLASS, PROPS */, _hoisted_7$g)], 6 /* CLASS, STYLE */)), _ctx.verified ? (vue.openBlock(), vue.createElementBlock("div", {
+    }, null, 10 /* CLASS, PROPS */, _hoisted_7$h)], 6 /* CLASS, STYLE */)), _ctx.verified ? (vue.openBlock(), vue.createElementBlock("div", {
       key: 0,
       "class": vue.normalizeClass(_ctx.b('mask'))
     }, "验证通过", 2 /* CLASS */)) : vue.createCommentVNode("v-if", true)], 6 /* CLASS, STYLE */), vue.createElementVNode("div", {
@@ -23530,7 +29527,7 @@
       }, ["prevent"]))
     }, _cache[10] || (_cache[10] = [vue.createElementVNode("span", {
       "aria-hidden": "true"
-    }, "›", -1 /* HOISTED */)]), 46 /* CLASS, STYLE, PROPS, NEED_HYDRATION */, _hoisted_8$e)], 2 /* CLASS */)], 64 /* STABLE_FRAGMENT */)) : _ctx.captchaType === 'text' ? (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
+    }, "›", -1 /* HOISTED */)]), 46 /* CLASS, STYLE, PROPS, NEED_HYDRATION */, _hoisted_8$f)], 2 /* CLASS */)], 64 /* STABLE_FRAGMENT */)) : _ctx.captchaType === 'text' ? (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
       key: 1
     }, [vue.createElementVNode("div", {
       ref: "scene",
@@ -23555,7 +29552,7 @@
         onClick: function onClick($event) {
           return _ctx.selectText(item);
         }
-      }, vue.toDisplayString(item.value), 15 /* TEXT, CLASS, STYLE, PROPS */, _hoisted_9$c);
+      }, vue.toDisplayString(item.value), 15 /* TEXT, CLASS, STYLE, PROPS */, _hoisted_9$d);
     }), 128 /* KEYED_FRAGMENT */))], 2 /* CLASS */), _ctx.verified ? (vue.openBlock(), vue.createElementBlock("div", {
       key: 0,
       "class": vue.normalizeClass(_ctx.b('mask'))
@@ -23586,7 +29583,7 @@
         onClick: function onClick($event) {
           return _ctx.selectMath(item);
         }
-      }, vue.toDisplayString(item.value), 15 /* TEXT, CLASS, STYLE, PROPS */, _hoisted_10$a);
+      }, vue.toDisplayString(item.value), 15 /* TEXT, CLASS, STYLE, PROPS */, _hoisted_10$b);
     }), 128 /* KEYED_FRAGMENT */))], 2 /* CLASS */), _ctx.verified ? (vue.openBlock(), vue.createElementBlock("div", {
       key: 0,
       "class": vue.normalizeClass(_ctx.b('mask'))
@@ -23619,14 +29616,14 @@
       onClick: _cache[1] || (_cache[1] = function ($event) {
         return _ctx.rotateCaptcha(-1);
       })
-    }, "↺", 8 /* PROPS */, _hoisted_11$8), vue.createElementVNode("button", {
+    }, "↺", 8 /* PROPS */, _hoisted_11$9), vue.createElementVNode("button", {
       type: "button",
       disabled: _ctx.disabled || _ctx.verified,
       "aria-label": "顺时针旋转",
       onClick: _cache[2] || (_cache[2] = function ($event) {
         return _ctx.rotateCaptcha(1);
       })
-    }, "↻", 8 /* PROPS */, _hoisted_12$7)], 2 /* CLASS */), _ctx.verified ? (vue.openBlock(), vue.createElementBlock("div", {
+    }, "↻", 8 /* PROPS */, _hoisted_12$8)], 2 /* CLASS */), _ctx.verified ? (vue.openBlock(), vue.createElementBlock("div", {
       key: 0,
       "class": vue.normalizeClass(_ctx.b('mask'))
     }, "验证通过", 2 /* CLASS */)) : vue.createCommentVNode("v-if", true)], 6 /* CLASS, STYLE */), vue.createElementVNode("div", {
@@ -23815,10 +29812,10 @@
     }, " ↻ 换一组 ", 10 /* CLASS, PROPS */, _hoisted_23)], 2 /* CLASS */)], 6 /* CLASS, STYLE */);
   }
 
-  script$H.render = render$H;
-  script$H.__file = "packages/element-plus/captcha/index.vue";
+  script$I.render = render$I;
+  script$I.__file = "packages/element-plus/captcha/index.vue";
 
-  var script$G = create({
+  var script$H = create({
     name: "switch",
     mixins: [props(), event()],
     props: {
@@ -23865,7 +29862,7 @@
     }
   });
 
-  function render$G(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$H(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_switch = vue.resolveComponent("el-switch");
     return vue.openBlock(), vue.createElementBlock("div", null, [vue.createVNode(_component_el_switch, {
       modelValue: _ctx.text,
@@ -23889,10 +29886,10 @@
     }, null, 8 /* PROPS */, ["modelValue", "onClick", "loading", "inline-prompt", "active-icon", "before-change", "active-action-icon", "active-text", "active-value", "inactive-icon", "inactive-action-icon", "inactive-value", "inactive-text", "width", "disabled"])]);
   }
 
-  script$G.render = render$G;
-  script$G.__file = "packages/element-plus/switch/index.vue";
+  script$H.render = render$H;
+  script$H.__file = "packages/element-plus/switch/index.vue";
 
-  var script$F = create({
+  var script$G = create({
     name: "rate",
     mixins: [props(), event()],
     props: {
@@ -23926,7 +29923,7 @@
     methods: {}
   });
 
-  function render$F(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$G(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_rate = vue.resolveComponent("el-rate");
     return vue.openBlock(), vue.createBlock(_component_el_rate, {
       modelValue: _ctx.text,
@@ -23945,27 +29942,11 @@
     }, null, 8 /* PROPS */, ["modelValue", "onClick", "max", "readonly", "texts", "show-text", "icon-classes", "void-icon-class", "disabled", "colors"]);
   }
 
-  script$F.render = render$F;
-  script$F.__file = "packages/element-plus/rate/index.vue";
+  script$G.render = render$G;
+  script$G.__file = "packages/element-plus/rate/index.vue";
 
-  function _classCallCheck(a, n) {
-    if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function");
-  }
-
-  function _defineProperties(e, r) {
-    for (var t = 0; t < r.length; t++) {
-      var o = r[t];
-      o.enumerable = o.enumerable || false, o.configurable = true, "value" in o && (o.writable = true), Object.defineProperty(e, toPropertyKey(o.key), o);
-    }
-  }
-  function _createClass(e, r, t) {
-    return r && _defineProperties(e.prototype, r), Object.defineProperty(e, "prototype", {
-      writable: false
-    }), e;
-  }
-
-  function ownKeys$a(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-  function _objectSpread$a(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$a(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$a(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+  function ownKeys$d(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+  function _objectSpread$d(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$d(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$d(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
   var defaultOption = {
     width: 400,
     height: 200,
@@ -23991,7 +29972,7 @@
       this.parentOriginalPosition = null;
       this.removed = false;
       this.CONTAINERID = "avue-watermark-".concat(randomId());
-      this.option = _objectSpread$a(_objectSpread$a({}, defaultOption), opt);
+      this.option = _objectSpread$d(_objectSpread$d({}, defaultOption), opt);
       if (typeof document !== 'undefined') this.drawCanvas();
     }
     return _createClass(WaterMark, [{
@@ -24106,7 +30087,7 @@
       key: "Repaint",
       value: function Repaint() {
         var opt = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
-        this.option = _objectSpread$a(_objectSpread$a({}, this.option), opt);
+        this.option = _objectSpread$d(_objectSpread$d({}, this.option), opt);
         this.drawCanvas();
         return this;
       }
@@ -24126,8 +30107,8 @@
     }]);
   }();
 
-  function ownKeys$9(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-  function _objectSpread$9(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$9(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$9(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+  function ownKeys$c(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+  function _objectSpread$c(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$c(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$c(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
   var detailDefault = {
     text: 'avueJS',
     fontFamily: 'Microsoft YaHei, sans-serif',
@@ -24203,7 +30184,7 @@
             }
             throw new TypeError('仅支持图片文件添加水印。');
           case 5:
-            config = _objectSpread$9(_objectSpread$9({}, detailDefault), option);
+            config = _objectSpread$c(_objectSpread$c({}, detailDefault), option);
             _context.next = 8;
             return loadFileImage(file);
           case 8:
@@ -24321,8 +30302,8 @@
     return client;
   };
 
-  function ownKeys$8(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-  function _objectSpread$8(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$8(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$8(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+  function ownKeys$b(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+  function _objectSpread$b(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$b(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$b(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
   function getFileUrl(home) {
     var uri = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : "";
     return uri.match(/(^http:\/\/|^https:\/\/|^\/\/|data:image\/)/) ? uri : home + uri;
@@ -24332,7 +30313,7 @@
   function isFileReady(file) {
     return file.status === FILE_STATUS_READY;
   }
-  var script$E = create({
+  var script$F = create({
     name: "upload",
     mixins: [props(), event(), locale],
     data: function data() {
@@ -24341,7 +30322,10 @@
         uploadList: [],
         res: "",
         menu: false,
-        reload: Math.random()
+        reload: Math.random(),
+        uploadTasks: [],
+        uploadTaskId: 0,
+        uploadUnmounted: false
       };
     },
     props: {
@@ -24509,7 +30493,69 @@
         this.setSort();
       }
     },
+    beforeUnmount: function beforeUnmount() {
+      var _this2 = this;
+      this.uploadUnmounted = true;
+      this.uploadTasks.slice().forEach(function (task) {
+        return _this2.finishUploadTask(task, true);
+      });
+    },
     methods: {
+      matchesUploadFile: function matchesUploadFile(entry, file) {
+        if (!entry || !file) return false;
+        var source = entry.raw || entry;
+        var target = file.raw || file;
+        return source === target || entry.uid !== undefined && file.uid !== undefined && entry.uid === file.uid;
+      },
+      isUploadTaskActive: function isUploadTaskActive(task) {
+        return !this.uploadUnmounted && task.active;
+      },
+      clearUploadTimer: function clearUploadTimer(task) {
+        if (task.timer !== null && task.timer !== undefined) clearInterval(task.timer);
+        task.timer = null;
+      },
+      abortUploadTask: function abortUploadTask(task) {
+        if (task.abortCalled || typeof task.abort !== "function") return;
+        task.abortCalled = true;
+        try {
+          task.abort();
+        } catch (_error) {
+          // A failed transport abort must not reactivate a canceled upload.
+        }
+      },
+      setUploadRequest: function setUploadRequest(task, request, fallbackAbort) {
+        task.abort = request && typeof request.abort === "function" ? function () {
+          return request.abort();
+        } : request && typeof request.cancel === "function" ? function () {
+          return request.cancel();
+        } : fallbackAbort;
+        if (task.cancelled || this.uploadUnmounted) this.abortUploadTask(task);
+      },
+      finishUploadTask: function finishUploadTask(task) {
+        var cancel = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
+        if (!task.active) return false;
+        task.active = false;
+        task.cancelled = cancel;
+        this.clearUploadTimer(task);
+        task.fileState.loading = false;
+        this.uploadTasks = this.uploadTasks.filter(function (item) {
+          return item.id !== task.id;
+        });
+        if (cancel) this.abortUploadTask(task);
+        return true;
+      },
+      cancelUpload: function cancelUpload(file) {
+        var _this3 = this;
+        this.uploadTasks.slice().forEach(function (task) {
+          if (_this3.matchesUploadFile(task.fileState, file)) _this3.finishUploadTask(task, true);
+        });
+        this.uploadCacheList = this.uploadCacheList.filter(function (entry) {
+          return !_this3.matchesUploadFile(entry, file);
+        });
+        this.uploadList = this.uploadList.filter(function (entry) {
+          return !_this3.matchesUploadFile(entry, file);
+        });
+      },
       handleMouseover: function handleMouseover() {
         this.menu = true;
       },
@@ -24523,7 +30569,7 @@
         return isMediaType(url, this.fileType);
       },
       setSort: function setSort() {
-        var _this2 = this;
+        var _this4 = this;
         if (!window.Sortable) {
           packages.logs("Sortable");
           return;
@@ -24532,11 +30578,11 @@
         window.Sortable.create(el, {
           animation: 100,
           onEnd: function onEnd(evt) {
-            var targetRow = _this2.text.splice(evt.oldIndex, 1)[0];
-            _this2.text.splice(evt.newIndex, 0, targetRow);
-            _this2.reload = Math.random();
-            _this2.$nextTick(function () {
-              return _this2.setSort();
+            var targetRow = _this4.text.splice(evt.oldIndex, 1)[0];
+            _this4.text.splice(evt.newIndex, 0, targetRow);
+            _this4.reload = Math.random();
+            _this4.$nextTick(function () {
+              return _this4.setSort();
             });
           }
         });
@@ -24556,21 +30602,23 @@
         }
       },
       handleRemove: function handleRemove(file) {
-        var _this3 = this;
-        if (isFileReady(file)) {
-          var index = this.uploadList.findIndex(function (ele) {
-            return ele.raw == file;
-          });
-          this.uploadList.splice(index, 1);
+        var _this5 = this;
+        if (isFileReady(file) || this.uploadTasks.some(function (task) {
+          return _this5.matchesUploadFile(task.fileState, file);
+        })) {
+          this.cancelUpload(file);
         } else {
-          this.beforeRemove(file).then(function () {
-            _this3.text.forEach(function (ele, index) {
-              var url = _this3.isObject ? ele[_this3.valueKey] : ele;
-              if (getFileUrl(_this3.homeUrl, url) === file.url) {
-                _this3.text.splice(index, 1);
+          Promise.resolve(this.beforeRemove(file)).then(function (allowed) {
+            if (allowed === false || _this5.uploadUnmounted) return;
+            _this5.text.forEach(function (ele, index) {
+              var url = _this5.isObject ? ele[_this5.valueKey] : ele;
+              if (getFileUrl(_this5.homeUrl, url) === file.url) {
+                _this5.text.splice(index, 1);
               }
             });
-            _this3.menu = false;
+            _this5.menu = false;
+          })["catch"](function () {
+            return undefined;
           });
         }
       },
@@ -24579,43 +30627,79 @@
         this.uploadCacheList.push(file);
       },
       httpUpload: function httpUpload(config) {
-        var _this4 = this;
+        var _this6 = this;
+        if (this.uploadUnmounted) return;
         var file = config.file;
+        var sourceFile = file;
         var fileIndex = this.uploadCacheList.findIndex(function (ele) {
-          return ele.raw === file;
+          return _this6.matchesUploadFile(ele, sourceFile);
         });
-        var fileState = this.uploadCacheList[fileIndex] || {};
+        var fileState = this.uploadCacheList[fileIndex] || {
+          raw: sourceFile,
+          uid: sourceFile.uid,
+          status: FILE_STATUS_READY
+        };
+        var task = {
+          id: ++this.uploadTaskId,
+          active: true,
+          fileState: fileState,
+          timer: null,
+          started: false,
+          resultReceived: false
+        };
+        this.uploadTasks.push(task);
+        var response = {};
         var deleteUploadCacheFile = function deleteUploadCacheFile() {
-          var cacheIndex = _this4.uploadCacheList.findIndex(function (ele) {
-            return ele.raw === file;
+          _this6.uploadCacheList = _this6.uploadCacheList.filter(function (entry) {
+            return !_this6.matchesUploadFile(entry, sourceFile);
           });
-          var index = _this4.uploadList.findIndex(function (ele) {
-            return ele.raw === file;
+          _this6.uploadList = _this6.uploadList.filter(function (entry) {
+            return !_this6.matchesUploadFile(entry, sourceFile);
           });
-          if (cacheIndex !== -1) _this4.uploadCacheList.splice(cacheIndex, 1);
-          if (index !== -1) _this4.uploadList.splice(index, 1);
         };
         var show = function show(data) {
+          if (!_this6.isUploadTaskActive(task) || !_this6.finishUploadTask(task)) return;
           deleteUploadCacheFile();
-          _this4.res = data || _this4.res;
-          _this4.handleSuccess(_this4.res);
+          _this6.res = data || response;
+          _this6.handleSuccess(_this6.res);
         };
         var hide = function hide(msg) {
+          if (!_this6.isUploadTaskActive(task) || !_this6.finishUploadTask(task)) return;
           deleteUploadCacheFile();
-          _this4.handleError(msg);
+          _this6.handleError(msg);
         };
         if (typeof this.httpRequest === "function") {
           deleteUploadCacheFile();
-          this.httpRequest(config, this.column);
+          var success = function success(result) {
+            if (!_this6.isUploadTaskActive(task) || !_this6.finishUploadTask(task)) return;
+            if (typeof config.onSuccess === "function") config.onSuccess(result);
+          };
+          var failure = function failure(error) {
+            if (!_this6.isUploadTaskActive(task) || !_this6.finishUploadTask(task)) return;
+            if (typeof config.onError === "function") config.onError(error);else _this6.handleError(error);
+          };
+          try {
+            var request = this.httpRequest(_objectSpread$b(_objectSpread$b({}, config), {}, {
+              onSuccess: success,
+              onError: failure,
+              onProgress: function onProgress(event) {
+                if (_this6.isUploadTaskActive(task) && typeof config.onProgress === "function") config.onProgress(event);
+              }
+            }), this.column);
+            this.setUploadRequest(task, request);
+            if (request && typeof request.then === "function") Promise.resolve(request).then(success, failure);else return request;
+          } catch (error) {
+            failure(error);
+          }
           return;
         }
         var fileSize = file.size / 1024;
         if (!this.validatenull(fileSize) && fileSize > this.fileSize) {
-          deleteUploadCacheFile();
+          hide();
           this.handleSized(file, this.text);
           return;
         }
-        var headers = _objectSpread$8(_objectSpread$8({}, this.headers), {}, {
+        var headers = _objectSpread$b(_objectSpread$b({}, this.headers), {}, {
           "Content-Type": "multipart/form-data"
         });
         //oss配置属性
@@ -24624,23 +30708,28 @@
         var client = {};
         var param = new FormData();
         var done = function done() {
-          _this4.oss ? fileState.loading = true : fileState.percentage = 0;
-          var url = _this4.action;
+          if (!_this6.isUploadTaskActive(task) || task.prepared) return;
+          task.prepared = true;
+          _this6.oss ? fileState.loading = true : fileState.percentage = 0;
+          var url = _this6.action;
           //附加属性
-          for (var o in _this4.data) {
-            param.append(o, _this4.data[o]);
+          for (var o in _this6.data) {
+            param.append(o, _this6.data[o]);
           }
           var uploadFile;
           var handleUploadResult = function handleUploadResult(res) {
-            _this4.res = {};
-            if (_this4.isQiniuOss) {
+            if (!_this6.isUploadTaskActive(task) || task.resultReceived) return;
+            task.resultReceived = true;
+            _this6.clearUploadTimer(task);
+            if (_this6.isQiniuOss) {
               var key = res.data.key;
               res.data.url = oss_config.url + key;
               res.data.name = key;
             }
-            _this4.res = getAsVal(_this4.isAliOss ? res : res.data, _this4.resKey);
-            if (typeof _this4.uploadAfter === "function") {
-              _this4.uploadAfter(_this4.res, show, hide, _this4.column);
+            response = getAsVal(_this6.isAliOss ? res : res.data, _this6.resKey);
+            _this6.res = response;
+            if (typeof _this6.uploadAfter === "function") {
+              _this6.uploadAfter(_this6.res, show, hide, _this6.column);
             } else {
               show();
             }
@@ -24649,28 +30738,45 @@
             hide(error);
           };
           var uploadToDefault = function uploadToDefault() {
-            var timer = null;
-            _this4.$axios({
+            var controller = typeof AbortController === "function" ? new AbortController() : null;
+            var cancelSource = _this6.$axios.CancelToken && _this6.$axios.CancelToken.source();
+            var abort = function abort() {
+              if (cancelSource) cancelSource.cancel("Upload canceled");
+              if (controller) controller.abort();
+            };
+            var request = _this6.$axios(_objectSpread$b(_objectSpread$b(_objectSpread$b({
               url: url,
               method: "post",
               data: param,
-              headers: headers,
+              headers: headers
+            }, controller ? {
+              signal: controller.signal
+            } : {}), cancelSource ? {
+              cancelToken: cancelSource.token
+            } : {}), {}, {
               onUploadProgress: function onUploadProgress(progressEvent) {
+                if (!_this6.isUploadTaskActive(task) || task.resultReceived) return;
                 var complete = progressEvent.loaded / progressEvent.total * 100 || 0;
                 if (complete >= 80) {
-                  if (timer) return;
-                  timer = setInterval(function () {
+                  if (task.timer !== null) return;
+                  task.timer = setInterval(function () {
+                    if (!_this6.isUploadTaskActive(task)) {
+                      _this6.clearUploadTimer(task);
+                      return;
+                    }
                     complete += (100 - complete) * 0.2;
                     if (fileState) fileState.percentage = parseFloat(complete.toFixed(2));
                     if (complete > 99) {
-                      timer && clearInterval(timer);
+                      _this6.clearUploadTimer(task);
                     }
                   }, 1000);
                 } else {
                   if (fileState) fileState.percentage = parseFloat(complete.toFixed(2));
                 }
               }
-            }).then(handleUploadResult)["catch"](handleUploadError);
+            }));
+            _this6.setUploadRequest(task, request, abort);
+            Promise.resolve(request).then(handleUploadResult)["catch"](handleUploadError);
           };
           var uploadToCos = function uploadToCos() {
             if (!window.COS) {
@@ -24678,28 +30784,35 @@
               hide();
               return;
             }
-            oss_config = _this4.cos || _this4.$AVUE.cos;
-            oss = new COS({
+            oss_config = _this6.cos || _this6.$AVUE.cos;
+            oss = new window.COS({
               SecretId: oss_config.SecretId,
               SecretKey: oss_config.SecretKey
             });
-            oss.uploadFile({
+            var request = oss.uploadFile({
               Bucket: oss_config.Bucket,
               Region: oss_config.Region,
               Key: uploadFile.name,
-              Body: uploadFile
+              Body: uploadFile,
+              onTaskReady: function onTaskReady(taskId) {
+                _this6.setUploadRequest(task, null, function () {
+                  if (typeof oss.cancelTask === "function") oss.cancelTask(taskId);
+                });
+              }
             }, function (err, data) {
+              if (!_this6.isUploadTaskActive(task)) return;
               if (err) {
                 handleUploadError(err);
               } else {
                 handleUploadResult({
                   data: {
                     name: data.ETag,
-                    url: location.protocol + "//" + data.Location
+                    url: window.location.protocol + "//" + data.Location
                   }
                 });
               }
             });
+            if (request) _this6.setUploadRequest(task, request, task.abort);
           };
           var uploadToQiniu = function uploadToQiniu() {
             if (!window.CryptoJS) {
@@ -24707,7 +30820,7 @@
               hide();
               return;
             }
-            oss_config = _this4.qiniu || _this4.$AVUE.qiniu;
+            oss_config = _this6.qiniu || _this6.$AVUE.qiniu;
             var token = getToken(oss_config.AK, oss_config.SK, {
               scope: oss_config.scope,
               deadline: new Date().getTime() + oss_config.deadline * 3600
@@ -24722,34 +30835,40 @@
               hide();
               return;
             }
-            oss_config = _this4.ali || _this4.$AVUE.ali;
+            oss_config = _this6.ali || _this6.$AVUE.ali;
             client = getClient(oss_config);
-            client.put(uploadFile.name, uploadFile, {
-              headers: _this4.headers
-            }).then(handleUploadResult)["catch"](handleUploadError);
+            var request = client.put(uploadFile.name, uploadFile, {
+              headers: _this6.headers
+            });
+            _this6.setUploadRequest(task, request, typeof client.cancel === "function" ? function () {
+              return client.cancel();
+            } : undefined);
+            Promise.resolve(request).then(handleUploadResult)["catch"](handleUploadError);
           };
           var callback = function callback(newFile) {
-            fileIndex = _this4.uploadCacheList.findIndex(function (ele) {
-              return ele.raw === file;
+            if (!_this6.isUploadTaskActive(task) || task.started) return;
+            task.started = true;
+            fileIndex = _this6.uploadCacheList.findIndex(function (ele) {
+              return _this6.matchesUploadFile(ele, sourceFile);
             });
             if (fileIndex !== -1) {
-              var list = _this4.uploadCacheList.splice(fileIndex, 1);
-              _this4.uploadList = _this4.uploadList.concat(list);
+              var list = _this6.uploadCacheList.splice(fileIndex, 1);
+              _this6.uploadList = _this6.uploadList.concat(list);
             }
             uploadFile = newFile || file;
-            param.append(_this4.fileName, uploadFile);
-            if (_this4.isCosOss) {
-              uploadToCos();
-            } else if (_this4.isQiniuOss) {
-              uploadToQiniu();
-            } else if (_this4.isAliOss) {
-              uploadToAliOss();
-            } else {
-              uploadToDefault();
+            param.append(_this6.fileName, uploadFile);
+            try {
+              if (_this6.isCosOss) uploadToCos();else if (_this6.isQiniuOss) uploadToQiniu();else if (_this6.isAliOss) uploadToAliOss();else uploadToDefault();
+            } catch (error) {
+              hide(error);
             }
           };
-          if (typeof _this4.uploadBefore === "function") {
-            _this4.uploadBefore(file, callback, hide, _this4.column);
+          if (typeof _this6.uploadBefore === "function") {
+            try {
+              _this6.uploadBefore(file, callback, hide, _this6.column);
+            } catch (error) {
+              hide(error);
+            }
           } else {
             callback();
           }
@@ -24759,11 +30878,13 @@
         } else {
           //处理水印图片
           var canvasDone = function canvasDone() {
-            if (!_this4.validatenull(_this4.canvasOption)) {
-              detailImg(file, _this4.canvasOption).then(function (res) {
+            if (!_this6.isUploadTaskActive(task)) return;
+            if (!_this6.validatenull(_this6.canvasOption)) {
+              detailImg(file, _this6.canvasOption).then(function (res) {
+                if (!_this6.isUploadTaskActive(task)) return;
                 file = res;
                 done();
-              });
+              })["catch"](hide);
             } else {
               done();
             }
@@ -24771,18 +30892,20 @@
           //处理图片剪裁
           var canvasCrop = function canvasCrop() {
             fileToBase64(file, function (res) {
-              var option = Object.assign(_this4.cropperOption, {
+              if (!_this6.isUploadTaskActive(task)) return;
+              var option = _objectSpread$b(_objectSpread$b({}, _this6.cropperOption), {}, {
                 img: res,
                 type: "file",
                 callback: function callback(res) {
+                  if (!_this6.isUploadTaskActive(task)) return;
                   file = res;
                   canvasDone();
                 },
                 cancel: function cancel() {
-                  if (fileState) _this4.uploadList.splice(fileIndex, 1);
+                  _this6.cancelUpload(sourceFile);
                 }
               });
-              _this4.$ImageCropper(option);
+              _this6.$ImageCropper(option);
             });
           };
           if (!this.validatenull(this.cropperOption)) {
@@ -24801,13 +30924,13 @@
         this.handleError("exceed");
       },
       handlePreview: function handlePreview(file) {
-        var _this5 = this;
+        var _this7 = this;
         if (isFileReady(file)) return;
         var callback = function callback() {
-          var index = _this5.fileList.findIndex(function (ele) {
+          var index = _this7.fileList.findIndex(function (ele) {
             return ele.url === file.url;
           });
-          _this5.$ImagePreview(_this5.fileList, index);
+          _this7.$ImagePreview(_this7.fileList, index);
         };
         if (typeof this.uploadPreview === "function") {
           this.uploadPreview(file, this.column, callback);
@@ -24825,33 +30948,33 @@
     }
   });
 
-  var _hoisted_1$x = ["element-loading-text"];
-  var _hoisted_2$u = {
+  var _hoisted_1$y = ["element-loading-text"];
+  var _hoisted_2$v = {
     "class": "el-upload__text"
   };
-  var _hoisted_3$o = ["innerHTML"];
-  var _hoisted_4$n = ["element-loading-text"];
-  var _hoisted_5$l = {
+  var _hoisted_3$p = ["innerHTML"];
+  var _hoisted_4$o = ["element-loading-text"];
+  var _hoisted_5$m = {
     "class": "el-upload-list__item-actions"
   };
-  var _hoisted_6$i = {
+  var _hoisted_6$j = {
     "class": "el-upload-list__item-preview"
   };
-  var _hoisted_7$f = {
+  var _hoisted_7$g = {
     key: 0,
     "class": "el-upload-list__item-delete"
   };
-  var _hoisted_8$d = ["onClick"];
-  var _hoisted_9$b = {
+  var _hoisted_8$e = ["onClick"];
+  var _hoisted_9$c = {
     "class": "el-upload-list__item-info"
   };
-  var _hoisted_10$9 = {
+  var _hoisted_10$a = {
     "class": "el-upload-list__item-name"
   };
-  var _hoisted_11$7 = {
+  var _hoisted_11$8 = {
     "class": "el-upload-list__item-file-name"
   };
-  var _hoisted_12$6 = ["onClick"];
+  var _hoisted_12$7 = ["onClick"];
   var _hoisted_13$6 = {
     "class": "el-upload-list__item-info"
   };
@@ -24861,7 +30984,7 @@
   var _hoisted_15$5 = {
     "class": "el-upload-list__item-file-name"
   };
-  function render$E(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$F(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_icon_plus = vue.resolveComponent("el-icon-plus");
     var _component_el_icon = vue.resolveComponent("el-icon");
     var _component_el_progress = vue.resolveComponent("el-progress");
@@ -24902,7 +31025,7 @@
         return [vue.createElementVNode("div", {
           "class": "el-upload__tip",
           innerHTML: _ctx.tip
-        }, null, 8 /* PROPS */, _hoisted_3$o)];
+        }, null, 8 /* PROPS */, _hoisted_3$p)];
       }),
       file: vue.withCtx(function (_ref) {
         var file = _ref.file;
@@ -24933,7 +31056,7 @@
             return [vue.createVNode(_component_el_icon_document)];
           }),
           _: 1 /* STABLE */
-        }, 8 /* PROPS */, ["class"]))], 64 /* STABLE_FRAGMENT */))], 64 /* STABLE_FRAGMENT */)), vue.createElementVNode("span", _hoisted_5$l, [vue.createElementVNode("span", _hoisted_6$i, [vue.createVNode(_component_el_icon, null, {
+        }, 8 /* PROPS */, ["class"]))], 64 /* STABLE_FRAGMENT */))], 64 /* STABLE_FRAGMENT */)), vue.createElementVNode("span", _hoisted_5$m, [vue.createElementVNode("span", _hoisted_6$j, [vue.createVNode(_component_el_icon, null, {
           "default": vue.withCtx(function () {
             return [vue.createVNode(_component_el_icon_zoom_in, {
               onClick: vue.withModifiers(function ($event) {
@@ -24942,7 +31065,7 @@
             }, null, 8 /* PROPS */, ["onClick"])];
           }),
           _: 2 /* DYNAMIC */
-        }, 1024 /* DYNAMIC_SLOTS */)]), !_ctx.disabled ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_7$f, [vue.createVNode(_component_el_icon, null, {
+        }, 1024 /* DYNAMIC_SLOTS */)]), !_ctx.disabled ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_7$g, [vue.createVNode(_component_el_icon, null, {
           "default": vue.withCtx(function () {
             return [vue.createVNode(_component_el_icon_delete, {
               onClick: vue.withModifiers(function ($event) {
@@ -24969,12 +31092,12 @@
           "class": "el-upload-list__item-thumbnail",
           src: file.url,
           controls: "controls"
-        }, null, 8 /* PROPS */, ["src"])) : vue.createCommentVNode("v-if", true), vue.createElementVNode("div", _hoisted_9$b, [vue.createElementVNode("a", _hoisted_10$9, [vue.createVNode(_component_el_icon, null, {
+        }, null, 8 /* PROPS */, ["src"])) : vue.createCommentVNode("v-if", true), vue.createElementVNode("div", _hoisted_9$c, [vue.createElementVNode("a", _hoisted_10$a, [vue.createVNode(_component_el_icon, null, {
           "default": vue.withCtx(function () {
             return [vue.createVNode(_component_el_icon_document)];
           }),
           _: 1 /* STABLE */
-        }), vue.createElementVNode("span", _hoisted_11$7, vue.toDisplayString(file.name), 1 /* TEXT */)])])], 64 /* STABLE_FRAGMENT */)), !_ctx.disabled ? (vue.openBlock(), vue.createBlock(_component_el_icon, {
+        }), vue.createElementVNode("span", _hoisted_11$8, vue.toDisplayString(file.name), 1 /* TEXT */)])])], 64 /* STABLE_FRAGMENT */)), !_ctx.disabled ? (vue.openBlock(), vue.createBlock(_component_el_icon, {
           key: 2,
           "class": "el-icon--close"
         }, {
@@ -24991,7 +31114,7 @@
           "class": vue.normalizeClass(_ctx.b('progress')),
           percentage: file.percentage,
           "stroke-width": 3
-        }, null, 8 /* PROPS */, ["class", "percentage"])) : vue.createCommentVNode("v-if", true)], 8 /* PROPS */, _hoisted_8$d)) : (vue.openBlock(), vue.createElementBlock("span", {
+        }, null, 8 /* PROPS */, ["class", "percentage"])) : vue.createCommentVNode("v-if", true)], 8 /* PROPS */, _hoisted_8$e)) : (vue.openBlock(), vue.createElementBlock("span", {
           key: 2,
           onClick: vue.withModifiers(function ($event) {
             return _ctx.handlePreview(file);
@@ -25023,7 +31146,7 @@
           "class": vue.normalizeClass(_ctx.b('progress')),
           percentage: file.percentage,
           "stroke-width": 3
-        }, null, 8 /* PROPS */, ["class", "percentage"])) : vue.createCommentVNode("v-if", true)])], 8 /* PROPS */, _hoisted_12$6))], 8 /* PROPS */, _hoisted_4$n)), [[_directive_loading, file.loading, void 0, {
+        }, null, 8 /* PROPS */, ["class", "percentage"])) : vue.createCommentVNode("v-if", true)])], 8 /* PROPS */, _hoisted_12$7))], 8 /* PROPS */, _hoisted_4$o)), [[_directive_loading, file.loading, void 0, {
           lock: true
         }]])];
       }),
@@ -25077,7 +31200,7 @@
             return [vue.createVNode(_component_el_icon_plus)];
           }),
           _: 1 /* STABLE */
-        }, 8 /* PROPS */, ["class"]))], 8 /* PROPS */, _hoisted_1$x)), [[_directive_loading, _ctx.firstFile.loading, void 0, {
+        }, 8 /* PROPS */, ["class"]))], 8 /* PROPS */, _hoisted_1$y)), [[_directive_loading, _ctx.firstFile.loading, void 0, {
           lock: true
         }]]), _ctx.menu ? (vue.openBlock(), vue.createElementBlock("div", {
           key: 2,
@@ -25117,7 +31240,7 @@
             return [vue.createVNode(_component_el_icon_upload)];
           }),
           _: 1 /* STABLE */
-        }), vue.createElementVNode("div", _hoisted_2$u, [vue.createElementVNode("em", null, vue.toDisplayString(_ctx.fileText || _ctx.t("upload.upload")), 1 /* TEXT */)])], 64 /* STABLE_FRAGMENT */)) : (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
+        }), vue.createElementVNode("div", _hoisted_2$v, [vue.createElementVNode("em", null, vue.toDisplayString(_ctx.fileText || _ctx.t("upload.upload")), 1 /* TEXT */)])], 64 /* STABLE_FRAGMENT */)) : (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
           key: 3
         }, [_ctx.$slots.button ? vue.renderSlot(_ctx.$slots, "button", {
           key: 0,
@@ -25139,8 +31262,8 @@
     }, 8 /* PROPS */, ["class", "onClick", "action", "on-remove", "accept", "before-remove", "multiple", "on-preview", "limit", "http-request", "drag", "readonly", "directory", "show-file-list", "list-type", "on-change", "on-exceed", "disabled", "file-list"]);
   }
 
-  script$E.render = render$E;
-  script$E.__file = "packages/element-plus/upload/index.vue";
+  script$F.render = render$F;
+  script$F.__file = "packages/element-plus/upload/index.vue";
 
   function create5star(context, sx, sy, radius, color) {
     context.save();
@@ -25172,7 +31295,7 @@
       context.restore();
     });
   }
-  var script$D = create({
+  var script$E = create({
     name: "sign",
     props: {
       width: {
@@ -25434,9 +31557,9 @@
     }
   });
 
-  var _hoisted_1$w = ["disabled"];
-  var _hoisted_2$t = ["width", "height", "tabindex", "aria-label"];
-  function render$D(_ctx, _cache, $props, $setup, $data, $options) {
+  var _hoisted_1$x = ["disabled"];
+  var _hoisted_2$u = ["width", "height", "tabindex", "aria-label"];
+  function render$E(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("div", {
       "class": vue.normalizeClass([_ctx.b(), {
         'is-disabled': _ctx.isDisabled
@@ -25462,7 +31585,7 @@
       onClick: _cache[0] || (_cache[0] = function () {
         return _ctx.clear && _ctx.clear.apply(_ctx, arguments);
       })
-    }, vue.toDisplayString(_ctx.clearText), 11 /* TEXT, CLASS, PROPS */, _hoisted_1$w)], 2 /* CLASS */)) : vue.createCommentVNode("v-if", true)], 2 /* CLASS */)) : vue.createCommentVNode("v-if", true), vue.createElementVNode("div", {
+    }, vue.toDisplayString(_ctx.clearText), 11 /* TEXT, CLASS, PROPS */, _hoisted_1$x)], 2 /* CLASS */)) : vue.createCommentVNode("v-if", true)], 2 /* CLASS */)) : vue.createCommentVNode("v-if", true), vue.createElementVNode("div", {
       "class": vue.normalizeClass(_ctx.b('surface')),
       style: vue.normalizeStyle(_ctx.surfaceStyle)
     }, [vue.createElementVNode("canvas", {
@@ -25486,7 +31609,7 @@
       onPointercancel: _cache[4] || (_cache[4] = function () {
         return _ctx.onPointerUp && _ctx.onPointerUp.apply(_ctx, arguments);
       })
-    }, null, 46 /* CLASS, STYLE, PROPS, NEED_HYDRATION */, _hoisted_2$t), _ctx.isEmpty ? (vue.openBlock(), vue.createElementBlock("span", {
+    }, null, 46 /* CLASS, STYLE, PROPS, NEED_HYDRATION */, _hoisted_2$u), _ctx.isEmpty ? (vue.openBlock(), vue.createElementBlock("span", {
       key: 0,
       "class": vue.normalizeClass(_ctx.b('placeholder'))
     }, vue.toDisplayString(_ctx.placeholder), 3 /* TEXT, CLASS */)) : vue.createCommentVNode("v-if", true)], 6 /* CLASS, STYLE */), _ctx.$slots.footer ? (vue.openBlock(), vue.createElementBlock("div", {
@@ -25495,10 +31618,10 @@
     }, [vue.renderSlot(_ctx.$slots, "footer")], 2 /* CLASS */)) : vue.createCommentVNode("v-if", true)], 6 /* CLASS, STYLE */);
   }
 
-  script$D.render = render$D;
-  script$D.__file = "packages/element-plus/sign/index.vue";
+  script$E.render = render$E;
+  script$E.__file = "packages/element-plus/sign/index.vue";
 
-  var script$C = create({
+  var script$D = create({
     name: "slider",
     mixins: [props(), event()],
     props: _defineProperty$1({
@@ -25543,7 +31666,7 @@
     methods: {}
   });
 
-  function render$C(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$D(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_slider = vue.resolveComponent("el-slider");
     return vue.openBlock(), vue.createBlock(_component_el_slider, {
       modelValue: _ctx.text,
@@ -25565,10 +31688,10 @@
     }, null, 8 /* PROPS */, ["modelValue", "disabled", "vertical", "height", "step", "min", "max", "range", "show-stops", "show-input", "marks", "format-tooltip", "onClick"]);
   }
 
-  script$C.render = render$C;
-  script$C.__file = "packages/element-plus/slider/index.vue";
+  script$D.render = render$D;
+  script$D.__file = "packages/element-plus/slider/index.vue";
 
-  var script$B = create({
+  var script$C = create({
     name: "tree",
     mixins: [locale],
     directives: {
@@ -25923,10 +32046,10 @@
     }
   });
 
-  var _hoisted_1$v = {
+  var _hoisted_1$w = {
     "class": "el-tree-node__label"
   };
-  function render$B(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$C(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_button = vue.resolveComponent("el-button");
     var _component_el_input = vue.resolveComponent("el-input");
     var _component_el_scrollbar = vue.resolveComponent("el-scrollbar");
@@ -26018,7 +32141,7 @@
             return [vue.renderSlot(_ctx.$slots, "default", {
               node: node,
               data: _ctx.data
-            }), vue.createElementVNode("span", _hoisted_1$v, vue.toDisplayString(node.label), 1 /* TEXT */)];
+            }), vue.createElementVNode("span", _hoisted_1$w, vue.toDisplayString(node.label), 1 /* TEXT */)];
           }),
           key: "1"
         }]), 1064 /* PROPS, NEED_HYDRATION, DYNAMIC_SLOTS */, ["data", "lazy", "load", "draggable", "height", "props", "icon-class", "indent", "highlight-current", "show-checkbox", "accordion", "node-key", "check-strictly", "check-on-click-node", "filter-node-method", "check-on-click-leaf", "expand-on-click-node", "onCheckChange", "onNodeClick", "onNodeExpand", "onNodeDragStart", "onNodeDragEnter", "onNodeDragLeave", "onNodeDragOver", "onNodeDragEnd", "onNodeDrop", "allow-drop", "allow-drag", "onNodeContextmenu", "default-expand-all", "default-expanded-keys"])), [[_directive_loading, _ctx.loading]])];
@@ -26079,10 +32202,10 @@
     }, 8 /* PROPS */, ["title", "modelValue", "append-to-body", "before-close", "width"])], 2 /* CLASS */);
   }
 
-  script$B.render = render$B;
-  script$B.__file = "packages/element-plus/tree/index.vue";
+  script$C.render = render$C;
+  script$C.__file = "packages/element-plus/tree/index.vue";
 
-  var script$A = create({
+  var script$B = create({
     name: 'title',
     mixins: [props(), event()],
     props: {
@@ -26097,7 +32220,7 @@
     methods: {}
   });
 
-  function render$A(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$B(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("div", {
       "class": vue.normalizeClass(_ctx.b())
     }, [vue.createElementVNode("p", {
@@ -26105,10 +32228,10 @@
     }, vue.toDisplayString(_ctx.text), 5 /* TEXT, STYLE */)], 2 /* CLASS */);
   }
 
-  script$A.render = render$A;
-  script$A.__file = "packages/element-plus/title/index.vue";
+  script$B.render = render$B;
+  script$B.__file = "packages/element-plus/title/index.vue";
 
-  var script$z = create({
+  var script$A = create({
     name: "search",
     mixins: [init()],
     props: {
@@ -26215,8 +32338,8 @@
     }
   });
 
-  var _hoisted_1$u = ["onClick"];
-  function render$z(_ctx, _cache, $props, $setup, $data, $options) {
+  var _hoisted_1$v = ["onClick"];
+  function render$A(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_col = vue.resolveComponent("el-col");
     var _component_el_row = vue.resolveComponent("el-row");
     return vue.openBlock(), vue.createBlock(_component_el_row, {
@@ -26251,7 +32374,7 @@
                     return _ctx.handleClick(column, item);
                   },
                   key: _ctx.getKey(item, column.props, _ctx.valueKey)
-                }, vue.toDisplayString(_ctx.getKey(item, column.props, _ctx.labelKey)), 11 /* TEXT, CLASS, PROPS */, _hoisted_1$u);
+                }, vue.toDisplayString(_ctx.getKey(item, column.props, _ctx.labelKey)), 11 /* TEXT, CLASS, PROPS */, _hoisted_1$v);
               }), 128 /* KEYED_FRAGMENT */))], 2 /* CLASS */)];
             }),
             _: 2 /* DYNAMIC */
@@ -26262,13 +32385,13 @@
     }, 8 /* PROPS */, ["class"]);
   }
 
-  script$z.render = render$z;
-  script$z.__file = "packages/element-plus/search/index.vue";
+  script$A.render = render$A;
+  script$A.__file = "packages/element-plus/search/index.vue";
 
-  var script$y = create({
+  var script$z = create({
     name: "tabs",
     components: {
-      iconTemp: script$1c
+      iconTemp: script$1d
     },
     props: {
       option: {
@@ -26307,7 +32430,7 @@
     }
   });
 
-  function render$y(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$z(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_icon_temp = vue.resolveComponent("icon-temp");
     var _component_el_tab_pane = vue.resolveComponent("el-tab-pane");
     var _component_el_tabs = vue.resolveComponent("el-tabs");
@@ -26355,18 +32478,21 @@
     }, 8 /* PROPS */, ["modelValue", "tab-position", "type"])], 2 /* CLASS */);
   }
 
-  script$y.render = render$y;
-  script$y.__file = "packages/element-plus/tabs/index.vue";
+  script$z.render = render$z;
+  script$z.__file = "packages/element-plus/tabs/index.vue";
 
-  function ownKeys$7(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-  function _objectSpread$7(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$7(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$7(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-  var script$x = create({
+  function ownKeys$a(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+  function _objectSpread$a(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$a(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$a(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+  var script$y = create({
     name: "dynamic",
     mixins: [props(), event()],
     data: function data() {
       return {
         reload: Math.random(),
-        hoverList: []
+        hoverList: [],
+        rowKeys: new WeakMap(),
+        deleteRevision: 0,
+        dynamicUnmounted: false
       };
     },
     props: {
@@ -26486,7 +32612,7 @@
         var _callback = function callback(list) {
           list.forEach(function (ele, index) {
             if (ele.children && Array.isArray(ele.children)) _callback(ele.children);else {
-              list[index] = _objectSpread$7(_objectSpread$7({}, ele), {
+              list[index] = _objectSpread$a(_objectSpread$a({}, ele), {
                 hide: _this.validData(ele.hide, !_this.validParams(ele, 'display', true)),
                 disabled: _this.validParams(ele, 'disabled', false),
                 detail: _this.validParams(ele, 'detail', false),
@@ -26510,15 +32636,43 @@
         });
 
         // 返回合并后的选项对象
-        return _objectSpread$7(_objectSpread$7(_objectSpread$7({}, options), {
+        return _objectSpread$a(_objectSpread$a(_objectSpread$a({}, options), {
           column: columnOption
         }), childOptions);
+      }
+    },
+    watch: {
+      boxType: function boxType() {
+        this.deleteRevision++;
+      },
+      children: function children() {
+        this.deleteRevision++;
       }
     },
     mounted: function mounted() {
       this.initData();
     },
+    beforeUnmount: function beforeUnmount() {
+      this.dynamicUnmounted = true;
+      this.deleteRevision++;
+    },
     methods: {
+      getRowKey: function getRowKey(row) {
+        if (!this.rowKeys.has(row)) this.rowKeys.set(row, Symbol('dynamic-row'));
+        return this.rowKeys.get(row);
+      },
+      updateFormRow: function updateFormRow(row, value) {
+        var _this2 = this;
+        if (this.dynamicUnmounted) return;
+        var key = this.getRowKey(row);
+        var index = this.text.findIndex(function (item) {
+          return _this2.getRowKey(item) === key;
+        });
+        if (index < 0) return;
+        // A child Form publishes copies; keep its row identity outside the model.
+        this.rowKeys.set(value, key);
+        this.text[index] = value;
+      },
       validParams: function validParams(column, type, value) {
         function replaceStr(str) {
           // 正则法
@@ -26581,30 +32735,47 @@
         });
       },
       delRow: function delRow(index) {
-        var _this2 = this;
+        var _this3 = this;
+        if (!Number.isInteger(index) || index < 0 || index >= this.text.length) return;
+        var row = this.text[index];
+        var key = this.getRowKey(row);
+        var revision = this.deleteRevision;
+        var settled = false;
         var callback = function callback() {
-          var list = _this2.deepClone(_this2.text);
-          list.splice(index, 1);
-          _this2.text = list;
-          _this2.reload = Math.random();
+          if (settled) return;
+          settled = true;
+          // Allow pending parent updates to replace this local model first.
+          _this3.$nextTick(function () {
+            if (_this3.dynamicUnmounted || revision !== _this3.deleteRevision || _this3.disabled || _this3.readonly) return;
+            var currentIndex = _this3.text.findIndex(function (item) {
+              return _this3.getRowKey(item) === key;
+            });
+            if (currentIndex < 0) return;
+            // Keep surviving row identities for other outstanding confirmations.
+            var list = _this3.text.slice();
+            list.splice(currentIndex, 1);
+            _this3.text = list;
+            _this3.initData();
+            _this3.reload = Math.random();
+          });
         };
         if (typeof this.rowDel === 'function') {
-          this.rowDel(this.text[index], callback);
+          this.rowDel(row, callback);
         } else {
           callback();
         }
       },
       addRow: function addRow() {
-        var _this3 = this;
+        var _this4 = this;
         var callback = function callback() {
           var obj = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
-          var row = _this3.deepClone(_objectSpread$7(_objectSpread$7(_objectSpread$7({}, _this3.valueOption), obj), {
-            $index: _this3.textLen
+          var row = _this4.deepClone(_objectSpread$a(_objectSpread$a(_objectSpread$a({}, _this4.valueOption), obj), {
+            $index: _this4.textLen
           }));
-          if (_this3.isCrud) {
-            _this3.$refs.main.rowCellAdd(row);
-          } else if (_this3.isForm) {
-            _this3.text.push(row);
+          if (_this4.isCrud) {
+            _this4.$refs.main.rowCellAdd(row);
+          } else if (_this4.isForm) {
+            _this4.text.push(row);
           }
         };
         if (typeof this.rowAdd === 'function') {
@@ -26620,11 +32791,11 @@
     if (null == t) throw new TypeError("Cannot destructure " + t);
   }
 
-  var _hoisted_1$t = ["onMouseenter", "onMouseleave"];
-  var _hoisted_2$s = {
+  var _hoisted_1$u = ["onMouseenter", "onMouseleave"];
+  var _hoisted_2$t = {
     key: 1
   };
-  function render$x(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$y(_ctx, _cache, $props, $setup, $data, $options) {
     var _this = this;
     var _component_el_button = vue.resolveComponent("el-button");
     var _component_avue_form = vue.resolveComponent("avue-form");
@@ -26647,7 +32818,7 @@
     }, null, 8 /* PROPS */, ["size", "disabled", "onClick"])) : vue.createCommentVNode("v-if", true)], 2 /* CLASS */), vue.createElementVNode("div", null, [(vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(_ctx.text, function (item, index) {
       return vue.openBlock(), vue.createElementBlock("div", {
         "class": vue.normalizeClass(_ctx.b('row')),
-        key: index,
+        key: _ctx.getRowKey(item),
         onMouseenter: function onMouseenter($event) {
           return _ctx.cellMouseenter({
             $index: index
@@ -26670,7 +32841,7 @@
         icon: "el-icon-delete",
         circle: ""
       }, null, 8 /* PROPS */, ["onClick", "class", "size", "disabled"])) : vue.createCommentVNode("v-if", true), (vue.openBlock(), vue.createBlock(_component_avue_form, vue.mergeProps({
-        key: index,
+        key: _ctx.getRowKey(item),
         ref_for: true,
         ref: "main",
         "table-data": {
@@ -26679,9 +32850,9 @@
         },
         option: _ctx.option
       }, _ctx.$uploadFun(null, _this), {
-        modelValue: _ctx.text[index],
+        "model-value": item,
         "onUpdate:modelValue": function onUpdateModelValue($event) {
-          return _ctx.text[index] = $event;
+          return _ctx.updateFormRow(item, $event);
         }
       }), vue.createSlots({
         index: vue.withCtx(function (_ref) {
@@ -26700,7 +32871,7 @@
             })))];
           })
         };
-      })]), 1040 /* FULL_PROPS, DYNAMIC_SLOTS */, ["table-data", "option", "modelValue", "onUpdate:modelValue"]))], 42 /* CLASS, PROPS, NEED_HYDRATION */, _hoisted_1$t);
+      })]), 1040 /* FULL_PROPS, DYNAMIC_SLOTS */, ["table-data", "option", "model-value", "onUpdate:modelValue"]))], 42 /* CLASS, PROPS, NEED_HYDRATION */, _hoisted_1$u);
     }), 128 /* KEYED_FRAGMENT */))])], 64 /* STABLE_FRAGMENT */)) : _ctx.isCrud ? (vue.openBlock(), vue.createBlock(_component_avue_crud, vue.mergeProps({
       key: 1,
       ref: "main",
@@ -26738,7 +32909,7 @@
           disabled: _ctx.disabled,
           icon: "el-icon-delete",
           circle: ""
-        }, null, 8 /* PROPS */, ["onClick", "size", "disabled"])) : (vue.openBlock(), vue.createElementBlock("div", _hoisted_2$s, vue.toDisplayString(scope.row.$index + 1), 1 /* TEXT */))];
+        }, null, 8 /* PROPS */, ["onClick", "size", "disabled"])) : (vue.openBlock(), vue.createElementBlock("div", _hoisted_2$t, vue.toDisplayString(scope.row.$index + 1), 1 /* TEXT */))];
       }),
       _: 2 /* DYNAMIC */
     }, [vue.renderList(_ctx.columnSlot, function (item) {
@@ -26753,8 +32924,8 @@
     })]), 1040 /* FULL_PROPS, DYNAMIC_SLOTS */, ["option", "disabled", "onCellMouseEnter", "onCellMouseLeave", "onSelectionChange", "onSortableChange", "data"])) : vue.createCommentVNode("v-if", true)], 2 /* CLASS */);
   }
 
-  script$x.render = render$x;
-  script$x.__file = "packages/element-plus/dynamic/index.vue";
+  script$y.render = render$y;
+  script$y.__file = "packages/element-plus/dynamic/index.vue";
 
   var RecordVideo = /*#__PURE__*/function () {
     function RecordVideo(videoObj) {
@@ -26916,7 +33087,7 @@
     }]);
   }();
 
-  var script$w = create({
+  var script$x = create({
     name: 'video',
     emits: ['data-change', 'photo-change', 'video-error', 'ready', 'record-start', 'record-stop', 'status-change'],
     props: {
@@ -27128,9 +33299,9 @@
     }
   });
 
-  var _hoisted_1$s = ["autoplay", "muted"];
-  var _hoisted_2$r = ["src"];
-  function render$w(_ctx, _cache, $props, $setup, $data, $options) {
+  var _hoisted_1$t = ["autoplay", "muted"];
+  var _hoisted_2$s = ["src"];
+  function render$x(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_button = vue.resolveComponent("el-button");
     return vue.openBlock(), vue.createElementBlock("div", {
       "class": vue.normalizeClass(_ctx.b({
@@ -27151,13 +33322,13 @@
       onError: _cache[0] || (_cache[0] = function () {
         return _ctx.handleVideoError && _ctx.handleVideoError.apply(_ctx, arguments);
       })
-    }, null, 42 /* CLASS, PROPS, NEED_HYDRATION */, _hoisted_1$s), _ctx.background ? (vue.openBlock(), vue.createElementBlock("img", {
+    }, null, 42 /* CLASS, PROPS, NEED_HYDRATION */, _hoisted_1$t), _ctx.background ? (vue.openBlock(), vue.createElementBlock("img", {
       key: 1,
       "class": vue.normalizeClass(_ctx.b('guide')),
       src: _ctx.background,
       alt: "",
       "aria-hidden": "true"
-    }, null, 10 /* CLASS, PROPS */, _hoisted_2$r)) : vue.createCommentVNode("v-if", true), _ctx.showStatus && !_ctx.isReady ? (vue.openBlock(), vue.createElementBlock("div", {
+    }, null, 10 /* CLASS, PROPS */, _hoisted_2$s)) : vue.createCommentVNode("v-if", true), _ctx.showStatus && !_ctx.isReady ? (vue.openBlock(), vue.createElementBlock("div", {
       key: 2,
       "class": vue.normalizeClass(_ctx.b('status')),
       role: "status"
@@ -27181,12 +33352,12 @@
     })], 6 /* CLASS, STYLE */);
   }
 
-  script$w.render = render$w;
-  script$w.__file = "packages/element-plus/video/index.vue";
+  script$x.render = render$x;
+  script$x.__file = "packages/element-plus/video/index.vue";
 
-  function ownKeys$6(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-  function _objectSpread$6(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$6(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$6(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-  var script$v = create({
+  function ownKeys$9(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+  function _objectSpread$9(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$9(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$9(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+  var script$w = create({
     name: 'login',
     mixins: [locale],
     emits: ['update:modelValue', 'send', 'refresh', 'submit', 'invalid'],
@@ -27254,7 +33425,7 @@
       modelValue: {
         handler: function handler(value) {
           var _this = this;
-          var nextForm = _objectSpread$6({
+          var nextForm = _objectSpread$9({
             username: '',
             password: '',
             code: ''
@@ -27274,7 +33445,7 @@
       },
       form: {
         handler: function handler(value) {
-          if (!this.syncing) this.$emit('update:modelValue', _objectSpread$6({}, value));
+          if (!this.syncing) this.$emit('update:modelValue', _objectSpread$9({}, value));
         },
         deep: true
       }
@@ -27285,22 +33456,43 @@
         check: null,
         form: {},
         sending: false,
-        syncing: false
+        syncing: false,
+        sendRequestId: 0,
+        sendTimer: null,
+        sendUnmounted: false
       };
     },
     beforeUnmount: function beforeUnmount() {
+      this.sendUnmounted = true;
+      this.cancelSend();
       this.clearTimer();
     },
     methods: {
       onSend: function onSend() {
-        var _this2 = this;
-        if (this.sendDisabled || this.disabled || this.loading) return;
+        var _this$$,
+          _this$$2,
+          _this2 = this;
+        if (this.sendUnmounted || this.sendDisabled || this.disabled || this.loading) return;
+        var listeners = ((_this$$ = this.$) === null || _this$$ === void 0 ? void 0 : _this$$.vnode.props) || {};
+        var listener = listeners.onSend || !((_this$$2 = this.$) !== null && _this$$2 !== void 0 && (_this$$2 = _this$$2.emitted) !== null && _this$$2 !== void 0 && _this$$2.onSend) && listeners.onSendOnce;
+        if (!listener || Array.isArray(listener) && !listener.length) return;
+        var requestId = ++this.sendRequestId;
         this.sending = true;
         var completed = false;
-        var done = function done() {
-          if (completed) return;
+        var finish = function finish() {
+          if (completed || _this2.sendUnmounted || requestId !== _this2.sendRequestId) return false;
           completed = true;
+          if (_this2.sendTimer !== null) clearTimeout(_this2.sendTimer);
+          _this2.sendTimer = null;
           _this2.sending = false;
+          return true;
+        };
+        var fail = function fail() {
+          finish();
+        };
+        var done = function done() {
+          var success = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : true;
+          if (!finish() || success === false) return;
           _this2.clearTimer();
           _this2.nowtime = _this2.time;
           _this2.check = setInterval(function () {
@@ -27308,10 +33500,16 @@
             if (_this2.nowtime <= 0) _this2.clearTimer();
           }, 1000);
         };
-        this.$emit('send', done, _objectSpread$6({}, this.form));
-        this.$nextTick(function () {
-          if (!completed) _this2.sending = false;
-        });
+        var configuredTimeout = Number(this.option.sendTimeout);
+        var timeout = Number.isFinite(configuredTimeout) && configuredTimeout > 0 ? configuredTimeout : 30000;
+        this.sendTimer = setTimeout(fail, timeout);
+        this.$emit('send', done, _objectSpread$9({}, this.form), fail);
+      },
+      cancelSend: function cancelSend() {
+        this.sendRequestId++;
+        if (this.sendTimer !== null) clearTimeout(this.sendTimer);
+        this.sendTimer = null;
+        this.sending = false;
       },
       onRefresh: function onRefresh() {
         if (!this.disabled && !this.loading) this.$emit('refresh');
@@ -27342,9 +33540,9 @@
     }
   });
 
-  var _hoisted_1$r = ["disabled"];
-  var _hoisted_2$q = ["src"];
-  function render$v(_ctx, _cache, $props, $setup, $data, $options) {
+  var _hoisted_1$s = ["disabled"];
+  var _hoisted_2$r = ["src"];
+  function render$w(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_input = vue.resolveComponent("el-input");
     var _component_el_tooltip = vue.resolveComponent("el-tooltip");
     var _component_el_form_item = vue.resolveComponent("el-form-item");
@@ -27470,7 +33668,7 @@
                     }, [vue.createElementVNode("img", {
                       src: _ctx.codesrc,
                       alt: "验证码"
-                    }, null, 8 /* PROPS */, _hoisted_2$q)], 10 /* CLASS, PROPS */, _hoisted_1$r)) : vue.createCommentVNode("v-if", true)];
+                    }, null, 8 /* PROPS */, _hoisted_2$r)], 10 /* CLASS, PROPS */, _hoisted_1$s)) : vue.createCommentVNode("v-if", true)];
                   }),
                   _: 1 /* STABLE */
                 }, 8 /* PROPS */, ["modelValue", "prefix-icon", "placeholder", "autocomplete", "disabled"])];
@@ -27506,10 +33704,10 @@
     }, 8 /* PROPS */, ["model", "size", "label-width", "onKeyup"])], 6 /* CLASS, STYLE */);
   }
 
-  script$v.render = render$v;
-  script$v.__file = "packages/element-plus/login/index.vue";
+  script$w.render = render$w;
+  script$w.__file = "packages/element-plus/login/index.vue";
 
-  var script$u = create({
+  var script$v = create({
     name: 'array',
     mixins: [props(), event()],
     data: function data() {
@@ -27568,7 +33766,7 @@
     }
   });
 
-  function render$u(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$v(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_button = vue.resolveComponent("el-button");
     var _component_el_link = vue.resolveComponent("el-link");
     var _component_el_input = vue.resolveComponent("el-input");
@@ -27658,10 +33856,10 @@
     }), 128 /* KEYED_FRAGMENT */))], 2 /* CLASS */);
   }
 
-  script$u.render = render$u;
-  script$u.__file = "packages/element-plus/array/index.vue";
+  script$v.render = render$v;
+  script$v.__file = "packages/element-plus/array/index.vue";
 
-  var script$t = create({
+  var script$u = create({
     name: "text-ellipsis",
     props: {
       text: String,
@@ -27737,7 +33935,7 @@
     }
   });
 
-  function render$t(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$u(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_tooltip = vue.resolveComponent("el-tooltip");
     return vue.openBlock(), vue.createElementBlock("div", {
       "class": vue.normalizeClass(_ctx.b()),
@@ -27767,8 +33965,8 @@
     })], 6 /* CLASS, STYLE */);
   }
 
-  script$t.render = render$t;
-  script$t.__file = "packages/element-plus/text-ellipsis/index.vue";
+  script$u.render = render$u;
+  script$u.__file = "packages/element-plus/text-ellipsis/index.vue";
 
   //---------------------------------------------------------------------
   //
@@ -30038,7 +36236,7 @@
       return entities[character];
     });
   }
-  var script$s = create({
+  var script$t = create({
     name: 'qrcode',
     emits: ['refresh', 'error', 'icon-error'],
     props: {
@@ -30280,11 +36478,11 @@
     }
   });
 
-  var _hoisted_1$q = ["innerHTML"];
-  var _hoisted_2$p = {
+  var _hoisted_1$r = ["innerHTML"];
+  var _hoisted_2$q = {
     key: 2
   };
-  function render$s(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$t(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("div", {
       "class": vue.normalizeClass([_ctx.b(), _defineProperty$1({}, _ctx.b('bordered'), _ctx.bordered)]),
       style: vue.normalizeStyle(_ctx.styleName),
@@ -30298,7 +36496,7 @@
       key: 1,
       "class": vue.normalizeClass(_ctx.b('svg')),
       innerHTML: _ctx.svgContent
-    }, null, 10 /* CLASS, PROPS */, _hoisted_1$q)) : vue.createCommentVNode("v-if", true), _ctx.errorMessage ? (vue.openBlock(), vue.createElementBlock("div", {
+    }, null, 10 /* CLASS, PROPS */, _hoisted_1$r)) : vue.createCommentVNode("v-if", true), _ctx.errorMessage ? (vue.openBlock(), vue.createElementBlock("div", {
       key: 2,
       "class": vue.normalizeClass([_ctx.b('status'), _ctx.b('status-error')])
     }, vue.toDisplayString(_ctx.errorMessage), 3 /* TEXT, CLASS */)) : _ctx.status !== 'active' ? (vue.openBlock(), vue.createElementBlock("div", {
@@ -30315,18 +36513,18 @@
       onClick: _cache[0] || (_cache[0] = function () {
         return _ctx.refresh && _ctx.refresh.apply(_ctx, arguments);
       })
-    }, " 点击刷新 ", 2 /* CLASS */)], 64 /* STABLE_FRAGMENT */)) : (vue.openBlock(), vue.createElementBlock("span", _hoisted_2$p, "已扫描"))], 2 /* CLASS */)) : vue.createCommentVNode("v-if", true)], 6 /* CLASS, STYLE */);
+    }, " 点击刷新 ", 2 /* CLASS */)], 64 /* STABLE_FRAGMENT */)) : (vue.openBlock(), vue.createElementBlock("span", _hoisted_2$q, "已扫描"))], 2 /* CLASS */)) : vue.createCommentVNode("v-if", true)], 6 /* CLASS, STYLE */);
   }
 
-  script$s.render = render$s;
-  script$s.__file = "packages/element-plus/qrcode/index.vue";
+  script$t.render = render$t;
+  script$t.__file = "packages/element-plus/qrcode/index.vue";
 
-  function ownKeys$5(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-  function _objectSpread$5(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$5(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$5(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+  function ownKeys$8(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+  function _objectSpread$8(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$8(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$8(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
   var toCssSize = function toCssSize(value) {
     return typeof value === 'number' ? "".concat(value, "px") : value;
   };
-  var script$r = create({
+  var script$s = create({
     name: 'iframe',
     emits: ['before-load', 'load', 'ready', 'error', 'timeout', 'reload', 'message'],
     props: {
@@ -30429,7 +36627,7 @@
           if (_this.unmounted || !_this.loading) return;
           _this.loading = false;
           _this.isTimedOut = true;
-          _this.$emit('timeout', _objectSpread$5(_objectSpread$5({}, _this.getPayload()), {}, {
+          _this.$emit('timeout', _objectSpread$8(_objectSpread$8({}, _this.getPayload()), {}, {
             timeout: _this.timeout
           }));
         }, this.timeout);
@@ -30454,7 +36652,7 @@
         this.loading = false;
         this.isTimedOut = false;
         this.loadError = event;
-        this.$emit('error', _objectSpread$5(_objectSpread$5({}, this.getPayload()), {}, {
+        this.$emit('error', _objectSpread$8(_objectSpread$8({}, this.getPayload()), {}, {
           error: event
         }));
       },
@@ -30509,8 +36707,8 @@
     }
   });
 
-  var _hoisted_1$p = ["src", "name", "title"];
-  function render$r(_ctx, _cache, $props, $setup, $data, $options) {
+  var _hoisted_1$q = ["src", "name", "title"];
+  function render$s(_ctx, _cache, $props, $setup, $data, $options) {
     return vue.openBlock(), vue.createElementBlock("div", {
       "class": vue.normalizeClass(_ctx.b()),
       style: vue.normalizeStyle(_ctx.styleName)
@@ -30527,7 +36725,7 @@
       onError: _cache[1] || (_cache[1] = function () {
         return _ctx.handleError && _ctx.handleError.apply(_ctx, arguments);
       })
-    }, null, 42 /* CLASS, PROPS, NEED_HYDRATION */, _hoisted_1$p)) : vue.createCommentVNode("v-if", true), !_ctx.hasSrc ? (vue.openBlock(), vue.createElementBlock("div", {
+    }, null, 42 /* CLASS, PROPS, NEED_HYDRATION */, _hoisted_1$q)) : vue.createCommentVNode("v-if", true), !_ctx.hasSrc ? (vue.openBlock(), vue.createElementBlock("div", {
       key: 1,
       "class": vue.normalizeClass(_ctx.b('state'))
     }, [vue.renderSlot(_ctx.$slots, "empty", {}, function () {
@@ -30555,8 +36753,8 @@
     }, null, 2 /* CLASS */), vue.createElementVNode("span", null, vue.toDisplayString(_ctx.loadingText), 1 /* TEXT */)], 2 /* CLASS */)) : vue.createCommentVNode("v-if", true)], 6 /* CLASS, STYLE */);
   }
 
-  script$r.render = render$r;
-  script$r.__file = "packages/element-plus/iframe/index.vue";
+  script$s.render = render$s;
+  script$s.__file = "packages/element-plus/iframe/index.vue";
 
   var OPERATOR_MAP = {
     text: [{
@@ -30670,7 +36868,7 @@
     }]
   };
   var EMPTY_VALUE_OPERATORS = ["isEmpty", "isNotEmpty"];
-  var script$q = create({
+  var script$r = create({
     name: "filter-builder",
     props: {
       modelValue: {
@@ -30840,7 +37038,7 @@
     }
   });
 
-  function render$q(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$r(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_radio_button = vue.resolveComponent("el-radio-button");
     var _component_el_radio_group = vue.resolveComponent("el-radio-group");
     var _component_el_button = vue.resolveComponent("el-button");
@@ -31113,8 +37311,8 @@
     }, 8 /* PROPS */, ["description"]))], 2 /* CLASS */);
   }
 
-  script$q.render = render$q;
-  script$q.__file = "packages/element-plus/filter-builder/index.vue";
+  script$r.render = render$r;
+  script$r.__file = "packages/element-plus/filter-builder/index.vue";
 
   function _objectWithoutPropertiesLoose(r, e) {
     if (null == r) return {};
@@ -31140,14 +37338,14 @@
 
   var _excluded$1 = ["_objectUrl"],
     _excluded2 = ["children"];
-  function ownKeys$4(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-  function _objectSpread$4(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$4(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$4(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+  function ownKeys$7(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+  function _objectSpread$7(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$7(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$7(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
   var ROOT_FOLDER_ID = "__avue_root__";
   var IMAGE_EXTENSIONS = ["bmp", "gif", "jpeg", "jpg", "png", "svg", "webp"];
   var VIDEO_EXTENSIONS = ["m4v", "mov", "mp4", "ogv", "webm"];
   var AUDIO_EXTENSIONS = ["aac", "flac", "m4a", "mp3", "oga", "ogg", "wav"];
   var TEXT_EXTENSIONS = ["csv", "css", "html", "htm", "js", "json", "log", "md", "sql", "text", "ts", "txt", "xml", "yaml", "yml"];
-  var script$p = create({
+  var script$q = create({
     name: "file-manager",
     props: {
       modelValue: {
@@ -31230,7 +37428,9 @@
         textError: "",
         textLoading: false,
         requestSeed: 0,
-        requestController: null
+        requestController: null,
+        fileManagerUnmounted: false,
+        uploadTasks: []
       };
     },
     computed: {
@@ -31247,7 +37447,7 @@
         var nodes = {};
         var root = [];
         this.localFolders.forEach(function (folder) {
-          nodes[folder.id] = _objectSpread$4(_objectSpread$4({}, folder), {}, {
+          nodes[folder.id] = _objectSpread$7(_objectSpread$7({}, folder), {}, {
             children: []
           });
         });
@@ -31337,7 +37537,11 @@
     },
     beforeUnmount: function beforeUnmount() {
       var _this5 = this;
+      this.fileManagerUnmounted = true;
       this.abortTextRequest();
+      this.uploadTasks.slice().forEach(function (task) {
+        return _this5.cancelFileUpload(task.id);
+      });
       this.localFiles.forEach(function (file) {
         return _this5.revokeObjectUrl(file);
       });
@@ -31357,7 +37561,7 @@
           var previous = previousFiles.find(function (item) {
             return item.id === id && item.url === value.url;
           });
-          return _objectSpread$4(_objectSpread$4({}, value), {}, {
+          return _objectSpread$7(_objectSpread$7({}, value), {}, {
             id: id,
             name: value.name || _this6.getFileName(value.url) || "未命名文件",
             url: value.url || value.downloadUrl || "",
@@ -31375,7 +37579,7 @@
           (Array.isArray(items) ? items : []).forEach(function (folder) {
             var value = folder || {};
             var id = value.id || _this7.createLocalId("folder");
-            result.push(_objectSpread$4(_objectSpread$4({}, value), {}, {
+            result.push(_objectSpread$7(_objectSpread$7({}, value), {}, {
               id: id,
               name: value.name || "未命名文件夹",
               parentId: value.parentId || parentId || ""
@@ -31393,6 +37597,7 @@
           if (!nextFiles.some(function (next) {
             return next.id === file.id && next.url === file.url;
           })) {
+            _this8.cancelFileUpload(file.id);
             _this8.revokeObjectUrl(file);
           }
         });
@@ -31402,7 +37607,7 @@
       toExternalFile: function toExternalFile(file) {
         file._objectUrl;
           var value = _objectWithoutProperties(file, _excluded$1);
-        return _objectSpread$4({}, value);
+        return _objectSpread$7({}, value);
       },
       emitFiles: function emitFiles() {
         var _this9 = this;
@@ -31416,7 +37621,7 @@
         var folders = this.localFolders.map(function (_ref) {
           _ref.children;
             var folder = _objectWithoutProperties(_ref, _excluded2);
-          return _objectSpread$4({}, folder);
+          return _objectSpread$7({}, folder);
         });
         this.$emit("update:folders", folders);
       },
@@ -31481,17 +37686,23 @@
                 _i = 0, _files = files;
               case 3:
                 if (!(_i < _files.length)) {
-                  _context.next = 10;
+                  _context.next = 12;
                   break;
                 }
                 file = _files[_i];
-                _context.next = 7;
-                return _this11.addFile(file);
+                if (!_this11.fileManagerUnmounted) {
+                  _context.next = 7;
+                  break;
+                }
+                return _context.abrupt("break", 12);
               case 7:
+                _context.next = 9;
+                return _this11.addFile(file);
+              case 9:
                 _i++;
                 _context.next = 3;
                 break;
-              case 10:
+              case 12:
               case "end":
                 return _context.stop();
             }
@@ -31501,18 +37712,24 @@
       addFile: function addFile(rawFile) {
         var _this12 = this;
         return _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime.mark(function _callee2() {
-          var error, objectUrl, entry, result, data, target, _target;
+          var error, objectUrl, entry, task, isCurrent, result, data, target, _target;
           return _regeneratorRuntime.wrap(function _callee2$(_context2) {
             while (1) switch (_context2.prev = _context2.next) {
               case 0:
+                if (!_this12.fileManagerUnmounted) {
+                  _context2.next = 2;
+                  break;
+                }
+                return _context2.abrupt("return");
+              case 2:
                 if (!(_this12.maxSize > 0 && rawFile.size > _this12.maxSize * 1024 * 1024)) {
-                  _context2.next = 4;
+                  _context2.next = 6;
                   break;
                 }
                 error = new Error("".concat(rawFile.name, " \u8D85\u8FC7 ").concat(_this12.maxSize, "MB \u9650\u5236"));
                 _this12.$emit("error", error, rawFile);
                 return _context2.abrupt("return");
-              case 4:
+              case 6:
                 objectUrl = typeof URL !== "undefined" && URL.createObjectURL ? URL.createObjectURL(rawFile) : "";
                 entry = {
                   id: _this12.createLocalId("file"),
@@ -31528,20 +37745,45 @@
                 _this12.selectedFileId = entry.id;
                 _this12.emitFiles();
                 _this12.$emit("upload", rawFile, _this12.toExternalFile(entry));
-                if (!(typeof _this12.uploadRequest !== "function")) {
-                  _context2.next = 12;
+                if (!(typeof _this12.uploadRequest !== "function" || _this12.fileManagerUnmounted || !_this12.localFiles.some(function (file) {
+                  return file.id === entry.id;
+                }))) {
+                  _context2.next = 14;
                   break;
                 }
                 return _context2.abrupt("return");
-              case 12:
-                _context2.prev = 12;
-                _context2.next = 15;
-                return _this12.uploadRequest(rawFile, {
+              case 14:
+                task = {
+                  id: entry.id,
+                  active: true,
+                  request: null,
+                  aborted: false
+                };
+                _this12.uploadTasks.push(task);
+                isCurrent = function isCurrent() {
+                  return !_this12.fileManagerUnmounted && task.active && _this12.localFiles.some(function (file) {
+                    return file.id === entry.id;
+                  });
+                };
+                _context2.prev = 17;
+                task.request = _this12.uploadRequest(rawFile, {
                   folderId: _this12.activeFolderId,
                   file: _this12.toExternalFile(entry)
                 });
-              case 15:
+                if (!isCurrent()) _this12.abortFileUploadRequest(task);
+                _context2.next = 22;
+                return task.request;
+              case 22:
                 result = _context2.sent;
+                _context2.next = 25;
+                return _this12.$nextTick();
+              case 25:
+                if (isCurrent()) {
+                  _context2.next = 27;
+                  break;
+                }
+                return _context2.abrupt("return");
+              case 27:
                 data = typeof result === "string" ? {
                   url: result
                 } : result || {};
@@ -31549,37 +37791,80 @@
                   return file.id === entry.id;
                 });
                 if (target) {
-                  _context2.next = 20;
+                  _context2.next = 31;
                   break;
                 }
                 return _context2.abrupt("return");
-              case 20:
+              case 31:
                 if (data.url && data.url !== target.url) _this12.revokeObjectUrl(target);
                 Object.assign(target, data, {
                   status: data.status || "success",
                   _objectUrl: data.url ? "" : target._objectUrl
                 });
                 _this12.emitFiles();
-                _context2.next = 30;
+                _context2.next = 45;
                 break;
-              case 25:
-                _context2.prev = 25;
-                _context2.t0 = _context2["catch"](12);
+              case 36:
+                _context2.prev = 36;
+                _context2.t0 = _context2["catch"](17);
+                _context2.next = 40;
+                return _this12.$nextTick();
+              case 40:
+                if (isCurrent()) {
+                  _context2.next = 42;
+                  break;
+                }
+                return _context2.abrupt("return");
+              case 42:
                 _target = _this12.localFiles.find(function (file) {
                   return file.id === entry.id;
                 });
                 if (_target) {
                   _target.status = "error";
-                  _target.errorMessage = _context2.t0.message || "上传失败";
+                  _target.errorMessage = _context2.t0 && _context2.t0.message || "上传失败";
                   _this12.emitFiles();
                 }
                 _this12.$emit("error", _context2.t0, rawFile);
-              case 30:
+              case 45:
+                _context2.prev = 45;
+                task.active = false;
+                _this12.uploadTasks = _this12.uploadTasks.filter(function (item) {
+                  return item.id !== task.id;
+                });
+                return _context2.finish(45);
+              case 49:
               case "end":
                 return _context2.stop();
             }
-          }, _callee2, null, [[12, 25]]);
+          }, _callee2, null, [[17, 36, 45, 49]]);
         }))();
+      },
+      abortFileUploadRequest: function abortFileUploadRequest(task) {
+        if (task.aborted || !task.request) return;
+        var request = task.request;
+        var abort = typeof request.abort === "function" ? function () {
+          return request.abort();
+        } : typeof request.cancel === "function" ? function () {
+          return request.cancel();
+        } : null;
+        if (!abort) return;
+        task.aborted = true;
+        try {
+          abort();
+        } catch (_error) {
+          // The task stays invalid even if its transport cannot be canceled.
+        }
+      },
+      cancelFileUpload: function cancelFileUpload(id) {
+        var _this13 = this;
+        this.uploadTasks.slice().forEach(function (task) {
+          if (task.id !== id) return;
+          task.active = false;
+          _this13.abortFileUploadRequest(task);
+        });
+        this.uploadTasks = this.uploadTasks.filter(function (task) {
+          return task.id !== id;
+        });
       },
       revokeObjectUrl: function revokeObjectUrl(file) {
         if (file && file._objectUrl && typeof URL !== "undefined" && URL.revokeObjectURL) {
@@ -31610,6 +37895,7 @@
       removeSelectedFile: function removeSelectedFile() {
         if (!this.selectedFile || this.isDisabled) return;
         var file = this.selectedFile;
+        this.cancelFileUpload(file.id);
         this.localFiles = this.localFiles.filter(function (item) {
           return item.id !== file.id;
         });
@@ -31646,18 +37932,18 @@
         this.folderDialogVisible = true;
       },
       saveFolder: function saveFolder() {
-        var _this13 = this;
+        var _this14 = this;
         var name = this.folderName.trim();
         if (!name) {
           this.folderDialogError = "请输入文件夹名称";
           return;
         }
         var target = this.localFolders.find(function (folder) {
-          return folder.id === _this13.folderTargetId;
+          return folder.id === _this14.folderTargetId;
         });
         var parentId = this.folderDialogMode === "rename" ? target && target.parentId || "" : this.folderTargetId === ROOT_FOLDER_ID ? "" : this.folderTargetId;
         var duplicated = this.localFolders.some(function (folder) {
-          return folder.id !== _this13.folderTargetId && folder.parentId === parentId && folder.name === name;
+          return folder.id !== _this14.folderTargetId && folder.parentId === parentId && folder.name === name;
         });
         if (duplicated) {
           this.folderDialogError = "同一层级下已存在同名文件夹";
@@ -31668,7 +37954,7 @@
           target.name = name;
           this.folderDialogVisible = false;
           this.emitFolders();
-          this.$emit("folder-rename", _objectSpread$4({}, target));
+          this.$emit("folder-rename", _objectSpread$7({}, target));
           return;
         }
         var folder = {
@@ -31679,7 +37965,7 @@
         this.localFolders.push(folder);
         this.folderDialogVisible = false;
         this.emitFolders();
-        this.$emit("folder-create", _objectSpread$4({}, folder));
+        this.$emit("folder-create", _objectSpread$7({}, folder));
         this.selectFolder(folder.id);
       },
       openRemoveFolder: function openRemoveFolder(folder) {
@@ -31697,7 +37983,7 @@
         this.folderDeleteDialogVisible = false;
         this.folderToDelete = null;
         this.emitFolders();
-        this.$emit("folder-remove", _objectSpread$4({}, folder));
+        this.$emit("folder-remove", _objectSpread$7({}, folder));
         if (this.activeFolderId === folder.id) this.selectFolder(nextFolderId);
       },
       openRenameDialog: function openRenameDialog() {
@@ -31707,14 +37993,14 @@
         this.renameDialogVisible = true;
       },
       renameFile: function renameFile() {
-        var _this14 = this;
+        var _this15 = this;
         var name = this.renameValue.trim();
         if (!name) {
           this.renameDialogError = "请输入文件名称";
           return;
         }
         var duplicated = this.localFiles.some(function (file) {
-          return file.id !== _this14.selectedFile.id && file.folderId === _this14.selectedFile.folderId && file.name === name;
+          return file.id !== _this15.selectedFile.id && file.folderId === _this15.selectedFile.folderId && file.name === name;
         });
         if (duplicated) {
           this.renameDialogError = "当前文件夹已存在同名文件";
@@ -31766,94 +38052,116 @@
         return "".concat((value / 1024 / 1024 / 1024).toFixed(1), " GB");
       },
       abortTextRequest: function abortTextRequest() {
+        this.requestSeed += 1;
         if (this.requestController) {
           this.requestController.abort();
           this.requestController = null;
         }
       },
       loadTextContent: function loadTextContent(file) {
-        var _this15 = this;
+        var _this16 = this;
         return _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime.mark(function _callee3() {
           var requestId, controller, response, content;
           return _regeneratorRuntime.wrap(function _callee3$(_context3) {
             while (1) switch (_context3.prev = _context3.next) {
               case 0:
-                _this15.abortTextRequest();
-                _this15.textContent = "";
-                _this15.textError = "";
-                _this15.textLoading = false;
-                if (!(!file || _this15.getFileKind(file) !== "text")) {
-                  _context3.next = 6;
+                if (!_this16.fileManagerUnmounted) {
+                  _context3.next = 2;
                   break;
                 }
                 return _context3.abrupt("return");
-              case 6:
+              case 2:
+                _this16.abortTextRequest();
+                _this16.textContent = "";
+                _this16.textError = "";
+                _this16.textLoading = false;
+                if (!(!file || _this16.getFileKind(file) !== "text")) {
+                  _context3.next = 8;
+                  break;
+                }
+                return _context3.abrupt("return");
+              case 8:
                 if (!(file.content !== undefined && file.content !== null)) {
-                  _context3.next = 9;
-                  break;
-                }
-                _this15.textContent = String(file.content);
-                return _context3.abrupt("return");
-              case 9:
-                if (!(!file.url || typeof fetch !== "function")) {
                   _context3.next = 11;
                   break;
                 }
+                _this16.textContent = String(file.content);
                 return _context3.abrupt("return");
               case 11:
-                requestId = ++_this15.requestSeed;
+                if (!(!file.url || typeof fetch !== "function")) {
+                  _context3.next = 13;
+                  break;
+                }
+                return _context3.abrupt("return");
+              case 13:
+                requestId = _this16.requestSeed;
                 controller = new AbortController();
-                _this15.requestController = controller;
-                _this15.textLoading = true;
-                _context3.prev = 15;
-                _context3.next = 18;
+                _this16.requestController = controller;
+                _this16.textLoading = true;
+                _context3.prev = 17;
+                _context3.next = 20;
                 return fetch(file.url, {
                   signal: controller.signal
                 });
-              case 18:
+              case 20:
                 response = _context3.sent;
+                _context3.next = 23;
+                return _this16.$nextTick();
+              case 23:
+                if (!(_this16.fileManagerUnmounted || requestId !== _this16.requestSeed)) {
+                  _context3.next = 25;
+                  break;
+                }
+                return _context3.abrupt("return");
+              case 25:
                 if (response.ok) {
-                  _context3.next = 21;
+                  _context3.next = 27;
                   break;
                 }
                 throw new Error("\u8BF7\u6C42\u5931\u8D25\uFF08".concat(response.status, "\uFF09"));
-              case 21:
-                _context3.next = 23;
+              case 27:
+                _context3.next = 29;
                 return response.text();
-              case 23:
-                content = _context3.sent;
-                if (!(requestId !== _this15.requestSeed)) {
-                  _context3.next = 26;
-                  break;
-                }
-                return _context3.abrupt("return");
-              case 26:
-                _this15.textContent = content;
-                _context3.next = 35;
-                break;
               case 29:
-                _context3.prev = 29;
-                _context3.t0 = _context3["catch"](15);
-                if (!(_context3.t0.name === "AbortError" || requestId !== _this15.requestSeed)) {
-                  _context3.next = 33;
+                content = _context3.sent;
+                _context3.next = 32;
+                return _this16.$nextTick();
+              case 32:
+                if (!(_this16.fileManagerUnmounted || requestId !== _this16.requestSeed)) {
+                  _context3.next = 34;
                   break;
                 }
                 return _context3.abrupt("return");
-              case 33:
-                _this15.textError = _context3.t0.message || "无法读取文件内容";
-                _this15.$emit("error", _context3.t0, file);
-              case 35:
-                _context3.prev = 35;
-                if (requestId === _this15.requestSeed) {
-                  _this15.textLoading = false;
-                  _this15.requestController = null;
+              case 34:
+                _this16.textContent = content;
+                _context3.next = 45;
+                break;
+              case 37:
+                _context3.prev = 37;
+                _context3.t0 = _context3["catch"](17);
+                _context3.next = 41;
+                return _this16.$nextTick();
+              case 41:
+                if (!(_this16.fileManagerUnmounted || _context3.t0 && _context3.t0.name === "AbortError" || requestId !== _this16.requestSeed)) {
+                  _context3.next = 43;
+                  break;
                 }
-                return _context3.finish(35);
-              case 38:
+                return _context3.abrupt("return");
+              case 43:
+                _this16.textError = _context3.t0 && _context3.t0.message || "无法读取文件内容";
+                _this16.$emit("error", _context3.t0, file);
+              case 45:
+                _context3.prev = 45;
+                if (!_this16.fileManagerUnmounted && requestId === _this16.requestSeed) {
+                  _this16.textLoading = false;
+                  _this16.requestController = null;
+                }
+                return _context3.finish(45);
+              case 48:
               case "end":
                 return _context3.stop();
             }
-          }, _callee3, null, [[15, 29, 35, 38]]);
+          }, _callee3, null, [[17, 37, 45, 48]]);
         }))();
       },
       downloadSelected: function downloadSelected() {
@@ -31873,16 +38181,16 @@
     }
   });
 
-  var _hoisted_1$o = ["accept", "multiple", "disabled"];
-  var _hoisted_2$o = ["onClick", "onDblclick", "onKeyup"];
-  var _hoisted_3$n = ["title"];
-  var _hoisted_4$m = ["src"];
-  var _hoisted_5$k = ["src"];
-  var _hoisted_6$h = ["src", "title"];
-  var _hoisted_7$e = {
+  var _hoisted_1$p = ["accept", "multiple", "disabled"];
+  var _hoisted_2$p = ["onClick", "onDblclick", "onKeyup"];
+  var _hoisted_3$o = ["title"];
+  var _hoisted_4$n = ["src"];
+  var _hoisted_5$l = ["src"];
+  var _hoisted_6$i = ["src", "title"];
+  var _hoisted_7$f = {
     key: 2
   };
-  function render$p(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$q(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_icon_upload = vue.resolveComponent("el-icon-upload");
     var _component_el_icon = vue.resolveComponent("el-icon");
     var _component_el_button = vue.resolveComponent("el-button");
@@ -31998,7 +38306,7 @@
       onChange: _cache[1] || (_cache[1] = function () {
         return _ctx.handleNativeFileChange && _ctx.handleNativeFileChange.apply(_ctx, arguments);
       })
-    }, null, 42 /* CLASS, PROPS, NEED_HYDRATION */, _hoisted_1$o), vue.createElementVNode("div", {
+    }, null, 42 /* CLASS, PROPS, NEED_HYDRATION */, _hoisted_1$p), vue.createElementVNode("div", {
       "class": vue.normalizeClass(_ctx.b('workspace')),
       style: vue.normalizeStyle(_ctx.workspaceStyle)
     }, [vue.createElementVNode("aside", {
@@ -32289,13 +38597,13 @@
           }))], 2 /* CLASS */), vue.createElementVNode("span", {
             "class": vue.normalizeClass(_ctx.b('file-name')),
             title: file.name
-          }, vue.toDisplayString(file.name), 11 /* TEXT, CLASS, PROPS */, _hoisted_3$n), vue.createElementVNode("small", null, vue.toDisplayString(_ctx.formatSize(file.size) || _ctx.getFileExtension(file).toUpperCase() || '文件'), 1 /* TEXT */), file.status === 'uploading' ? (vue.openBlock(), vue.createElementBlock("span", {
+          }, vue.toDisplayString(file.name), 11 /* TEXT, CLASS, PROPS */, _hoisted_3$o), vue.createElementVNode("small", null, vue.toDisplayString(_ctx.formatSize(file.size) || _ctx.getFileExtension(file).toUpperCase() || '文件'), 1 /* TEXT */), file.status === 'uploading' ? (vue.openBlock(), vue.createElementBlock("span", {
             key: 0,
             "class": vue.normalizeClass(_ctx.b('file-status'))
           }, "上传中", 2 /* CLASS */)) : file.status === 'error' ? (vue.openBlock(), vue.createElementBlock("span", {
             key: 1,
             "class": vue.normalizeClass([_ctx.b('file-status'), 'is-error'])
-          }, "上传失败", 2 /* CLASS */)) : vue.createCommentVNode("v-if", true)], 42 /* CLASS, PROPS, NEED_HYDRATION */, _hoisted_2$o);
+          }, "上传失败", 2 /* CLASS */)) : vue.createCommentVNode("v-if", true)], 42 /* CLASS, PROPS, NEED_HYDRATION */, _hoisted_2$p);
         }), 128 /* KEYED_FRAGMENT */))], 2 /* CLASS */))];
       }),
       _: 1 /* STABLE */
@@ -32349,7 +38657,7 @@
       onError: _cache[10] || (_cache[10] = function () {
         return _ctx.handlePreviewError && _ctx.handlePreviewError.apply(_ctx, arguments);
       })
-    }, "当前浏览器不支持视频预览。", 42 /* CLASS, PROPS, NEED_HYDRATION */, _hoisted_4$m)) : _ctx.getFileKind(_ctx.selectedFile) === 'audio' ? (vue.openBlock(), vue.createElementBlock("audio", {
+    }, "当前浏览器不支持视频预览。", 42 /* CLASS, PROPS, NEED_HYDRATION */, _hoisted_4$n)) : _ctx.getFileKind(_ctx.selectedFile) === 'audio' ? (vue.openBlock(), vue.createElementBlock("audio", {
       key: 3,
       src: _ctx.selectedFile.url,
       controls: "",
@@ -32358,12 +38666,12 @@
       onError: _cache[11] || (_cache[11] = function () {
         return _ctx.handlePreviewError && _ctx.handlePreviewError.apply(_ctx, arguments);
       })
-    }, "当前浏览器不支持音频预览。", 42 /* CLASS, PROPS, NEED_HYDRATION */, _hoisted_5$k)) : _ctx.getFileKind(_ctx.selectedFile) === 'pdf' ? (vue.openBlock(), vue.createElementBlock("iframe", {
+    }, "当前浏览器不支持音频预览。", 42 /* CLASS, PROPS, NEED_HYDRATION */, _hoisted_5$l)) : _ctx.getFileKind(_ctx.selectedFile) === 'pdf' ? (vue.openBlock(), vue.createElementBlock("iframe", {
       key: 4,
       src: _ctx.selectedFile.url,
       title: _ctx.selectedFile.name,
       "class": vue.normalizeClass(_ctx.b('preview-iframe'))
-    }, null, 10 /* CLASS, PROPS */, _hoisted_6$h)) : _ctx.getFileKind(_ctx.selectedFile) === 'text' ? (vue.openBlock(), vue.createElementBlock("div", {
+    }, null, 10 /* CLASS, PROPS */, _hoisted_6$i)) : _ctx.getFileKind(_ctx.selectedFile) === 'text' ? (vue.openBlock(), vue.createElementBlock("div", {
       key: 5,
       "class": vue.normalizeClass(_ctx.b('preview-text'))
     }, [_ctx.textLoading ? (vue.openBlock(), vue.createBlock(_component_el_skeleton, {
@@ -32389,7 +38697,7 @@
         }, 8 /* PROPS */, ["onClick"])) : vue.createCommentVNode("v-if", true)];
       }),
       _: 1 /* STABLE */
-    }, 8 /* PROPS */, ["sub-title"])) : (vue.openBlock(), vue.createElementBlock("pre", _hoisted_7$e, vue.toDisplayString(_ctx.textContent), 1 /* TEXT */))], 2 /* CLASS */)) : (vue.openBlock(), vue.createBlock(_component_el_result, {
+    }, 8 /* PROPS */, ["sub-title"])) : (vue.openBlock(), vue.createElementBlock("pre", _hoisted_7$f, vue.toDisplayString(_ctx.textContent), 1 /* TEXT */))], 2 /* CLASS */)) : (vue.openBlock(), vue.createBlock(_component_el_result, {
       key: 6,
       icon: "info",
       title: "暂不支持在线预览"
@@ -32626,59 +38934,59 @@
     }, 8 /* PROPS */, ["modelValue"])], 2 /* CLASS */);
   }
 
-  script$p.render = render$p;
-  script$p.__file = "packages/element-plus/file-manager/index.vue";
+  script$q.render = render$q;
+  script$q.__file = "packages/element-plus/file-manager/index.vue";
 
   var elementComponents = {
-    Arrays: script$u,
-    Article: script$1n,
-    Crud: script$16,
-    Chat: script$15,
-    Comment: script$14,
-    Form: script$12,
-    Checkbox: script$11,
-    Date: script$10,
-    CountUp: script$1o,
-    Draggable: script$$,
-    Flow: script$Z,
-    Group: script$Y,
-    License: script$X,
-    Time: script$W,
-    Input: script$V,
-    Radio: script$U,
-    Select: script$T,
-    Cascader: script$S,
-    InputColor: script$R,
-    InputNumber: script$Q,
-    InputTree: script$P,
-    InputIcon: script$N,
-    InputMap: script$O,
-    InputTag: script$M,
-    InputTable: script$L,
-    InputCron: script$K,
-    InputOtp: script$J,
-    Mention: script$I,
-    Switchs: script$G,
-    Rate: script$F,
-    Upload: script$E,
-    Slider: script$C,
-    Tree: script$B,
-    Title: script$A,
-    Search: script$z,
-    Tabs: script$y,
-    Dynamic: script$x,
-    Video: script$w,
-    Captcha: script$H,
-    textEllipsis: script$t,
-    Sign: script$D,
-    Login: script$v,
-    QRCode: script$s,
-    Iframe: script$r,
-    FilterBuilder: script$q,
-    FileManager: script$p
+    Arrays: script$v,
+    Article: script$1q,
+    Crud: script$17,
+    Chat: script$16,
+    Comment: script$15,
+    Form: script$13,
+    Checkbox: script$12,
+    Date: script$11,
+    CountUp: script$1r,
+    Draggable: script$10,
+    Flow: script$_,
+    Group: script$Z,
+    License: script$Y,
+    Time: script$X,
+    Input: script$W,
+    Radio: script$V,
+    Select: script$U,
+    Cascader: script$T,
+    InputColor: script$S,
+    InputNumber: script$R,
+    InputTree: script$Q,
+    InputIcon: script$O,
+    InputMap: script$P,
+    InputTag: script$N,
+    InputTable: script$M,
+    InputCron: script$L,
+    InputOtp: script$K,
+    Mention: script$J,
+    Switchs: script$H,
+    Rate: script$G,
+    Upload: script$F,
+    Slider: script$D,
+    Tree: script$C,
+    Title: script$B,
+    Search: script$A,
+    Tabs: script$z,
+    Dynamic: script$y,
+    Video: script$x,
+    Captcha: script$I,
+    textEllipsis: script$u,
+    Sign: script$E,
+    Login: script$w,
+    QRCode: script$t,
+    Iframe: script$s,
+    FilterBuilder: script$r,
+    FileManager: script$q
   };
 
-  var script$o = create({
+  var script$p = create({
     name: "data-tabs",
     data: function data() {
       return {};
@@ -32705,27 +39013,27 @@
     }
   });
 
-  var _hoisted_1$n = {
+  var _hoisted_1$o = {
     "class": "avue-data-tabs"
   };
-  var _hoisted_2$n = ["href", "onClick", "target"];
-  var _hoisted_3$m = {
+  var _hoisted_2$o = ["href", "onClick", "target"];
+  var _hoisted_3$n = {
     "class": "item-header"
   };
-  var _hoisted_4$l = {
+  var _hoisted_4$m = {
     "class": "item-body"
   };
-  var _hoisted_5$j = {
+  var _hoisted_5$k = {
     "class": "item-footer"
   };
-  var _hoisted_6$g = {
+  var _hoisted_6$h = {
     "class": "item-tip"
   };
-  function render$o(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$p(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_avue_count_up = vue.resolveComponent("avue-count-up");
     var _component_el_col = vue.resolveComponent("el-col");
     var _component_el_row = vue.resolveComponent("el-row");
-    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$n, [vue.createVNode(_component_el_row, {
+    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$o, [vue.createVNode(_component_el_row, {
       span: 24
     }, {
       "default": vue.withCtx(function () {
@@ -32748,12 +39056,12 @@
                   return item.click && item.click(item);
                 },
                 target: item.target
-              }, [vue.createElementVNode("div", _hoisted_3$m, [vue.createElementVNode("p", null, vue.toDisplayString(item.title), 1 /* TEXT */), vue.createElementVNode("span", null, vue.toDisplayString(item.subtitle), 1 /* TEXT */)]), vue.createElementVNode("div", _hoisted_4$l, [vue.createVNode(_component_avue_count_up, {
+              }, [vue.createElementVNode("div", _hoisted_3$n, [vue.createElementVNode("p", null, vue.toDisplayString(item.title), 1 /* TEXT */), vue.createElementVNode("span", null, vue.toDisplayString(item.subtitle), 1 /* TEXT */)]), vue.createElementVNode("div", _hoisted_4$m, [vue.createVNode(_component_avue_count_up, {
                 "class": "h2",
                 decimals: item.decimals || _ctx.decimals,
                 animation: item.animation || _ctx.animation,
                 end: item.count
-              }, null, 8 /* PROPS */, ["decimals", "animation", "end"])]), vue.createElementVNode("div", _hoisted_5$j, [vue.createElementVNode("span", null, vue.toDisplayString(item.allcount), 1 /* TEXT */), vue.createElementVNode("p", null, vue.toDisplayString(item.text), 1 /* TEXT */)]), vue.createElementVNode("p", _hoisted_6$g, vue.toDisplayString(item.key), 1 /* TEXT */)], 8 /* PROPS */, _hoisted_2$n)], 4 /* STYLE */)];
+              }, null, 8 /* PROPS */, ["decimals", "animation", "end"])]), vue.createElementVNode("div", _hoisted_5$k, [vue.createElementVNode("span", null, vue.toDisplayString(item.allcount), 1 /* TEXT */), vue.createElementVNode("p", null, vue.toDisplayString(item.text), 1 /* TEXT */)]), vue.createElementVNode("p", _hoisted_6$h, vue.toDisplayString(item.key), 1 /* TEXT */)], 8 /* PROPS */, _hoisted_2$o)], 4 /* STYLE */)];
             }),
             _: 2 /* DYNAMIC */
           }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["md"]);
@@ -32763,10 +39071,10 @@
     })]);
   }
 
-  script$o.render = render$o;
-  script$o.__file = "packages/data/tabs/index.vue";
+  script$p.render = render$p;
+  script$p.__file = "packages/data/tabs/index.vue";
 
-  var script$n = create({
+  var script$o = create({
     name: "data-cardtext",
     data: function data() {
       return {};
@@ -32793,26 +39101,26 @@
     }
   });
 
-  var _hoisted_1$m = {
+  var _hoisted_1$n = {
     "class": "avue-data-cardText"
   };
-  var _hoisted_2$m = {
+  var _hoisted_2$n = {
     "class": "item"
   };
-  var _hoisted_3$l = ["href", "onClick", "target"];
-  var _hoisted_4$k = {
+  var _hoisted_3$m = ["href", "onClick", "target"];
+  var _hoisted_4$l = {
     "class": "item-header"
   };
-  var _hoisted_5$i = {
+  var _hoisted_5$j = {
     "class": "item-content"
   };
-  var _hoisted_6$f = {
+  var _hoisted_6$g = {
     "class": "item-footer"
   };
-  function render$n(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$o(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_col = vue.resolveComponent("el-col");
     var _component_el_row = vue.resolveComponent("el-row");
-    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$m, [vue.createVNode(_component_el_row, {
+    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$n, [vue.createVNode(_component_el_row, {
       span: 24
     }, {
       "default": vue.withCtx(function () {
@@ -32824,13 +39132,13 @@
             key: index
           }, {
             "default": vue.withCtx(function () {
-              return [vue.createElementVNode("div", _hoisted_2$m, [vue.createElementVNode("a", {
+              return [vue.createElementVNode("div", _hoisted_2$n, [vue.createElementVNode("a", {
                 href: item.href,
                 onClick: function onClick($event) {
                   return item.click && item.click(item);
                 },
                 target: item.target
-              }, [vue.createElementVNode("div", _hoisted_4$k, vue.toDisplayString(item.title), 1 /* TEXT */), vue.createElementVNode("div", _hoisted_5$i, vue.toDisplayString(item.content), 1 /* TEXT */), vue.createElementVNode("div", _hoisted_6$f, [vue.createElementVNode("span", null, vue.toDisplayString(item.name), 1 /* TEXT */), vue.createElementVNode("span", null, vue.toDisplayString(item.date), 1 /* TEXT */)])], 8 /* PROPS */, _hoisted_3$l)])];
+              }, [vue.createElementVNode("div", _hoisted_4$l, vue.toDisplayString(item.title), 1 /* TEXT */), vue.createElementVNode("div", _hoisted_5$j, vue.toDisplayString(item.content), 1 /* TEXT */), vue.createElementVNode("div", _hoisted_6$g, [vue.createElementVNode("span", null, vue.toDisplayString(item.name), 1 /* TEXT */), vue.createElementVNode("span", null, vue.toDisplayString(item.date), 1 /* TEXT */)])], 8 /* PROPS */, _hoisted_3$m)])];
             }),
             _: 2 /* DYNAMIC */
           }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["md"]);
@@ -32840,10 +39148,10 @@
     })]);
   }
 
-  script$n.render = render$n;
-  script$n.__file = "packages/data/cardText/index.vue";
+  script$o.render = render$o;
+  script$o.__file = "packages/data/cardText/index.vue";
 
-  var script$m = create({
+  var script$n = create({
     name: "data-box",
     data: function data() {
       return {};
@@ -32874,25 +39182,25 @@
     methods: {}
   });
 
-  var _hoisted_1$l = {
+  var _hoisted_1$m = {
     "class": "data-box"
   };
-  var _hoisted_2$l = {
+  var _hoisted_2$m = {
     "class": "item"
   };
-  var _hoisted_3$k = ["href", "onClick", "target"];
-  var _hoisted_4$j = {
+  var _hoisted_3$l = ["href", "onClick", "target"];
+  var _hoisted_4$k = {
     "class": "item-info"
   };
-  var _hoisted_5$h = {
+  var _hoisted_5$i = {
     "class": "info"
   };
-  function render$m(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$n(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_icon = vue.resolveComponent("el-icon");
     var _component_avue_count_up = vue.resolveComponent("avue-count-up");
     var _component_el_col = vue.resolveComponent("el-col");
     var _component_el_row = vue.resolveComponent("el-row");
-    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$l, [vue.createVNode(_component_el_row, {
+    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$m, [vue.createVNode(_component_el_row, {
       span: 24
     }, {
       "default": vue.withCtx(function () {
@@ -32904,7 +39212,7 @@
             key: index
           }, {
             "default": vue.withCtx(function () {
-              return [vue.createElementVNode("div", _hoisted_2$l, [vue.createElementVNode("a", {
+              return [vue.createElementVNode("div", _hoisted_2$m, [vue.createElementVNode("a", {
                 href: item.href,
                 onClick: function onClick($event) {
                   return item.click && item.click(item);
@@ -32920,7 +39228,7 @@
                   return [(vue.openBlock(), vue.createBlock(vue.resolveDynamicComponent(item.icon)))];
                 }),
                 _: 2 /* DYNAMIC */
-              }, 1024 /* DYNAMIC_SLOTS */)], 4 /* STYLE */), vue.createElementVNode("div", _hoisted_4$j, [vue.createVNode(_component_avue_count_up, {
+              }, 1024 /* DYNAMIC_SLOTS */)], 4 /* STYLE */), vue.createElementVNode("div", _hoisted_4$k, [vue.createVNode(_component_avue_count_up, {
                 animation: item.animation || _ctx.animation,
                 decimals: item.decimals || _ctx.decimals,
                 style: vue.normalizeStyle({
@@ -32928,7 +39236,7 @@
                 }),
                 "class": "title",
                 end: item.count
-              }, null, 8 /* PROPS */, ["animation", "decimals", "style", "end"]), vue.createElementVNode("div", _hoisted_5$h, vue.toDisplayString(item.title), 1 /* TEXT */)])], 8 /* PROPS */, _hoisted_3$k)])];
+              }, null, 8 /* PROPS */, ["animation", "decimals", "style", "end"]), vue.createElementVNode("div", _hoisted_5$i, vue.toDisplayString(item.title), 1 /* TEXT */)])], 8 /* PROPS */, _hoisted_3$l)])];
             }),
             _: 2 /* DYNAMIC */
           }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["md"]);
@@ -32938,10 +39246,10 @@
     })]);
   }
 
-  script$m.render = render$m;
-  script$m.__file = "packages/data/box/index.vue";
+  script$n.render = render$n;
+  script$n.__file = "packages/data/box/index.vue";
 
-  var script$l = create({
+  var script$m = create({
     name: "data-progress",
     data: function data() {
       return {};
@@ -32972,23 +39280,23 @@
     methods: {}
   });
 
-  var _hoisted_1$k = {
+  var _hoisted_1$l = {
     "class": "data-progress"
   };
-  var _hoisted_2$k = {
+  var _hoisted_2$l = {
     "class": "item"
   };
-  var _hoisted_3$j = ["href", "onClick", "target"];
-  var _hoisted_4$i = {
+  var _hoisted_3$k = ["href", "onClick", "target"];
+  var _hoisted_4$j = {
     "class": "item-header"
   };
-  var _hoisted_5$g = ["textContent"];
-  function render$l(_ctx, _cache, $props, $setup, $data, $options) {
+  var _hoisted_5$h = ["textContent"];
+  function render$m(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_avue_count_up = vue.resolveComponent("avue-count-up");
     var _component_el_progress = vue.resolveComponent("el-progress");
     var _component_el_col = vue.resolveComponent("el-col");
     var _component_el_row = vue.resolveComponent("el-row");
-    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$k, [vue.createVNode(_component_el_row, {
+    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$l, [vue.createVNode(_component_el_row, {
       span: 24
     }, {
       "default": vue.withCtx(function () {
@@ -33000,13 +39308,13 @@
             key: index
           }, {
             "default": vue.withCtx(function () {
-              return [vue.createElementVNode("div", _hoisted_2$k, [vue.createElementVNode("a", {
+              return [vue.createElementVNode("div", _hoisted_2$l, [vue.createElementVNode("a", {
                 href: item.href,
                 onClick: function onClick($event) {
                   return item.click && item.click(item);
                 },
                 target: item.target
-              }, [vue.createElementVNode("div", _hoisted_4$i, [vue.createVNode(_component_avue_count_up, {
+              }, [vue.createElementVNode("div", _hoisted_4$j, [vue.createVNode(_component_avue_count_up, {
                 "class": "item-count",
                 animation: item.animation || _ctx.animation,
                 decimals: item.decimals || _ctx.decimals,
@@ -33014,12 +39322,12 @@
               }, null, 8 /* PROPS */, ["animation", "decimals", "end"]), vue.createElementVNode("div", {
                 "class": "item-title",
                 textContent: vue.toDisplayString(item.title)
-              }, null, 8 /* PROPS */, _hoisted_5$g)]), vue.createVNode(_component_el_progress, {
+              }, null, 8 /* PROPS */, _hoisted_5$h)]), vue.createVNode(_component_el_progress, {
                 "stroke-width": 15,
                 percentage: item.count,
                 color: item.color,
                 "show-text": false
-              }, null, 8 /* PROPS */, ["percentage", "color"])], 8 /* PROPS */, _hoisted_3$j)])];
+              }, null, 8 /* PROPS */, ["percentage", "color"])], 8 /* PROPS */, _hoisted_3$k)])];
             }),
             _: 2 /* DYNAMIC */
           }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["md"]);
@@ -33029,10 +39337,10 @@
     })]);
   }
 
-  script$l.render = render$l;
-  script$l.__file = "packages/data/progress/index.vue";
+  script$m.render = render$m;
+  script$m.__file = "packages/data/progress/index.vue";
 
-  var script$k = create({
+  var script$l = create({
     name: "data-icons",
     data: function data() {
       return {};
@@ -33065,22 +39373,22 @@
     }
   });
 
-  var _hoisted_1$j = {
+  var _hoisted_1$k = {
     "class": "data-icons"
   };
-  var _hoisted_2$j = ["href", "onClick", "target"];
-  var _hoisted_3$i = {
+  var _hoisted_2$k = ["href", "onClick", "target"];
+  var _hoisted_3$j = {
     "class": "item-icon"
   };
-  var _hoisted_4$h = {
+  var _hoisted_4$i = {
     "class": "item-info"
   };
-  function render$k(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$l(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_icon = vue.resolveComponent("el-icon");
     var _component_avue_count_up = vue.resolveComponent("avue-count-up");
     var _component_el_col = vue.resolveComponent("el-col");
     var _component_el_row = vue.resolveComponent("el-row");
-    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$j, [vue.createVNode(_component_el_row, {
+    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$k, [vue.createVNode(_component_el_row, {
       span: 24
     }, {
       "default": vue.withCtx(function () {
@@ -33102,14 +39410,14 @@
                   return item.click && item.click(item);
                 },
                 target: item.target
-              }, [vue.createElementVNode("div", _hoisted_3$i, [vue.createVNode(_component_el_icon, {
+              }, [vue.createElementVNode("div", _hoisted_3$j, [vue.createVNode(_component_el_icon, {
                 color: item.color
               }, {
                 "default": vue.withCtx(function () {
                   return [(vue.openBlock(), vue.createBlock(vue.resolveDynamicComponent(item.icon)))];
                 }),
                 _: 2 /* DYNAMIC */
-              }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["color"])]), vue.createElementVNode("div", _hoisted_4$h, [vue.createElementVNode("span", null, vue.toDisplayString(item.title), 1 /* TEXT */), vue.createVNode(_component_avue_count_up, {
+              }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["color"])]), vue.createElementVNode("div", _hoisted_4$i, [vue.createElementVNode("span", null, vue.toDisplayString(item.title), 1 /* TEXT */), vue.createVNode(_component_avue_count_up, {
                 animation: item.animation || _ctx.animation,
                 decimals: item.decimals || _ctx.decimals,
                 style: vue.normalizeStyle({
@@ -33117,7 +39425,7 @@
                 }),
                 "class": "count",
                 end: item.count
-              }, null, 8 /* PROPS */, ["animation", "decimals", "style", "end"])])], 8 /* PROPS */, _hoisted_2$j)], 2 /* CLASS */)];
+              }, null, 8 /* PROPS */, ["animation", "decimals", "style", "end"])])], 8 /* PROPS */, _hoisted_2$k)], 2 /* CLASS */)];
             }),
             _: 2 /* DYNAMIC */
           }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["md"]);
@@ -33127,10 +39435,10 @@
     })]);
   }
 
-  script$k.render = render$k;
-  script$k.__file = "packages/data/icons/index.vue";
+  script$l.render = render$l;
+  script$l.__file = "packages/data/icons/index.vue";
 
-  var script$j = create({
+  var script$k = create({
     name: "data-card",
     data: function data() {
       return {};
@@ -33164,18 +39472,18 @@
     methods: {}
   });
 
-  var _hoisted_1$i = {
+  var _hoisted_1$j = {
     "class": "data-card"
   };
-  var _hoisted_2$i = {
+  var _hoisted_2$j = {
     "class": "item"
   };
-  var _hoisted_3$h = ["href", "onClick", "target"];
-  var _hoisted_4$g = ["src"];
-  function render$j(_ctx, _cache, $props, $setup, $data, $options) {
+  var _hoisted_3$i = ["href", "onClick", "target"];
+  var _hoisted_4$h = ["src"];
+  function render$k(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_col = vue.resolveComponent("el-col");
     var _component_el_row = vue.resolveComponent("el-row");
-    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$i, [vue.createVNode(_component_el_row, {
+    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$j, [vue.createVNode(_component_el_row, {
       span: 24
     }, {
       "default": vue.withCtx(function () {
@@ -33187,7 +39495,7 @@
             key: index
           }, {
             "default": vue.withCtx(function () {
-              return [vue.createElementVNode("div", _hoisted_2$i, [vue.createElementVNode("a", {
+              return [vue.createElementVNode("div", _hoisted_2$j, [vue.createElementVNode("a", {
                 href: item.href,
                 onClick: function onClick($event) {
                   return item.click && item.click(item);
@@ -33196,7 +39504,7 @@
               }, [vue.createElementVNode("img", {
                 src: item.src,
                 "class": "item-img"
-              }, null, 8 /* PROPS */, _hoisted_4$g), vue.createElementVNode("div", {
+              }, null, 8 /* PROPS */, _hoisted_4$h), vue.createElementVNode("div", {
                 "class": "item-text",
                 style: vue.normalizeStyle({
                   backgroundColor: _ctx.bgText
@@ -33209,7 +39517,7 @@
                 style: vue.normalizeStyle({
                   color: _ctx.colorText
                 })
-              }, vue.toDisplayString(item.text), 5 /* TEXT, STYLE */)], 4 /* STYLE */)], 8 /* PROPS */, _hoisted_3$h)])];
+              }, vue.toDisplayString(item.text), 5 /* TEXT, STYLE */)], 4 /* STYLE */)], 8 /* PROPS */, _hoisted_3$i)])];
             }),
             _: 2 /* DYNAMIC */
           }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["md"]);
@@ -33219,10 +39527,10 @@
     })]);
   }
 
-  script$j.render = render$j;
-  script$j.__file = "packages/data/card/index.vue";
+  script$k.render = render$k;
+  script$k.__file = "packages/data/card/index.vue";
 
-  var script$i = create({
+  var script$j = create({
     name: "data-display",
     data: function data() {
       return {};
@@ -33254,15 +39562,15 @@
     methods: {}
   });
 
-  var _hoisted_1$h = {
+  var _hoisted_1$i = {
     "class": "avue-data-display"
   };
-  var _hoisted_2$h = ["href", "onClick", "target"];
-  function render$i(_ctx, _cache, $props, $setup, $data, $options) {
+  var _hoisted_2$i = ["href", "onClick", "target"];
+  function render$j(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_avue_count_up = vue.resolveComponent("avue-count-up");
     var _component_el_col = vue.resolveComponent("el-col");
     var _component_el_row = vue.resolveComponent("el-row");
-    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$h, [vue.createVNode(_component_el_row, {
+    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$i, [vue.createVNode(_component_el_row, {
       span: 24
     }, {
       "default": vue.withCtx(function () {
@@ -33300,7 +39608,7 @@
                 style: vue.normalizeStyle({
                   color: item.fontColor
                 })
-              }, vue.toDisplayString(item.title), 5 /* TEXT, STYLE */)], 8 /* PROPS */, _hoisted_2$h)], 4 /* STYLE */)];
+              }, vue.toDisplayString(item.title), 5 /* TEXT, STYLE */)], 8 /* PROPS */, _hoisted_2$i)], 4 /* STYLE */)];
             }),
             _: 2 /* DYNAMIC */
           }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["md"]);
@@ -33310,10 +39618,10 @@
     })]);
   }
 
-  script$i.render = render$i;
-  script$i.__file = "packages/data/display/index.vue";
+  script$j.render = render$j;
+  script$j.__file = "packages/data/display/index.vue";
 
-  var script$h = create({
+  var script$i = create({
     name: "data-imgtext",
     data: function data() {
       return {};
@@ -33339,32 +39647,32 @@
     methods: {}
   });
 
-  var _hoisted_1$g = {
+  var _hoisted_1$h = {
     "class": "avue-data-imgtext"
   };
-  var _hoisted_2$g = ["href", "onClick", "target"];
-  var _hoisted_3$g = {
+  var _hoisted_2$h = ["href", "onClick", "target"];
+  var _hoisted_3$h = {
     "class": "item-header"
   };
-  var _hoisted_4$f = ["src"];
-  var _hoisted_5$f = {
+  var _hoisted_4$g = ["src"];
+  var _hoisted_5$g = {
     "class": "item-content"
   };
-  var _hoisted_6$e = {
+  var _hoisted_6$f = {
     "class": "item-footer"
   };
-  var _hoisted_7$d = {
+  var _hoisted_7$e = {
     "class": "time"
   };
-  var _hoisted_8$c = {
+  var _hoisted_8$d = {
     "class": "imgs"
   };
-  var _hoisted_9$a = ["src"];
-  function render$h(_ctx, _cache, $props, $setup, $data, $options) {
+  var _hoisted_9$b = ["src"];
+  function render$i(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_tooltip = vue.resolveComponent("el-tooltip");
     var _component_el_col = vue.resolveComponent("el-col");
     var _component_el_row = vue.resolveComponent("el-row");
-    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$g, [vue.createVNode(_component_el_row, {
+    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$h, [vue.createVNode(_component_el_row, {
       span: 24
     }, {
       "default": vue.withCtx(function () {
@@ -33387,10 +39695,10 @@
                   return item.click && item.click(item);
                 },
                 target: item.target
-              }, [vue.createElementVNode("div", _hoisted_3$g, [vue.createElementVNode("img", {
+              }, [vue.createElementVNode("div", _hoisted_3$h, [vue.createElementVNode("img", {
                 src: item.imgsrc,
                 alt: ""
-              }, null, 8 /* PROPS */, _hoisted_4$f)]), vue.createElementVNode("div", _hoisted_5$f, [vue.createElementVNode("span", null, vue.toDisplayString(item.title), 1 /* TEXT */), vue.createElementVNode("p", null, vue.toDisplayString(item.content), 1 /* TEXT */)]), vue.createElementVNode("div", _hoisted_6$e, [vue.createElementVNode("div", _hoisted_7$d, [vue.createElementVNode("span", null, vue.toDisplayString(item.time), 1 /* TEXT */)]), vue.createElementVNode("div", _hoisted_8$c, [vue.createElementVNode("ul", null, [(vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(item.headimg, function (imgs, index) {
+              }, null, 8 /* PROPS */, _hoisted_4$g)]), vue.createElementVNode("div", _hoisted_5$g, [vue.createElementVNode("span", null, vue.toDisplayString(item.title), 1 /* TEXT */), vue.createElementVNode("p", null, vue.toDisplayString(item.content), 1 /* TEXT */)]), vue.createElementVNode("div", _hoisted_6$f, [vue.createElementVNode("div", _hoisted_7$e, [vue.createElementVNode("span", null, vue.toDisplayString(item.time), 1 /* TEXT */)]), vue.createElementVNode("div", _hoisted_8$d, [vue.createElementVNode("ul", null, [(vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(item.headimg, function (imgs, index) {
                 return vue.openBlock(), vue.createElementBlock("li", {
                   key: index
                 }, [vue.createVNode(_component_el_tooltip, {
@@ -33402,11 +39710,11 @@
                     return [vue.createElementVNode("img", {
                       src: imgs.src,
                       alt: ""
-                    }, null, 8 /* PROPS */, _hoisted_9$a)];
+                    }, null, 8 /* PROPS */, _hoisted_9$b)];
                   }),
                   _: 2 /* DYNAMIC */
                 }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["content"])]);
-              }), 128 /* KEYED_FRAGMENT */))])])])], 8 /* PROPS */, _hoisted_2$g)], 4 /* STYLE */)];
+              }), 128 /* KEYED_FRAGMENT */))])])])], 8 /* PROPS */, _hoisted_2$h)], 4 /* STYLE */)];
             }),
             _: 2 /* DYNAMIC */
           }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["md"]);
@@ -33416,10 +39724,10 @@
     })]);
   }
 
-  script$h.render = render$h;
-  script$h.__file = "packages/data/imgText/index.vue";
+  script$i.render = render$i;
+  script$i.__file = "packages/data/imgText/index.vue";
 
-  var script$g = create({
+  var script$h = create({
     name: "data-operatext",
     data: function data() {
       return {};
@@ -33442,39 +39750,39 @@
     methods: {}
   });
 
-  var _hoisted_1$f = {
+  var _hoisted_1$g = {
     "class": "avue-data-operatext"
   };
-  var _hoisted_2$f = {
+  var _hoisted_2$g = {
     "class": "item"
   };
-  var _hoisted_3$f = ["href", "onClick"];
-  var _hoisted_4$e = {
+  var _hoisted_3$g = ["href", "onClick"];
+  var _hoisted_4$f = {
     "class": "item-title"
   };
-  var _hoisted_5$e = {
+  var _hoisted_5$f = {
     "class": "item-subtitle"
   };
-  var _hoisted_6$d = {
+  var _hoisted_6$e = {
     "class": "item-content"
   };
-  var _hoisted_7$c = {
+  var _hoisted_7$d = {
     "class": "item-img"
   };
-  var _hoisted_8$b = ["src"];
-  var _hoisted_9$9 = {
+  var _hoisted_8$c = ["src"];
+  var _hoisted_9$a = {
     "class": "item-list"
   };
-  var _hoisted_10$8 = {
+  var _hoisted_10$9 = {
     "class": "item-label"
   };
-  var _hoisted_11$6 = {
+  var _hoisted_11$7 = {
     "class": "item-value"
   };
-  function render$g(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$h(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_col = vue.resolveComponent("el-col");
     var _component_el_row = vue.resolveComponent("el-row");
-    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$f, [vue.createVNode(_component_el_row, {
+    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$g, [vue.createVNode(_component_el_row, {
       span: 24
     }, {
       "default": vue.withCtx(function () {
@@ -33486,7 +39794,7 @@
             sm: 12
           }, {
             "default": vue.withCtx(function () {
-              return [vue.createElementVNode("div", _hoisted_2$f, [vue.createElementVNode("a", {
+              return [vue.createElementVNode("div", _hoisted_2$g, [vue.createElementVNode("a", {
                 href: item.href,
                 onClick: function onClick($event) {
                   return item.click && item.click(item);
@@ -33497,15 +39805,15 @@
                   backgroundColor: item.color,
                   backgroundImage: "url(".concat(item.colorImg, ")")
                 })
-              }, [vue.createElementVNode("span", _hoisted_4$e, vue.toDisplayString(item.title), 1 /* TEXT */), vue.createElementVNode("span", _hoisted_5$e, vue.toDisplayString(item.subtitle), 1 /* TEXT */)], 4 /* STYLE */), vue.createElementVNode("div", _hoisted_6$d, [vue.createElementVNode("div", _hoisted_7$c, [vue.createElementVNode("img", {
+              }, [vue.createElementVNode("span", _hoisted_4$f, vue.toDisplayString(item.title), 1 /* TEXT */), vue.createElementVNode("span", _hoisted_5$f, vue.toDisplayString(item.subtitle), 1 /* TEXT */)], 4 /* STYLE */), vue.createElementVNode("div", _hoisted_6$e, [vue.createElementVNode("div", _hoisted_7$d, [vue.createElementVNode("img", {
                 src: item.img,
                 alt: ""
-              }, null, 8 /* PROPS */, _hoisted_8$b)]), vue.createElementVNode("div", _hoisted_9$9, [(vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(item.list, function (citem, cindex) {
+              }, null, 8 /* PROPS */, _hoisted_8$c)]), vue.createElementVNode("div", _hoisted_9$a, [(vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(item.list, function (citem, cindex) {
                 return vue.openBlock(), vue.createElementBlock("div", {
                   "class": "item-row",
                   key: cindex
-                }, [vue.createElementVNode("span", _hoisted_10$8, vue.toDisplayString(citem.label), 1 /* TEXT */), vue.createElementVNode("span", _hoisted_11$6, vue.toDisplayString(citem.value), 1 /* TEXT */)]);
-              }), 128 /* KEYED_FRAGMENT */))])])], 8 /* PROPS */, _hoisted_3$f)])];
+                }, [vue.createElementVNode("span", _hoisted_10$9, vue.toDisplayString(citem.label), 1 /* TEXT */), vue.createElementVNode("span", _hoisted_11$7, vue.toDisplayString(citem.value), 1 /* TEXT */)]);
+              }), 128 /* KEYED_FRAGMENT */))])])], 8 /* PROPS */, _hoisted_3$g)])];
             }),
             _: 2 /* DYNAMIC */
           }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["md"]);
@@ -33515,10 +39823,10 @@
     })]);
   }
 
-  script$g.render = render$g;
-  script$g.__file = "packages/data/operaText/index.vue";
+  script$h.render = render$h;
+  script$h.__file = "packages/data/operaText/index.vue";
 
-  var script$f = create({
+  var script$g = create({
     name: "data-rotate",
     mixins: [locale],
     data: function data() {
@@ -33550,26 +39858,26 @@
     methods: {}
   });
 
-  var _hoisted_1$e = {
+  var _hoisted_1$f = {
     "class": "avue-data-rotate"
   };
-  var _hoisted_2$e = {
+  var _hoisted_2$f = {
     "class": "item-box"
   };
-  var _hoisted_3$e = {
+  var _hoisted_3$f = {
     "class": "item-title"
   };
-  var _hoisted_4$d = ["href", "onClick"];
-  var _hoisted_5$d = {
+  var _hoisted_4$e = ["href", "onClick"];
+  var _hoisted_5$e = {
     "class": "item-more"
   };
-  function render$f(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$g(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_avue_count_up = vue.resolveComponent("avue-count-up");
     var _component_el_icon = vue.resolveComponent("el-icon");
     var _component_el_icon_arrow_right = vue.resolveComponent("el-icon-arrow-right");
     var _component_el_col = vue.resolveComponent("el-col");
     var _component_el_row = vue.resolveComponent("el-row");
-    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$e, [vue.createVNode(_component_el_row, {
+    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$f, [vue.createVNode(_component_el_row, {
       span: 24
     }, {
       "default": vue.withCtx(function () {
@@ -33586,12 +39894,12 @@
                 style: vue.normalizeStyle({
                   backgroundColor: item.color
                 })
-              }, [vue.createElementVNode("div", _hoisted_2$e, [vue.createVNode(_component_avue_count_up, {
+              }, [vue.createElementVNode("div", _hoisted_2$f, [vue.createVNode(_component_avue_count_up, {
                 "class": "item-count",
                 decimals: item.decimals || _ctx.decimals,
                 animation: item.animation || _ctx.animation,
                 end: item.count
-              }, null, 8 /* PROPS */, ["decimals", "animation", "end"]), vue.createElementVNode("span", _hoisted_3$e, vue.toDisplayString(item.title), 1 /* TEXT */), vue.createVNode(_component_el_icon, {
+              }, null, 8 /* PROPS */, ["decimals", "animation", "end"]), vue.createElementVNode("span", _hoisted_3$f, vue.toDisplayString(item.title), 1 /* TEXT */), vue.createVNode(_component_el_icon, {
                 color: item.color,
                 "class": "item-icon"
               }, {
@@ -33604,12 +39912,12 @@
                 onClick: function onClick($event) {
                   return item.click && item.click(item);
                 }
-              }, [vue.createElementVNode("p", _hoisted_5$d, [vue.createTextVNode(vue.toDisplayString(_ctx.t('common.more')) + " ", 1 /* TEXT */), vue.createVNode(_component_el_icon, null, {
+              }, [vue.createElementVNode("p", _hoisted_5$e, [vue.createTextVNode(vue.toDisplayString(_ctx.t('common.more')) + " ", 1 /* TEXT */), vue.createVNode(_component_el_icon, null, {
                 "default": vue.withCtx(function () {
                   return [vue.createVNode(_component_el_icon_arrow_right)];
                 }),
                 _: 1 /* STABLE */
-              })])], 8 /* PROPS */, _hoisted_4$d)], 4 /* STYLE */)];
+              })])], 8 /* PROPS */, _hoisted_4$e)], 4 /* STYLE */)];
             }),
             _: 2 /* DYNAMIC */
           }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["md"]);
@@ -33619,10 +39927,10 @@
     })]);
   }
 
-  script$f.render = render$f;
-  script$f.__file = "packages/data/rotate/index.vue";
+  script$g.render = render$g;
+  script$g.__file = "packages/data/rotate/index.vue";
 
-  var script$e = create({
+  var script$f = create({
     name: "data-pay",
     props: {
       option: {
@@ -33646,27 +39954,27 @@
     }
   });
 
-  var _hoisted_1$d = {
+  var _hoisted_1$e = {
     "class": "item"
   };
-  var _hoisted_2$d = {
+  var _hoisted_2$e = {
     "class": "header"
   };
-  var _hoisted_3$d = {
+  var _hoisted_3$e = {
     "class": "title"
   };
-  var _hoisted_4$c = ["src"];
-  var _hoisted_5$c = ["href", "onClick"];
-  var _hoisted_6$c = {
+  var _hoisted_4$d = ["src"];
+  var _hoisted_5$d = ["href", "onClick"];
+  var _hoisted_6$d = {
     "class": "list"
   };
-  var _hoisted_7$b = {
+  var _hoisted_7$c = {
     key: 1,
     "class": "list-item-icon list-item--no"
   };
-  var _hoisted_8$a = ["href"];
-  var _hoisted_9$8 = ["innerHTML"];
-  function render$e(_ctx, _cache, $props, $setup, $data, $options) {
+  var _hoisted_8$b = ["href"];
+  var _hoisted_9$9 = ["innerHTML"];
+  function render$f(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_avue_count_up = vue.resolveComponent("avue-count-up");
     var _component_el_tooltip = vue.resolveComponent("el-tooltip");
     var _component_el_col = vue.resolveComponent("el-col");
@@ -33685,16 +39993,16 @@
             key: index
           }, {
             "default": vue.withCtx(function () {
-              return [vue.createElementVNode("div", _hoisted_1$d, [vue.createElementVNode("div", {
+              return [vue.createElementVNode("div", _hoisted_1$e, [vue.createElementVNode("div", {
                 "class": "top",
                 style: vue.normalizeStyle({
                   backgroundColor: item.color
                 })
-              }, null, 4 /* STYLE */), vue.createElementVNode("div", _hoisted_2$d, [vue.createElementVNode("p", _hoisted_3$d, vue.toDisplayString(item.title), 1 /* TEXT */), vue.createElementVNode("img", {
+              }, null, 4 /* STYLE */), vue.createElementVNode("div", _hoisted_2$e, [vue.createElementVNode("p", _hoisted_3$e, vue.toDisplayString(item.title), 1 /* TEXT */), vue.createElementVNode("img", {
                 src: item.src,
                 alt: "",
                 "class": "img"
-              }, null, 8 /* PROPS */, _hoisted_4$c), item.subtitle ? (vue.openBlock(), vue.createElementBlock("p", {
+              }, null, 8 /* PROPS */, _hoisted_4$d), item.subtitle ? (vue.openBlock(), vue.createElementBlock("p", {
                 key: 0,
                 "class": "subtitle",
                 style: vue.normalizeStyle({
@@ -33722,7 +40030,7 @@
                 style: vue.normalizeStyle({
                   backgroundColor: item.color
                 })
-              }, vue.toDisplayString(item.subtext), 13 /* TEXT, STYLE, PROPS */, _hoisted_5$c)]), vue.createElementVNode("div", _hoisted_6$c, [(vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(item.list, function (citem, cindex) {
+              }, vue.toDisplayString(item.subtext), 13 /* TEXT, STYLE, PROPS */, _hoisted_5$d)]), vue.createElementVNode("div", _hoisted_6$d, [(vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(item.list, function (citem, cindex) {
                 return vue.openBlock(), vue.createElementBlock("div", {
                   "class": "list-item",
                   key: cindex
@@ -33732,7 +40040,7 @@
                   style: vue.normalizeStyle({
                     color: item.color
                   })
-                }, "√", 4 /* STYLE */)) : (vue.openBlock(), vue.createElementBlock("i", _hoisted_7$b, "x")), vue.createElementVNode("a", {
+                }, "√", 4 /* STYLE */)) : (vue.openBlock(), vue.createElementBlock("i", _hoisted_7$c, "x")), vue.createElementVNode("a", {
                   href: citem.href ? citem.href : 'javascript:void(0);'
                 }, [vue.createVNode(_component_el_tooltip, {
                   effect: "dark",
@@ -33742,7 +40050,7 @@
                   content: vue.withCtx(function () {
                     return [vue.createElementVNode("div", {
                       innerHTML: citem.tip
-                    }, null, 8 /* PROPS */, _hoisted_9$8)];
+                    }, null, 8 /* PROPS */, _hoisted_9$9)];
                   }),
                   "default": vue.withCtx(function () {
                     return [vue.createElementVNode("span", {
@@ -33752,7 +40060,7 @@
                     }, vue.toDisplayString(citem.title), 3 /* TEXT, CLASS */)];
                   }),
                   _: 2 /* DYNAMIC */
-                }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["disabled"])], 8 /* PROPS */, _hoisted_8$a)]);
+                }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["disabled"])], 8 /* PROPS */, _hoisted_8$b)]);
               }), 128 /* KEYED_FRAGMENT */))])])];
             }),
             _: 2 /* DYNAMIC */
@@ -33763,10 +40071,10 @@
     })], 2 /* CLASS */);
   }
 
-  script$e.render = render$e;
-  script$e.__file = "packages/data/pay/index.vue";
+  script$f.render = render$f;
+  script$f.__file = "packages/data/pay/index.vue";
 
-  var script$d = create({
+  var script$e = create({
     name: "data-price",
     data: function data() {
       return {};
@@ -33787,32 +40095,32 @@
     }
   });
 
-  var _hoisted_1$c = {
+  var _hoisted_1$d = {
     "class": "data-price"
   };
-  var _hoisted_2$c = {
+  var _hoisted_2$d = {
     "class": "item item--active"
   };
-  var _hoisted_3$c = ["href", "onClick", "target"];
-  var _hoisted_4$b = {
+  var _hoisted_3$d = ["href", "onClick", "target"];
+  var _hoisted_4$c = {
     "class": "title"
   };
-  var _hoisted_5$b = {
+  var _hoisted_5$c = {
     "class": "body"
   };
-  var _hoisted_6$b = {
+  var _hoisted_6$c = {
     "class": "price"
   };
-  var _hoisted_7$a = {
+  var _hoisted_7$b = {
     "class": "append"
   };
-  var _hoisted_8$9 = {
+  var _hoisted_8$a = {
     "class": "list"
   };
-  function render$d(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$e(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_col = vue.resolveComponent("el-col");
     var _component_el_row = vue.resolveComponent("el-row");
-    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$c, [vue.createVNode(_component_el_row, {
+    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$d, [vue.createVNode(_component_el_row, {
       span: 24
     }, {
       "default": vue.withCtx(function () {
@@ -33824,17 +40132,17 @@
             key: index
           }, {
             "default": vue.withCtx(function () {
-              return [vue.createElementVNode("div", _hoisted_2$c, [vue.createElementVNode("a", {
+              return [vue.createElementVNode("div", _hoisted_2$d, [vue.createElementVNode("a", {
                 href: item.href,
                 onClick: function onClick($event) {
                   return item.click && item.click(item);
                 },
                 target: item.target
-              }, [vue.createElementVNode("div", _hoisted_4$b, vue.toDisplayString(item.title), 1 /* TEXT */), vue.createElementVNode("div", _hoisted_5$b, [vue.createElementVNode("span", _hoisted_6$b, vue.toDisplayString(item.price), 1 /* TEXT */), vue.createElementVNode("span", _hoisted_7$a, vue.toDisplayString(item.append), 1 /* TEXT */)]), vue.createElementVNode("div", _hoisted_8$9, [(vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(item.list, function (citem, cindex) {
+              }, [vue.createElementVNode("div", _hoisted_4$c, vue.toDisplayString(item.title), 1 /* TEXT */), vue.createElementVNode("div", _hoisted_5$c, [vue.createElementVNode("span", _hoisted_6$c, vue.toDisplayString(item.price), 1 /* TEXT */), vue.createElementVNode("span", _hoisted_7$b, vue.toDisplayString(item.append), 1 /* TEXT */)]), vue.createElementVNode("div", _hoisted_8$a, [(vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(item.list, function (citem, cindex) {
                 return vue.openBlock(), vue.createElementBlock("p", {
                   key: cindex
                 }, vue.toDisplayString(citem), 1 /* TEXT */);
-              }), 128 /* KEYED_FRAGMENT */))])], 8 /* PROPS */, _hoisted_3$c)])];
+              }), 128 /* KEYED_FRAGMENT */))])], 8 /* PROPS */, _hoisted_3$d)])];
             }),
             _: 2 /* DYNAMIC */
           }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["md"]);
@@ -33844,10 +40152,10 @@
     })]);
   }
 
-  script$d.render = render$d;
-  script$d.__file = "packages/data/price/index.vue";
+  script$e.render = render$e;
+  script$e.__file = "packages/data/price/index.vue";
 
-  var script$c = create({
+  var script$d = create({
     name: "data-panel",
     data: function data() {
       return {};
@@ -33876,28 +40184,28 @@
     methods: {}
   });
 
-  var _hoisted_1$b = {
+  var _hoisted_1$c = {
     "class": "avue-data-panel"
   };
-  var _hoisted_2$b = ["href", "onClick"];
-  var _hoisted_3$b = {
+  var _hoisted_2$c = ["href", "onClick"];
+  var _hoisted_3$c = {
     "class": "item"
   };
-  var _hoisted_4$a = {
+  var _hoisted_4$b = {
     "class": "item-icon"
   };
-  var _hoisted_5$a = {
+  var _hoisted_5$b = {
     "class": "item-info"
   };
-  var _hoisted_6$a = {
+  var _hoisted_6$b = {
     "class": "item-title"
   };
-  function render$c(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$d(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_icon = vue.resolveComponent("el-icon");
     var _component_avue_count_up = vue.resolveComponent("avue-count-up");
     var _component_el_col = vue.resolveComponent("el-col");
     var _component_el_row = vue.resolveComponent("el-row");
-    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$b, [vue.createVNode(_component_el_row, {
+    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$c, [vue.createVNode(_component_el_row, {
       span: 24
     }, {
       "default": vue.withCtx(function () {
@@ -33914,19 +40222,19 @@
                 onClick: function onClick($event) {
                   return item.click && item.click(item);
                 }
-              }, [vue.createElementVNode("div", _hoisted_3$b, [vue.createElementVNode("div", _hoisted_4$a, [vue.createVNode(_component_el_icon, {
+              }, [vue.createElementVNode("div", _hoisted_3$c, [vue.createElementVNode("div", _hoisted_4$b, [vue.createVNode(_component_el_icon, {
                 color: item.color
               }, {
                 "default": vue.withCtx(function () {
                   return [(vue.openBlock(), vue.createBlock(vue.resolveDynamicComponent(item.icon)))];
                 }),
                 _: 2 /* DYNAMIC */
-              }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["color"])]), vue.createElementVNode("div", _hoisted_5$a, [vue.createElementVNode("div", _hoisted_6$a, vue.toDisplayString(item.title), 1 /* TEXT */), vue.createVNode(_component_avue_count_up, {
+              }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["color"])]), vue.createElementVNode("div", _hoisted_5$b, [vue.createElementVNode("div", _hoisted_6$b, vue.toDisplayString(item.title), 1 /* TEXT */), vue.createVNode(_component_avue_count_up, {
                 animation: item.animation || _ctx.animation,
                 decimals: item.decimals || _ctx.decimals,
                 "class": "item-count",
                 end: item.count
-              }, null, 8 /* PROPS */, ["animation", "decimals", "end"])])])], 8 /* PROPS */, _hoisted_2$b)];
+              }, null, 8 /* PROPS */, ["animation", "decimals", "end"])])])], 8 /* PROPS */, _hoisted_2$c)];
             }),
             _: 2 /* DYNAMIC */
           }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["md"]);
@@ -33936,13 +40244,13 @@
     })]);
   }
 
-  script$c.render = render$c;
-  script$c.__file = "packages/data/panel/index.vue";
+  script$d.render = render$d;
+  script$d.__file = "packages/data/panel/index.vue";
 
-  var script$b = create({
+  var script$c = create({
     name: "data-statistic",
     components: {
-      iconTemp: script$1c
+      iconTemp: script$1d
     },
     data: function data() {
       return {};
@@ -33985,45 +40293,45 @@
     }
   });
 
-  var _hoisted_1$a = {
+  var _hoisted_1$b = {
     "class": "data-statistic"
   };
-  var _hoisted_2$a = ["onClick"];
-  var _hoisted_3$a = {
+  var _hoisted_2$b = ["onClick"];
+  var _hoisted_3$b = {
     key: 0,
     "class": "data-statistic__icon"
   };
-  var _hoisted_4$9 = {
+  var _hoisted_4$a = {
     "class": "data-statistic__content"
   };
-  var _hoisted_5$9 = {
+  var _hoisted_5$a = {
     "class": "data-statistic__title"
   };
-  var _hoisted_6$9 = {
+  var _hoisted_6$a = {
     key: 0,
     "class": "data-statistic__prefix"
   };
-  var _hoisted_7$9 = {
+  var _hoisted_7$a = {
     key: 1,
     "class": "data-statistic__suffix"
   };
-  var _hoisted_8$8 = {
+  var _hoisted_8$9 = {
     key: 0,
     "class": "data-statistic__trend"
   };
-  var _hoisted_9$7 = {
+  var _hoisted_9$8 = {
     "class": "data-statistic__trend-value"
   };
-  var _hoisted_10$7 = {
+  var _hoisted_10$8 = {
     key: 0,
     "class": "data-statistic__trend-text"
   };
-  function render$b(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$c(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_icon_temp = vue.resolveComponent("icon-temp");
     var _component_avue_count_up = vue.resolveComponent("avue-count-up");
     var _component_el_col = vue.resolveComponent("el-col");
     var _component_el_row = vue.resolveComponent("el-row");
-    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$a, [vue.createVNode(_component_el_row, {
+    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$b, [vue.createVNode(_component_el_row, {
       gutter: _ctx.gutter
     }, {
       "default": vue.withCtx(function () {
@@ -34041,23 +40349,23 @@
                 onClick: function onClick($event) {
                   return item.click && item.click(item);
                 }
-              }, [item.icon ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_3$a, [vue.createVNode(_component_icon_temp, {
+              }, [item.icon ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_3$b, [vue.createVNode(_component_icon_temp, {
                 text: item.icon,
                 color: item.iconColor || '#409eff',
                 size: item.iconSize || 40,
                 "icon-style": _ctx.getIconStyle(item)
-              }, null, 8 /* PROPS */, ["text", "color", "size", "icon-style"])])) : vue.createCommentVNode("v-if", true), vue.createElementVNode("div", _hoisted_4$9, [vue.createElementVNode("div", _hoisted_5$9, vue.toDisplayString(item.title), 1 /* TEXT */), vue.createElementVNode("div", {
+              }, null, 8 /* PROPS */, ["text", "color", "size", "icon-style"])])) : vue.createCommentVNode("v-if", true), vue.createElementVNode("div", _hoisted_4$a, [vue.createElementVNode("div", _hoisted_5$a, vue.toDisplayString(item.title), 1 /* TEXT */), vue.createElementVNode("div", {
                 "class": "data-statistic__value",
                 style: vue.normalizeStyle({
                   color: item.valueColor
                 })
-              }, [item.prefix ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_6$9, vue.toDisplayString(item.prefix), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true), vue.createVNode(_component_avue_count_up, {
+              }, [item.prefix ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_6$a, vue.toDisplayString(item.prefix), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true), vue.createVNode(_component_avue_count_up, {
                 animation: item.animation !== false,
                 decimals: item.decimals || 0,
                 end: item.value
-              }, null, 8 /* PROPS */, ["animation", "decimals", "end"]), item.suffix ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_7$9, vue.toDisplayString(item.suffix), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true)], 4 /* STYLE */), item.trend !== undefined ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_8$8, [vue.createElementVNode("span", {
+              }, null, 8 /* PROPS */, ["animation", "decimals", "end"]), item.suffix ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_7$a, vue.toDisplayString(item.suffix), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true)], 4 /* STYLE */), item.trend !== undefined ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_8$9, [vue.createElementVNode("span", {
                 "class": vue.normalizeClass(['data-statistic__trend-icon', item.trend >= 0 ? 'is-up' : 'is-down'])
-              }, vue.toDisplayString(item.trend >= 0 ? '↑' : '↓'), 3 /* TEXT, CLASS */), vue.createElementVNode("span", _hoisted_9$7, vue.toDisplayString(Math.abs(item.trend)) + "%", 1 /* TEXT */), item.trendText ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_10$7, vue.toDisplayString(item.trendText), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true)])) : vue.createCommentVNode("v-if", true)])], 12 /* STYLE, PROPS */, _hoisted_2$a)];
+              }, vue.toDisplayString(item.trend >= 0 ? '↑' : '↓'), 3 /* TEXT, CLASS */), vue.createElementVNode("span", _hoisted_9$8, vue.toDisplayString(Math.abs(item.trend)) + "%", 1 /* TEXT */), item.trendText ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_10$8, vue.toDisplayString(item.trendText), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true)])) : vue.createCommentVNode("v-if", true)])], 12 /* STYLE, PROPS */, _hoisted_2$b)];
             }),
             _: 2 /* DYNAMIC */
           }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["md"]);
@@ -34067,8 +40375,8 @@
     }, 8 /* PROPS */, ["gutter"])]);
   }
 
-  script$b.render = render$b;
-  script$b.__file = "packages/data/statistic/index.vue";
+  script$c.render = render$c;
+  script$c.__file = "packages/data/statistic/index.vue";
 
   var WEATHER_GRADIENTS = {
     sunny: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
@@ -34084,10 +40392,10 @@
     rain: 'el-icon-heavy-rain',
     snow: 'el-icon-ice-cream'
   };
-  var script$a = create({
+  var script$b = create({
     name: "data-weather",
     components: {
-      iconTemp: script$1c
+      iconTemp: script$1d
     },
     mixins: [locale],
     data: function data() {
@@ -34137,38 +40445,38 @@
     }
   });
 
-  var _hoisted_1$9 = {
+  var _hoisted_1$a = {
     "class": "data-weather"
   };
-  var _hoisted_2$9 = ["onClick"];
-  var _hoisted_3$9 = {
+  var _hoisted_2$a = ["onClick"];
+  var _hoisted_3$a = {
     "class": "data-weather__header"
   };
-  var _hoisted_4$8 = {
+  var _hoisted_4$9 = {
     "class": "data-weather__city"
   };
-  var _hoisted_5$8 = {
+  var _hoisted_5$9 = {
     "class": "data-weather__date"
   };
-  var _hoisted_6$8 = {
+  var _hoisted_6$9 = {
     "class": "data-weather__body"
   };
-  var _hoisted_7$8 = {
+  var _hoisted_7$9 = {
     "class": "data-weather__icon"
   };
-  var _hoisted_8$7 = {
+  var _hoisted_8$8 = {
     "class": "data-weather__temp"
   };
-  var _hoisted_9$6 = {
+  var _hoisted_9$7 = {
     "class": "data-weather__temp-value"
   };
-  var _hoisted_10$6 = {
+  var _hoisted_10$7 = {
     "class": "data-weather__footer"
   };
-  var _hoisted_11$5 = {
+  var _hoisted_11$6 = {
     "class": "data-weather__desc"
   };
-  var _hoisted_12$5 = {
+  var _hoisted_12$6 = {
     key: 0,
     "class": "data-weather__wind"
   };
@@ -34176,11 +40484,11 @@
     key: 0,
     "class": "data-weather__range"
   };
-  function render$a(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$b(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_icon_temp = vue.resolveComponent("icon-temp");
     var _component_el_col = vue.resolveComponent("el-col");
     var _component_el_row = vue.resolveComponent("el-row");
-    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$9, [vue.createVNode(_component_el_row, {
+    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$a, [vue.createVNode(_component_el_row, {
       gutter: _ctx.gutter
     }, {
       "default": vue.withCtx(function () {
@@ -34198,12 +40506,12 @@
                 onClick: function onClick($event) {
                   return item.click && item.click(item);
                 }
-              }, [vue.createElementVNode("div", _hoisted_3$9, [vue.createElementVNode("span", _hoisted_4$8, vue.toDisplayString(item.city), 1 /* TEXT */), vue.createElementVNode("span", _hoisted_5$8, vue.toDisplayString(item.date), 1 /* TEXT */)]), vue.createElementVNode("div", _hoisted_6$8, [vue.createElementVNode("div", _hoisted_7$8, [vue.createVNode(_component_icon_temp, {
+              }, [vue.createElementVNode("div", _hoisted_3$a, [vue.createElementVNode("span", _hoisted_4$9, vue.toDisplayString(item.city), 1 /* TEXT */), vue.createElementVNode("span", _hoisted_5$9, vue.toDisplayString(item.date), 1 /* TEXT */)]), vue.createElementVNode("div", _hoisted_6$9, [vue.createElementVNode("div", _hoisted_7$9, [vue.createVNode(_component_icon_temp, {
                 text: _ctx.getWeatherIcon(item.weather),
                 size: 48
-              }, null, 8 /* PROPS */, ["text"])]), vue.createElementVNode("div", _hoisted_8$7, [vue.createElementVNode("span", _hoisted_9$6, vue.toDisplayString(item.temp), 1 /* TEXT */), _cache[0] || (_cache[0] = vue.createElementVNode("span", {
+              }, null, 8 /* PROPS */, ["text"])]), vue.createElementVNode("div", _hoisted_8$8, [vue.createElementVNode("span", _hoisted_9$7, vue.toDisplayString(item.temp), 1 /* TEXT */), _cache[0] || (_cache[0] = vue.createElementVNode("span", {
                 "class": "data-weather__temp-unit"
-              }, "°C", -1 /* HOISTED */))])]), vue.createElementVNode("div", _hoisted_10$6, [vue.createElementVNode("span", _hoisted_11$5, vue.toDisplayString(item.weather), 1 /* TEXT */), item.wind ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_12$5, vue.toDisplayString(item.wind), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true)]), item.tempLow !== undefined ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_13$5, vue.toDisplayString(item.tempLow) + "° ~ " + vue.toDisplayString(item.tempHigh) + "° ", 1 /* TEXT */)) : vue.createCommentVNode("v-if", true)], 12 /* STYLE, PROPS */, _hoisted_2$9)];
+              }, "°C", -1 /* HOISTED */))])]), vue.createElementVNode("div", _hoisted_10$7, [vue.createElementVNode("span", _hoisted_11$6, vue.toDisplayString(item.weather), 1 /* TEXT */), item.wind ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_12$6, vue.toDisplayString(item.wind), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true)]), item.tempLow !== undefined ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_13$5, vue.toDisplayString(item.tempLow) + "° ~ " + vue.toDisplayString(item.tempHigh) + "° ", 1 /* TEXT */)) : vue.createCommentVNode("v-if", true)], 12 /* STYLE, PROPS */, _hoisted_2$a)];
             }),
             _: 2 /* DYNAMIC */
           }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["md"]);
@@ -34213,10 +40521,10 @@
     }, 8 /* PROPS */, ["gutter"])]);
   }
 
-  script$a.render = render$a;
-  script$a.__file = "packages/data/weather/index.vue";
+  script$b.render = render$b;
+  script$b.__file = "packages/data/weather/index.vue";
 
-  var script$9 = create({
+  var script$a = create({
     name: "data-rank",
     data: function data() {
       return {};
@@ -34272,38 +40580,38 @@
     }
   });
 
-  var _hoisted_1$8 = {
+  var _hoisted_1$9 = {
     "class": "data-rank"
   };
-  var _hoisted_2$8 = {
+  var _hoisted_2$9 = {
     key: 0,
     "class": "data-rank__header"
   };
-  var _hoisted_3$8 = {
+  var _hoisted_3$9 = {
     "class": "data-rank__title"
   };
-  var _hoisted_4$7 = {
+  var _hoisted_4$8 = {
     "class": "data-rank__list"
   };
-  var _hoisted_5$7 = ["onClick"];
-  var _hoisted_6$7 = {
+  var _hoisted_5$8 = ["onClick"];
+  var _hoisted_6$8 = {
     key: 0
   };
-  var _hoisted_7$7 = {
+  var _hoisted_7$8 = {
     key: 1
   };
-  var _hoisted_8$6 = {
+  var _hoisted_8$7 = {
     key: 0,
     "class": "data-rank__avatar"
   };
-  var _hoisted_9$5 = ["src", "alt"];
-  var _hoisted_10$5 = {
+  var _hoisted_9$6 = ["src", "alt"];
+  var _hoisted_10$6 = {
     "class": "data-rank__info"
   };
-  var _hoisted_11$4 = {
+  var _hoisted_11$5 = {
     "class": "data-rank__name"
   };
-  var _hoisted_12$4 = {
+  var _hoisted_12$5 = {
     key: 0,
     "class": "data-rank__desc"
   };
@@ -34318,10 +40626,10 @@
     key: 1,
     "class": "data-rank__bar"
   };
-  function render$9(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$a(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_avue_count_up = vue.resolveComponent("avue-count-up");
     var _component_el_progress = vue.resolveComponent("el-progress");
-    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$8, [_ctx.title ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_2$8, [vue.createElementVNode("span", _hoisted_3$8, vue.toDisplayString(_ctx.title), 1 /* TEXT */)])) : vue.createCommentVNode("v-if", true), vue.createElementVNode("div", _hoisted_4$7, [(vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(_ctx.data, function (item, index) {
+    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$9, [_ctx.title ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_2$9, [vue.createElementVNode("span", _hoisted_3$9, vue.toDisplayString(_ctx.title), 1 /* TEXT */)])) : vue.createCommentVNode("v-if", true), vue.createElementVNode("div", _hoisted_4$8, [(vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(_ctx.data, function (item, index) {
       return vue.openBlock(), vue.createElementBlock("div", {
         "class": "data-rank__item",
         key: index,
@@ -34330,10 +40638,10 @@
         }
       }, [vue.createElementVNode("div", {
         "class": vue.normalizeClass(["data-rank__index", _ctx.getRankClass(index)])
-      }, [index < 3 ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_6$7, vue.toDisplayString(_ctx.getMedal(index)), 1 /* TEXT */)) : (vue.openBlock(), vue.createElementBlock("span", _hoisted_7$7, vue.toDisplayString(index + 1), 1 /* TEXT */))], 2 /* CLASS */), item.avatar ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_8$6, [vue.createElementVNode("img", {
+      }, [index < 3 ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_6$8, vue.toDisplayString(_ctx.getMedal(index)), 1 /* TEXT */)) : (vue.openBlock(), vue.createElementBlock("span", _hoisted_7$8, vue.toDisplayString(index + 1), 1 /* TEXT */))], 2 /* CLASS */), item.avatar ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_8$7, [vue.createElementVNode("img", {
         src: item.avatar,
         alt: item.name
-      }, null, 8 /* PROPS */, _hoisted_9$5)])) : vue.createCommentVNode("v-if", true), vue.createElementVNode("div", _hoisted_10$5, [vue.createElementVNode("div", _hoisted_11$4, vue.toDisplayString(item.name), 1 /* TEXT */), item.desc ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_12$4, vue.toDisplayString(item.desc), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true)]), vue.createElementVNode("div", _hoisted_13$4, [vue.createVNode(_component_avue_count_up, {
+      }, null, 8 /* PROPS */, _hoisted_9$6)])) : vue.createCommentVNode("v-if", true), vue.createElementVNode("div", _hoisted_10$6, [vue.createElementVNode("div", _hoisted_11$5, vue.toDisplayString(item.name), 1 /* TEXT */), item.desc ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_12$5, vue.toDisplayString(item.desc), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true)]), vue.createElementVNode("div", _hoisted_13$4, [vue.createVNode(_component_avue_count_up, {
         animation: _ctx.animation,
         decimals: item.decimals || 0,
         end: item.value
@@ -34342,14 +40650,14 @@
         "show-text": false,
         "stroke-width": 6,
         color: item.color || _ctx.barColor
-      }, null, 8 /* PROPS */, ["percentage", "color"])])) : vue.createCommentVNode("v-if", true)], 8 /* PROPS */, _hoisted_5$7);
+      }, null, 8 /* PROPS */, ["percentage", "color"])])) : vue.createCommentVNode("v-if", true)], 8 /* PROPS */, _hoisted_5$8);
     }), 128 /* KEYED_FRAGMENT */))])]);
   }
 
-  script$9.render = render$9;
-  script$9.__file = "packages/data/rank/index.vue";
+  script$a.render = render$a;
+  script$a.__file = "packages/data/rank/index.vue";
 
-  var script$8 = create({
+  var script$9 = create({
     name: "data-profile",
     data: function data() {
       return {};
@@ -34385,42 +40693,42 @@
     }
   });
 
-  var _hoisted_1$7 = {
+  var _hoisted_1$8 = {
     "class": "data-profile"
   };
-  var _hoisted_2$7 = ["onClick"];
-  var _hoisted_3$7 = {
+  var _hoisted_2$8 = ["onClick"];
+  var _hoisted_3$8 = {
     "class": "data-profile__avatar"
   };
-  var _hoisted_4$6 = ["src", "alt"];
-  var _hoisted_5$6 = {
+  var _hoisted_4$7 = ["src", "alt"];
+  var _hoisted_5$7 = {
     key: 1,
     "class": "data-profile__avatar-text"
   };
-  var _hoisted_6$6 = {
+  var _hoisted_6$7 = {
     "class": "data-profile__name"
   };
-  var _hoisted_7$6 = {
+  var _hoisted_7$7 = {
     key: 1,
     "class": "data-profile__title"
   };
-  var _hoisted_8$5 = {
+  var _hoisted_8$6 = {
     key: 2,
     "class": "data-profile__desc"
   };
-  var _hoisted_9$4 = {
+  var _hoisted_9$5 = {
     key: 3,
     "class": "data-profile__tags"
   };
-  var _hoisted_10$4 = {
+  var _hoisted_10$5 = {
     key: 4,
     "class": "data-profile__contact"
   };
-  var _hoisted_11$3 = {
+  var _hoisted_11$4 = {
     key: 0,
     "class": "data-profile__contact-item"
   };
-  var _hoisted_12$3 = {
+  var _hoisted_12$4 = {
     key: 1,
     "class": "data-profile__contact-item"
   };
@@ -34438,12 +40746,12 @@
     key: 6,
     "class": "data-profile__actions"
   };
-  function render$8(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$9(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_tag = vue.resolveComponent("el-tag");
     var _component_el_button = vue.resolveComponent("el-button");
     var _component_el_col = vue.resolveComponent("el-col");
     var _component_el_row = vue.resolveComponent("el-row");
-    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$7, [vue.createVNode(_component_el_row, {
+    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$8, [vue.createVNode(_component_el_row, {
       gutter: _ctx.gutter
     }, {
       "default": vue.withCtx(function () {
@@ -34467,11 +40775,11 @@
                 style: vue.normalizeStyle({
                   backgroundImage: 'url(' + item.cover + ')'
                 })
-              }, null, 4 /* STYLE */)) : vue.createCommentVNode("v-if", true), vue.createElementVNode("div", _hoisted_3$7, [item.avatar ? (vue.openBlock(), vue.createElementBlock("img", {
+              }, null, 4 /* STYLE */)) : vue.createCommentVNode("v-if", true), vue.createElementVNode("div", _hoisted_3$8, [item.avatar ? (vue.openBlock(), vue.createElementBlock("img", {
                 key: 0,
                 src: item.avatar,
                 alt: item.name
-              }, null, 8 /* PROPS */, _hoisted_4$6)) : (vue.openBlock(), vue.createElementBlock("span", _hoisted_5$6, vue.toDisplayString(_ctx.getAvatarText(item.name)), 1 /* TEXT */))]), vue.createElementVNode("div", _hoisted_6$6, vue.toDisplayString(item.name), 1 /* TEXT */), item.title ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_7$6, vue.toDisplayString(item.title), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true), item.desc ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_8$5, vue.toDisplayString(item.desc), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true), item.tags && item.tags.length ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_9$4, [(vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(item.tags, function (tag, idx) {
+              }, null, 8 /* PROPS */, _hoisted_4$7)) : (vue.openBlock(), vue.createElementBlock("span", _hoisted_5$7, vue.toDisplayString(_ctx.getAvatarText(item.name)), 1 /* TEXT */))]), vue.createElementVNode("div", _hoisted_6$7, vue.toDisplayString(item.name), 1 /* TEXT */), item.title ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_7$7, vue.toDisplayString(item.title), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true), item.desc ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_8$6, vue.toDisplayString(item.desc), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true), item.tags && item.tags.length ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_9$5, [(vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(item.tags, function (tag, idx) {
                 return vue.openBlock(), vue.createBlock(_component_el_tag, {
                   key: idx,
                   size: "small",
@@ -34482,9 +40790,9 @@
                   }),
                   _: 2 /* DYNAMIC */
                 }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["type"]);
-              }), 128 /* KEYED_FRAGMENT */))])) : vue.createCommentVNode("v-if", true), item.phone || item.email ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_10$4, [item.phone ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_11$3, [_cache[0] || (_cache[0] = vue.createElementVNode("span", {
+              }), 128 /* KEYED_FRAGMENT */))])) : vue.createCommentVNode("v-if", true), item.phone || item.email ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_10$5, [item.phone ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_11$4, [_cache[0] || (_cache[0] = vue.createElementVNode("span", {
                 "class": "data-profile__contact-icon"
-              }, "📱", -1 /* HOISTED */)), vue.createElementVNode("span", null, vue.toDisplayString(item.phone), 1 /* TEXT */)])) : vue.createCommentVNode("v-if", true), item.email ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_12$3, [_cache[1] || (_cache[1] = vue.createElementVNode("span", {
+              }, "📱", -1 /* HOISTED */)), vue.createElementVNode("span", null, vue.toDisplayString(item.phone), 1 /* TEXT */)])) : vue.createCommentVNode("v-if", true), item.email ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_12$4, [_cache[1] || (_cache[1] = vue.createElementVNode("span", {
                 "class": "data-profile__contact-icon"
               }, "📧", -1 /* HOISTED */)), vue.createElementVNode("span", null, vue.toDisplayString(item.email), 1 /* TEXT */)])) : vue.createCommentVNode("v-if", true)])) : vue.createCommentVNode("v-if", true), item.stats && item.stats.length ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_13$3, [(vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(item.stats, function (stat, idx) {
                 return vue.openBlock(), vue.createElementBlock("div", {
@@ -34505,7 +40813,7 @@
                   }),
                   _: 2 /* DYNAMIC */
                 }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["type", "onClick"]);
-              }), 128 /* KEYED_FRAGMENT */))])) : vue.createCommentVNode("v-if", true)], 12 /* STYLE, PROPS */, _hoisted_2$7)];
+              }), 128 /* KEYED_FRAGMENT */))])) : vue.createCommentVNode("v-if", true)], 12 /* STYLE, PROPS */, _hoisted_2$8)];
             }),
             _: 2 /* DYNAMIC */
           }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["md"]);
@@ -34515,10 +40823,10 @@
     }, 8 /* PROPS */, ["gutter"])]);
   }
 
-  script$8.render = render$8;
-  script$8.__file = "packages/data/profile/index.vue";
+  script$9.render = render$9;
+  script$9.__file = "packages/data/profile/index.vue";
 
-  var script$7 = create({
+  var script$8 = create({
     name: "data-product",
     mixins: [locale],
     data: function data() {
@@ -34570,39 +40878,39 @@
     }
   });
 
-  var _hoisted_1$6 = {
+  var _hoisted_1$7 = {
     "class": "data-product"
   };
-  var _hoisted_2$6 = ["onClick"];
-  var _hoisted_3$6 = {
+  var _hoisted_2$7 = ["onClick"];
+  var _hoisted_3$7 = {
     "class": "data-product__img"
   };
-  var _hoisted_4$5 = ["src", "alt"];
-  var _hoisted_5$5 = {
+  var _hoisted_4$6 = ["src", "alt"];
+  var _hoisted_5$6 = {
     "class": "data-product__content"
   };
-  var _hoisted_6$5 = {
+  var _hoisted_6$6 = {
     "class": "data-product__name"
   };
-  var _hoisted_7$5 = {
+  var _hoisted_7$6 = {
     key: 0,
     "class": "data-product__desc"
   };
-  var _hoisted_8$4 = {
+  var _hoisted_8$5 = {
     key: 1,
     "class": "data-product__rating"
   };
-  var _hoisted_9$3 = {
+  var _hoisted_9$4 = {
     "class": "data-product__rating-value"
   };
-  var _hoisted_10$3 = {
+  var _hoisted_10$4 = {
     key: 0,
     "class": "data-product__rating-count"
   };
-  var _hoisted_11$2 = {
+  var _hoisted_11$3 = {
     "class": "data-product__price"
   };
-  var _hoisted_12$2 = {
+  var _hoisted_12$3 = {
     "class": "data-product__price-current"
   };
   var _hoisted_13$2 = {
@@ -34630,12 +40938,12 @@
     key: 3,
     "class": "data-product__actions"
   };
-  function render$7(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$8(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_rate = vue.resolveComponent("el-rate");
     var _component_el_button = vue.resolveComponent("el-button");
     var _component_el_col = vue.resolveComponent("el-col");
     var _component_el_row = vue.resolveComponent("el-row");
-    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$6, [vue.createVNode(_component_el_row, {
+    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$7, [vue.createVNode(_component_el_row, {
       gutter: _ctx.gutter
     }, {
       "default": vue.withCtx(function () {
@@ -34652,23 +40960,23 @@
                 onClick: function onClick($event) {
                   return item.click && item.click(item);
                 }
-              }, [vue.createElementVNode("div", _hoisted_3$6, [vue.createElementVNode("img", {
+              }, [vue.createElementVNode("div", _hoisted_3$7, [vue.createElementVNode("img", {
                 src: item.img,
                 alt: item.name
-              }, null, 8 /* PROPS */, _hoisted_4$5), item.tag ? (vue.openBlock(), vue.createElementBlock("div", {
+              }, null, 8 /* PROPS */, _hoisted_4$6), item.tag ? (vue.openBlock(), vue.createElementBlock("div", {
                 key: 0,
                 "class": "data-product__tag",
                 style: vue.normalizeStyle({
                   backgroundColor: item.tagColor || '#f56c6c'
                 })
-              }, vue.toDisplayString(item.tag), 5 /* TEXT, STYLE */)) : vue.createCommentVNode("v-if", true)]), vue.createElementVNode("div", _hoisted_5$5, [vue.createElementVNode("div", _hoisted_6$5, vue.toDisplayString(item.name), 1 /* TEXT */), item.desc ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_7$5, vue.toDisplayString(item.desc), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true), item.rating !== undefined ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_8$4, [vue.createVNode(_component_el_rate, {
+              }, vue.toDisplayString(item.tag), 5 /* TEXT, STYLE */)) : vue.createCommentVNode("v-if", true)]), vue.createElementVNode("div", _hoisted_5$6, [vue.createElementVNode("div", _hoisted_6$6, vue.toDisplayString(item.name), 1 /* TEXT */), item.desc ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_7$6, vue.toDisplayString(item.desc), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true), item.rating !== undefined ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_8$5, [vue.createVNode(_component_el_rate, {
                 modelValue: item.rating,
                 "onUpdate:modelValue": function onUpdateModelValue($event) {
                   return item.rating = $event;
                 },
                 disabled: "",
                 colors: _ctx.ratingColors
-              }, null, 8 /* PROPS */, ["modelValue", "onUpdate:modelValue", "colors"]), vue.createElementVNode("span", _hoisted_9$3, vue.toDisplayString(item.rating), 1 /* TEXT */), item.ratingCount ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_10$3, "(" + vue.toDisplayString(item.ratingCount) + ")", 1 /* TEXT */)) : vue.createCommentVNode("v-if", true)])) : vue.createCommentVNode("v-if", true), vue.createElementVNode("div", _hoisted_11$2, [vue.createElementVNode("span", _hoisted_12$2, [vue.createElementVNode("span", _hoisted_13$2, vue.toDisplayString(_ctx.priceSymbol), 1 /* TEXT */), vue.createTextVNode(" " + vue.toDisplayString(item.price), 1 /* TEXT */)]), item.originalPrice ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_14$2, vue.toDisplayString(_ctx.priceSymbol) + vue.toDisplayString(item.originalPrice), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true), item.discount ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_15$2, vue.toDisplayString(item.discount), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true)]), item.sales || item.stock ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_16$1, [item.sales ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_17$1, vue.toDisplayString(_ctx.t('product.sold', {
+              }, null, 8 /* PROPS */, ["modelValue", "onUpdate:modelValue", "colors"]), vue.createElementVNode("span", _hoisted_9$4, vue.toDisplayString(item.rating), 1 /* TEXT */), item.ratingCount ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_10$4, "(" + vue.toDisplayString(item.ratingCount) + ")", 1 /* TEXT */)) : vue.createCommentVNode("v-if", true)])) : vue.createCommentVNode("v-if", true), vue.createElementVNode("div", _hoisted_11$3, [vue.createElementVNode("span", _hoisted_12$3, [vue.createElementVNode("span", _hoisted_13$2, vue.toDisplayString(_ctx.priceSymbol), 1 /* TEXT */), vue.createTextVNode(" " + vue.toDisplayString(item.price), 1 /* TEXT */)]), item.originalPrice ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_14$2, vue.toDisplayString(_ctx.priceSymbol) + vue.toDisplayString(item.originalPrice), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true), item.discount ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_15$2, vue.toDisplayString(item.discount), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true)]), item.sales || item.stock ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_16$1, [item.sales ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_17$1, vue.toDisplayString(_ctx.t('product.sold', {
                 value: item.sales
               })), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true), item.stock ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_18, vue.toDisplayString(_ctx.t('product.stock', {
                 value: item.stock
@@ -34694,7 +41002,7 @@
                   return [vue.createTextVNode(vue.toDisplayString(_ctx.t('product.addToCart')), 1 /* TEXT */)];
                 }),
                 _: 2 /* DYNAMIC */
-              }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["onClick"])) : vue.createCommentVNode("v-if", true)])) : vue.createCommentVNode("v-if", true)])], 8 /* PROPS */, _hoisted_2$6)];
+              }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["onClick"])) : vue.createCommentVNode("v-if", true)])) : vue.createCommentVNode("v-if", true)])], 8 /* PROPS */, _hoisted_2$7)];
             }),
             _: 2 /* DYNAMIC */
           }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["md"]);
@@ -34704,10 +41012,10 @@
     }, 8 /* PROPS */, ["gutter"])]);
   }
 
-  script$7.render = render$7;
-  script$7.__file = "packages/data/product/index.vue";
+  script$8.render = render$8;
+  script$8.__file = "packages/data/product/index.vue";
 
-  var script$6 = create({
+  var script$7 = create({
     name: "data-countdown",
     mixins: [locale],
     data: function data() {
@@ -34749,43 +41057,43 @@
     }
   });
 
-  var _hoisted_1$5 = {
+  var _hoisted_1$6 = {
     "class": "data-countdown"
   };
-  var _hoisted_2$5 = {
+  var _hoisted_2$6 = {
     key: 0,
     "class": "data-countdown__title"
   };
-  var _hoisted_3$5 = {
+  var _hoisted_3$6 = {
     "class": "data-countdown__timer"
   };
-  var _hoisted_4$4 = {
+  var _hoisted_4$5 = {
     key: 0,
     "class": "data-countdown__block"
   };
-  var _hoisted_5$4 = {
+  var _hoisted_5$5 = {
     "class": "data-countdown__number"
   };
-  var _hoisted_6$4 = {
+  var _hoisted_6$5 = {
     "class": "data-countdown__label"
   };
-  var _hoisted_7$4 = {
+  var _hoisted_7$5 = {
     key: 1,
     "class": "data-countdown__separator"
   };
-  var _hoisted_8$3 = {
+  var _hoisted_8$4 = {
     "class": "data-countdown__block"
   };
-  var _hoisted_9$2 = {
+  var _hoisted_9$3 = {
     "class": "data-countdown__number"
   };
-  var _hoisted_10$2 = {
+  var _hoisted_10$3 = {
     "class": "data-countdown__label"
   };
-  var _hoisted_11$1 = {
+  var _hoisted_11$2 = {
     "class": "data-countdown__block"
   };
-  var _hoisted_12$1 = {
+  var _hoisted_12$2 = {
     "class": "data-countdown__number"
   };
   var _hoisted_13$1 = {
@@ -34804,10 +41112,10 @@
     key: 1,
     "class": "data-countdown__desc"
   };
-  function render$6(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$7(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_col = vue.resolveComponent("el-col");
     var _component_el_row = vue.resolveComponent("el-row");
-    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$5, [vue.createVNode(_component_el_row, {
+    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$6, [vue.createVNode(_component_el_row, {
       gutter: _ctx.gutter
     }, {
       "default": vue.withCtx(function () {
@@ -34822,9 +41130,9 @@
               return [vue.createElementVNode("div", {
                 "class": "data-countdown__item",
                 style: vue.normalizeStyle(_ctx.getItemStyle(item))
-              }, [item.title ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_2$5, vue.toDisplayString(item.title), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true), vue.createElementVNode("div", _hoisted_3$5, [_ctx.showDays ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_4$4, [vue.createElementVNode("span", _hoisted_5$4, vue.toDisplayString(_ctx.formatNumber(item.days || 0)), 1 /* TEXT */), vue.createElementVNode("span", _hoisted_6$4, vue.toDisplayString(_ctx.t('countdown.day')), 1 /* TEXT */)])) : vue.createCommentVNode("v-if", true), _ctx.showDays ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_7$4, ":")) : vue.createCommentVNode("v-if", true), vue.createElementVNode("div", _hoisted_8$3, [vue.createElementVNode("span", _hoisted_9$2, vue.toDisplayString(_ctx.formatNumber(item.hours || 0)), 1 /* TEXT */), vue.createElementVNode("span", _hoisted_10$2, vue.toDisplayString(_ctx.t('countdown.hour')), 1 /* TEXT */)]), _cache[0] || (_cache[0] = vue.createElementVNode("span", {
+              }, [item.title ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_2$6, vue.toDisplayString(item.title), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true), vue.createElementVNode("div", _hoisted_3$6, [_ctx.showDays ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_4$5, [vue.createElementVNode("span", _hoisted_5$5, vue.toDisplayString(_ctx.formatNumber(item.days || 0)), 1 /* TEXT */), vue.createElementVNode("span", _hoisted_6$5, vue.toDisplayString(_ctx.t('countdown.day')), 1 /* TEXT */)])) : vue.createCommentVNode("v-if", true), _ctx.showDays ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_7$5, ":")) : vue.createCommentVNode("v-if", true), vue.createElementVNode("div", _hoisted_8$4, [vue.createElementVNode("span", _hoisted_9$3, vue.toDisplayString(_ctx.formatNumber(item.hours || 0)), 1 /* TEXT */), vue.createElementVNode("span", _hoisted_10$3, vue.toDisplayString(_ctx.t('countdown.hour')), 1 /* TEXT */)]), _cache[0] || (_cache[0] = vue.createElementVNode("span", {
                 "class": "data-countdown__separator"
-              }, ":", -1 /* HOISTED */)), vue.createElementVNode("div", _hoisted_11$1, [vue.createElementVNode("span", _hoisted_12$1, vue.toDisplayString(_ctx.formatNumber(item.minutes || 0)), 1 /* TEXT */), vue.createElementVNode("span", _hoisted_13$1, vue.toDisplayString(_ctx.t('countdown.minute')), 1 /* TEXT */)]), _cache[1] || (_cache[1] = vue.createElementVNode("span", {
+              }, ":", -1 /* HOISTED */)), vue.createElementVNode("div", _hoisted_11$2, [vue.createElementVNode("span", _hoisted_12$2, vue.toDisplayString(_ctx.formatNumber(item.minutes || 0)), 1 /* TEXT */), vue.createElementVNode("span", _hoisted_13$1, vue.toDisplayString(_ctx.t('countdown.minute')), 1 /* TEXT */)]), _cache[1] || (_cache[1] = vue.createElementVNode("span", {
                 "class": "data-countdown__separator"
               }, ":", -1 /* HOISTED */)), vue.createElementVNode("div", _hoisted_14$1, [vue.createElementVNode("span", _hoisted_15$1, vue.toDisplayString(_ctx.formatNumber(item.seconds || 0)), 1 /* TEXT */), vue.createElementVNode("span", _hoisted_16, vue.toDisplayString(_ctx.t('countdown.second')), 1 /* TEXT */)])]), item.desc ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_17, vue.toDisplayString(item.desc), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true)], 4 /* STYLE */)];
             }),
@@ -34836,10 +41144,10 @@
     }, 8 /* PROPS */, ["gutter"])]);
   }
 
-  script$6.render = render$6;
-  script$6.__file = "packages/data/countdown/index.vue";
+  script$7.render = render$7;
+  script$7.__file = "packages/data/countdown/index.vue";
 
-  var script$5 = create({
+  var script$6 = create({
     name: "data-notice",
     mixins: [locale],
     data: function data() {
@@ -34878,38 +41186,38 @@
     }
   });
 
-  var _hoisted_1$4 = {
+  var _hoisted_1$5 = {
     "class": "data-notice"
   };
-  var _hoisted_2$4 = {
+  var _hoisted_2$5 = {
     key: 0,
     "class": "data-notice__header"
   };
-  var _hoisted_3$4 = {
+  var _hoisted_3$5 = {
     "class": "data-notice__title"
   };
-  var _hoisted_4$3 = {
+  var _hoisted_4$4 = {
     "class": "data-notice__list"
   };
-  var _hoisted_5$3 = ["onClick"];
-  var _hoisted_6$3 = {
+  var _hoisted_5$4 = ["onClick"];
+  var _hoisted_6$4 = {
     "class": "data-notice__content"
   };
-  var _hoisted_7$3 = {
+  var _hoisted_7$4 = {
     "class": "data-notice__text"
   };
-  var _hoisted_8$2 = {
+  var _hoisted_8$3 = {
     key: 0,
     "class": "data-notice__date"
   };
-  function render$5(_ctx, _cache, $props, $setup, $data, $options) {
-    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$4, [_ctx.title ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_2$4, [vue.createElementVNode("span", _hoisted_3$4, vue.toDisplayString(_ctx.title), 1 /* TEXT */), _ctx.showMore ? (vue.openBlock(), vue.createElementBlock("span", {
+  function render$6(_ctx, _cache, $props, $setup, $data, $options) {
+    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$5, [_ctx.title ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_2$5, [vue.createElementVNode("span", _hoisted_3$5, vue.toDisplayString(_ctx.title), 1 /* TEXT */), _ctx.showMore ? (vue.openBlock(), vue.createElementBlock("span", {
       key: 0,
       "class": "data-notice__more",
       onClick: _cache[0] || (_cache[0] = function () {
         return _ctx.handleMore && _ctx.handleMore.apply(_ctx, arguments);
       })
-    }, vue.toDisplayString(_ctx.moreText), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true)])) : vue.createCommentVNode("v-if", true), vue.createElementVNode("div", _hoisted_4$3, [(vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(_ctx.data, function (item, index) {
+    }, vue.toDisplayString(_ctx.moreText), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true)])) : vue.createCommentVNode("v-if", true), vue.createElementVNode("div", _hoisted_4$4, [(vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(_ctx.data, function (item, index) {
       return vue.openBlock(), vue.createElementBlock("div", {
         "class": "data-notice__item",
         key: index,
@@ -34922,19 +41230,19 @@
         style: vue.normalizeStyle({
           backgroundColor: item.tagColor || '#409eff'
         })
-      }, vue.toDisplayString(item.tag), 5 /* TEXT, STYLE */)) : vue.createCommentVNode("v-if", true), vue.createElementVNode("div", _hoisted_6$3, [vue.createElementVNode("div", _hoisted_7$3, vue.toDisplayString(item.title), 1 /* TEXT */), item.date ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_8$2, vue.toDisplayString(item.date), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true)])], 8 /* PROPS */, _hoisted_5$3);
+      }, vue.toDisplayString(item.tag), 5 /* TEXT, STYLE */)) : vue.createCommentVNode("v-if", true), vue.createElementVNode("div", _hoisted_6$4, [vue.createElementVNode("div", _hoisted_7$4, vue.toDisplayString(item.title), 1 /* TEXT */), item.date ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_8$3, vue.toDisplayString(item.date), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true)])], 8 /* PROPS */, _hoisted_5$4);
     }), 128 /* KEYED_FRAGMENT */))])]);
   }
 
-  script$5.render = render$5;
-  script$5.__file = "packages/data/notice/index.vue";
+  script$6.render = render$6;
+  script$6.__file = "packages/data/notice/index.vue";
 
   var PRIORITY_TYPES = {
     high: 'danger',
     medium: 'warning',
     low: 'info'
   };
-  var script$4 = create({
+  var script$5 = create({
     name: "data-task",
     mixins: [locale],
     data: function data() {
@@ -34987,48 +41295,48 @@
     }
   });
 
-  var _hoisted_1$3 = {
+  var _hoisted_1$4 = {
     "class": "data-task"
   };
-  var _hoisted_2$3 = {
+  var _hoisted_2$4 = {
     key: 0,
     "class": "data-task__header"
   };
-  var _hoisted_3$3 = {
+  var _hoisted_3$4 = {
     "class": "data-task__title"
   };
-  var _hoisted_4$2 = {
+  var _hoisted_4$3 = {
     "class": "data-task__count"
   };
-  var _hoisted_5$2 = {
+  var _hoisted_5$3 = {
     "class": "data-task__progress"
   };
-  var _hoisted_6$2 = {
+  var _hoisted_6$3 = {
     "class": "data-task__list"
   };
-  var _hoisted_7$2 = {
+  var _hoisted_7$3 = {
     "class": "data-task__content"
   };
-  var _hoisted_8$1 = {
+  var _hoisted_8$2 = {
     "class": "data-task__text"
   };
-  var _hoisted_9$1 = {
+  var _hoisted_9$2 = {
     key: 0,
     "class": "data-task__meta"
   };
-  var _hoisted_10$1 = {
+  var _hoisted_10$2 = {
     key: 0,
     "class": "data-task__deadline"
   };
-  function render$4(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$5(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_progress = vue.resolveComponent("el-progress");
     var _component_el_checkbox = vue.resolveComponent("el-checkbox");
     var _component_el_tag = vue.resolveComponent("el-tag");
-    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$3, [_ctx.title ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_2$3, [vue.createElementVNode("span", _hoisted_3$3, vue.toDisplayString(_ctx.title), 1 /* TEXT */), vue.createElementVNode("span", _hoisted_4$2, vue.toDisplayString(_ctx.completedCount) + "/" + vue.toDisplayString(_ctx.data.length), 1 /* TEXT */)])) : vue.createCommentVNode("v-if", true), vue.createElementVNode("div", _hoisted_5$2, [vue.createVNode(_component_el_progress, {
+    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$4, [_ctx.title ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_2$4, [vue.createElementVNode("span", _hoisted_3$4, vue.toDisplayString(_ctx.title), 1 /* TEXT */), vue.createElementVNode("span", _hoisted_4$3, vue.toDisplayString(_ctx.completedCount) + "/" + vue.toDisplayString(_ctx.data.length), 1 /* TEXT */)])) : vue.createCommentVNode("v-if", true), vue.createElementVNode("div", _hoisted_5$3, [vue.createVNode(_component_el_progress, {
       percentage: _ctx.progressPercent,
       "stroke-width": 8,
       "show-text": false
-    }, null, 8 /* PROPS */, ["percentage"])]), vue.createElementVNode("div", _hoisted_6$2, [(vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(_ctx.data, function (item, index) {
+    }, null, 8 /* PROPS */, ["percentage"])]), vue.createElementVNode("div", _hoisted_6$3, [(vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(_ctx.data, function (item, index) {
       return vue.openBlock(), vue.createElementBlock("div", {
         "class": vue.normalizeClass(["data-task__item", {
           'is-completed': item.completed
@@ -35042,7 +41350,7 @@
         onChange: function onChange($event) {
           return _ctx.handleChange(item, index);
         }
-      }, null, 8 /* PROPS */, ["modelValue", "onUpdate:modelValue", "onChange"]), vue.createElementVNode("div", _hoisted_7$2, [vue.createElementVNode("div", _hoisted_8$1, vue.toDisplayString(item.title), 1 /* TEXT */), item.deadline || item.priority ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_9$1, [item.deadline ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_10$1, vue.toDisplayString(item.deadline), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true), item.priority ? (vue.openBlock(), vue.createBlock(_component_el_tag, {
+      }, null, 8 /* PROPS */, ["modelValue", "onUpdate:modelValue", "onChange"]), vue.createElementVNode("div", _hoisted_7$3, [vue.createElementVNode("div", _hoisted_8$2, vue.toDisplayString(item.title), 1 /* TEXT */), item.deadline || item.priority ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_9$2, [item.deadline ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_10$2, vue.toDisplayString(item.deadline), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true), item.priority ? (vue.openBlock(), vue.createBlock(_component_el_tag, {
         key: 1,
         size: "small",
         type: _ctx.getPriorityType(item.priority)
@@ -35055,13 +41363,13 @@
     }), 128 /* KEYED_FRAGMENT */))])]);
   }
 
-  script$4.render = render$4;
-  script$4.__file = "packages/data/task/index.vue";
+  script$5.render = render$5;
+  script$5.__file = "packages/data/task/index.vue";
 
-  var script$3 = create({
+  var script$4 = create({
     name: "data-list",
     components: {
-      iconTemp: script$1c
+      iconTemp: script$1d
     },
     data: function data() {
       return {};
@@ -35090,39 +41398,39 @@
     }
   });
 
-  var _hoisted_1$2 = {
+  var _hoisted_1$3 = {
     "class": "data-list"
   };
-  var _hoisted_2$2 = {
+  var _hoisted_2$3 = {
     key: 0,
     "class": "data-list__header"
   };
-  var _hoisted_3$2 = {
+  var _hoisted_3$3 = {
     "class": "data-list__title"
   };
-  var _hoisted_4$1 = {
+  var _hoisted_4$2 = {
     key: 0,
     "class": "data-list__extra"
   };
-  var _hoisted_5$1 = {
+  var _hoisted_5$2 = {
     "class": "data-list__content"
   };
-  var _hoisted_6$1 = ["onClick"];
-  var _hoisted_7$1 = {
+  var _hoisted_6$2 = ["onClick"];
+  var _hoisted_7$2 = {
     key: 0,
     "class": "data-list__avatar"
   };
-  var _hoisted_8 = ["src", "alt"];
-  var _hoisted_9 = {
+  var _hoisted_8$1 = ["src", "alt"];
+  var _hoisted_9$1 = {
     "class": "data-list__body"
   };
-  var _hoisted_10 = {
+  var _hoisted_10$1 = {
     "class": "data-list__title-row"
   };
-  var _hoisted_11 = {
+  var _hoisted_11$1 = {
     "class": "data-list__name"
   };
-  var _hoisted_12 = {
+  var _hoisted_12$1 = {
     key: 0,
     "class": "data-list__desc"
   };
@@ -35138,22 +41446,22 @@
     key: 2,
     "class": "data-list__action"
   };
-  function render$3(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$4(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_icon_temp = vue.resolveComponent("icon-temp");
     var _component_el_tag = vue.resolveComponent("el-tag");
     var _component_el_button = vue.resolveComponent("el-button");
-    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$2, [_ctx.title ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_2$2, [vue.createElementVNode("span", _hoisted_3$2, vue.toDisplayString(_ctx.title), 1 /* TEXT */), _ctx.$slots.extra ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_4$1, [vue.renderSlot(_ctx.$slots, "extra")])) : vue.createCommentVNode("v-if", true)])) : vue.createCommentVNode("v-if", true), vue.createElementVNode("div", _hoisted_5$1, [(vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(_ctx.data, function (item, index) {
+    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$3, [_ctx.title ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_2$3, [vue.createElementVNode("span", _hoisted_3$3, vue.toDisplayString(_ctx.title), 1 /* TEXT */), _ctx.$slots.extra ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_4$2, [vue.renderSlot(_ctx.$slots, "extra")])) : vue.createCommentVNode("v-if", true)])) : vue.createCommentVNode("v-if", true), vue.createElementVNode("div", _hoisted_5$2, [(vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(_ctx.data, function (item, index) {
       return vue.openBlock(), vue.createElementBlock("div", {
         "class": "data-list__item",
         key: index,
         onClick: function onClick($event) {
           return _ctx.handleClick(item);
         }
-      }, [item.avatar || item.icon ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_7$1, [item.avatar ? (vue.openBlock(), vue.createElementBlock("img", {
+      }, [item.avatar || item.icon ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_7$2, [item.avatar ? (vue.openBlock(), vue.createElementBlock("img", {
         key: 0,
         src: item.avatar,
         alt: item.title
-      }, null, 8 /* PROPS */, _hoisted_8)) : item.icon ? (vue.openBlock(), vue.createBlock(_component_icon_temp, {
+      }, null, 8 /* PROPS */, _hoisted_8$1)) : item.icon ? (vue.openBlock(), vue.createBlock(_component_icon_temp, {
         key: 1,
         text: item.icon,
         color: item.iconColor,
@@ -35161,7 +41469,7 @@
         "icon-style": {
           color: item.iconColor
         }
-      }, null, 8 /* PROPS */, ["text", "color", "icon-style"])) : vue.createCommentVNode("v-if", true)])) : vue.createCommentVNode("v-if", true), vue.createElementVNode("div", _hoisted_9, [vue.createElementVNode("div", _hoisted_10, [vue.createElementVNode("span", _hoisted_11, vue.toDisplayString(item.title), 1 /* TEXT */), item.tag ? (vue.openBlock(), vue.createBlock(_component_el_tag, {
+      }, null, 8 /* PROPS */, ["text", "color", "icon-style"])) : vue.createCommentVNode("v-if", true)])) : vue.createCommentVNode("v-if", true), vue.createElementVNode("div", _hoisted_9$1, [vue.createElementVNode("div", _hoisted_10$1, [vue.createElementVNode("span", _hoisted_11$1, vue.toDisplayString(item.title), 1 /* TEXT */), item.tag ? (vue.openBlock(), vue.createBlock(_component_el_tag, {
         key: 0,
         size: "small",
         type: item.tagType || ''
@@ -35170,7 +41478,7 @@
           return [vue.createTextVNode(vue.toDisplayString(item.tag), 1 /* TEXT */)];
         }),
         _: 2 /* DYNAMIC */
-      }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["type"])) : vue.createCommentVNode("v-if", true)]), item.desc ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_12, vue.toDisplayString(item.desc), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true)]), item.extra ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_13, [vue.createElementVNode("span", {
+      }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["type"])) : vue.createCommentVNode("v-if", true)]), item.desc ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_12$1, vue.toDisplayString(item.desc), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true)]), item.extra ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_13, [vue.createElementVNode("span", {
         "class": "data-list__value",
         style: vue.normalizeStyle({
           color: item.valueColor
@@ -35189,14 +41497,14 @@
           }),
           _: 2 /* DYNAMIC */
         }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["type", "onClick"]);
-      }), 128 /* KEYED_FRAGMENT */))])) : vue.createCommentVNode("v-if", true)], 8 /* PROPS */, _hoisted_6$1);
+      }), 128 /* KEYED_FRAGMENT */))])) : vue.createCommentVNode("v-if", true)], 8 /* PROPS */, _hoisted_6$2);
     }), 128 /* KEYED_FRAGMENT */))])]);
   }
 
-  script$3.render = render$3;
-  script$3.__file = "packages/data/list/index.vue";
+  script$4.render = render$4;
+  script$4.__file = "packages/data/list/index.vue";
 
-  var script$2 = create({
+  var script$3 = create({
     name: "data-dashboard",
     data: function data() {
       return {};
@@ -35232,36 +41540,36 @@
     }
   });
 
-  var _hoisted_1$1 = {
+  var _hoisted_1$2 = {
     "class": "data-dashboard"
   };
-  var _hoisted_2$1 = {
+  var _hoisted_2$2 = {
     "class": "data-dashboard__header"
   };
-  var _hoisted_3$1 = {
+  var _hoisted_3$2 = {
     "class": "data-dashboard__title"
   };
-  var _hoisted_4 = {
+  var _hoisted_4$1 = {
     "class": "data-dashboard__value"
   };
-  var _hoisted_5 = {
+  var _hoisted_5$1 = {
     key: 0,
     "class": "data-dashboard__unit"
   };
-  var _hoisted_6 = {
+  var _hoisted_6$1 = {
     key: 0,
     "class": "data-dashboard__chart"
   };
-  var _hoisted_7 = {
+  var _hoisted_7$1 = {
     key: 1,
     "class": "data-dashboard__footer"
   };
-  function render$2(_ctx, _cache, $props, $setup, $data, $options) {
+  function render$3(_ctx, _cache, $props, $setup, $data, $options) {
     var _component_el_tag = vue.resolveComponent("el-tag");
     var _component_avue_count_up = vue.resolveComponent("avue-count-up");
     var _component_el_col = vue.resolveComponent("el-col");
     var _component_el_row = vue.resolveComponent("el-row");
-    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$1, [vue.createVNode(_component_el_row, {
+    return vue.openBlock(), vue.createElementBlock("div", _hoisted_1$2, [vue.createVNode(_component_el_row, {
       gutter: _ctx.gutter
     }, {
       "default": vue.withCtx(function () {
@@ -35276,7 +41584,7 @@
               return [vue.createElementVNode("div", {
                 "class": "data-dashboard__item",
                 style: vue.normalizeStyle(_ctx.getItemStyle(item))
-              }, [vue.createElementVNode("div", _hoisted_2$1, [vue.createElementVNode("span", _hoisted_3$1, vue.toDisplayString(item.title), 1 /* TEXT */), item.status ? (vue.openBlock(), vue.createBlock(_component_el_tag, {
+              }, [vue.createElementVNode("div", _hoisted_2$2, [vue.createElementVNode("span", _hoisted_3$2, vue.toDisplayString(item.title), 1 /* TEXT */), item.status ? (vue.openBlock(), vue.createBlock(_component_el_tag, {
                 key: 0,
                 size: "small",
                 type: item.statusType || ''
@@ -35285,11 +41593,11 @@
                   return [vue.createTextVNode(vue.toDisplayString(item.status), 1 /* TEXT */)];
                 }),
                 _: 2 /* DYNAMIC */
-              }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["type"])) : vue.createCommentVNode("v-if", true)]), vue.createElementVNode("div", _hoisted_4, [vue.createVNode(_component_avue_count_up, {
+              }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["type"])) : vue.createCommentVNode("v-if", true)]), vue.createElementVNode("div", _hoisted_4$1, [vue.createVNode(_component_avue_count_up, {
                 animation: _ctx.animation,
                 decimals: item.decimals || 0,
                 end: item.value
-              }, null, 8 /* PROPS */, ["animation", "decimals", "end"]), item.unit ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_5, vue.toDisplayString(item.unit), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true)]), item.chartData ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_6, [(vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(item.chartData, function (bar, idx) {
+              }, null, 8 /* PROPS */, ["animation", "decimals", "end"]), item.unit ? (vue.openBlock(), vue.createElementBlock("span", _hoisted_5$1, vue.toDisplayString(item.unit), 1 /* TEXT */)) : vue.createCommentVNode("v-if", true)]), item.chartData ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_6$1, [(vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(item.chartData, function (bar, idx) {
                 return vue.openBlock(), vue.createElementBlock("div", {
                   "class": "data-dashboard__bar",
                   key: idx,
@@ -35298,7 +41606,7 @@
                     backgroundColor: item.chartColor || '#409eff'
                   })
                 }, null, 4 /* STYLE */);
-              }), 128 /* KEYED_FRAGMENT */))])) : vue.createCommentVNode("v-if", true), item.footerText ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_7, [vue.createElementVNode("span", null, vue.toDisplayString(item.footerText), 1 /* TEXT */), item.footerValue ? (vue.openBlock(), vue.createElementBlock("span", {
+              }), 128 /* KEYED_FRAGMENT */))])) : vue.createCommentVNode("v-if", true), item.footerText ? (vue.openBlock(), vue.createElementBlock("div", _hoisted_7$1, [vue.createElementVNode("span", null, vue.toDisplayString(item.footerText), 1 /* TEXT */), item.footerValue ? (vue.openBlock(), vue.createElementBlock("span", {
                 key: 0,
                 style: vue.normalizeStyle({
                   color: item.footerColor
@@ -35313,40 +41621,40 @@
     }, 8 /* PROPS */, ["gutter"])]);
   }
 
-  script$2.render = render$2;
-  script$2.__file = "packages/data/dashboard/index.vue";
+  script$3.render = render$3;
+  script$3.__file = "packages/data/dashboard/index.vue";
 
   var dataComponents = {
-    DataTabs: script$o,
-    DataCardText: script$n,
-    DataBox: script$m,
-    DataProgress: script$l,
-    DataIcons: script$k,
-    DataCard: script$j,
-    DataDisplay: script$i,
-    DataImgText: script$h,
-    DataOperaText: script$g,
-    DataRotate: script$f,
-    DataPay: script$e,
-    DataPrice: script$d,
-    DataPanel: script$c,
-    DataStatistic: script$b,
-    DataWeather: script$a,
-    DataRank: script$9,
-    DataProfile: script$8,
-    DataProduct: script$7,
-    DataCountdown: script$6,
-    DataNotice: script$5,
-    DataTask: script$4,
-    DataList: script$3,
-    DataDashboard: script$2
+    DataTabs: script$p,
+    DataCardText: script$o,
+    DataBox: script$n,
+    DataProgress: script$m,
+    DataIcons: script$l,
+    DataCard: script$k,
+    DataDisplay: script$j,
+    DataImgText: script$i,
+    DataOperaText: script$h,
+    DataRotate: script$g,
+    DataPay: script$f,
+    DataPrice: script$e,
+    DataPanel: script$d,
+    DataStatistic: script$c,
+    DataWeather: script$b,
+    DataRank: script$a,
+    DataProfile: script$9,
+    DataProduct: script$8,
+    DataCountdown: script$7,
+    DataNotice: script$6,
+    DataTask: script$5,
+    DataList: script$4,
+    DataDashboard: script$3
   };
 
-  function ownKeys$3(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-  function _objectSpread$3(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$3(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$3(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-  var components = _objectSpread$3(_objectSpread$3({}, elementComponents), dataComponents);
+  function ownKeys$6(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+  function _objectSpread$6(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$6(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$6(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+  var components = _objectSpread$6(_objectSpread$6({}, elementComponents), dataComponents);
 
-  var version = '3.9.5';
+  var version = '3.10.0';
 
   var GUTTER = 8;
   var stateMap = new WeakMap();
@@ -36131,12 +42439,61 @@
     return _ref2.apply(this, arguments);
   }
 
+  function ownKeys$5(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+  function _objectSpread$5(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$5(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$5(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+  var PAPER_SIZES = {
+    A4: {
+      width: 210,
+      height: 297
+    },
+    A3: {
+      width: 297,
+      height: 420
+    },
+    Letter: {
+      width: 215.9,
+      height: 279.4
+    }
+  };
+  var clampSetting = function clampSetting(value, fallback, min, max) {
+    var number = typeof value === 'number' ? value : NaN;
+    return Number.isFinite(number) ? Math.min(max, Math.max(min, number)) : fallback;
+  };
+  /** 统一预览与实际打印的页面参数，并限制可进入 CSS 的数值。 */
+  var normalizePrintLayout = function normalizePrintLayout() {
+    var options = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
+    return {
+      paperSize: Object.prototype.hasOwnProperty.call(PAPER_SIZES, options.paperSize) ? options.paperSize : 'A4',
+      orientation: options.orientation === 'landscape' ? 'landscape' : 'portrait',
+      margin: clampSetting(options.margin, 12, 0, 40),
+      fontSize: clampSetting(options.fontSize, 12, 8, 24),
+      showTitle: options.showTitle !== false,
+      title: typeof options.title === 'string' ? options.title : ''
+    };
+  };
+  /** 纸张尺寸，单位 mm，已根据打印方向交换宽高。 */
+  var getPrintPageSize = function getPrintPageSize() {
+    var options = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
+    var layout = normalizePrintLayout(options);
+    var paper = PAPER_SIZES[layout.paperSize];
+    return layout.orientation === 'landscape' ? {
+      width: paper.height,
+      height: paper.width
+    } : _objectSpread$5({}, paper);
+  };
+  /** 预览在屏幕中保留纸张边距，实际打印交由 @page 提供同等边距。 */
+  var getPrintLayoutCss = function getPrintLayoutCss() {
+    var options = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
+    var layout = normalizePrintLayout(options);
+    var paper = getPrintPageSize(layout);
+    return "\n      @page { size: ".concat(layout.paperSize, " ").concat(layout.orientation, "; margin: ").concat(layout.margin, "mm; }\n      html { box-sizing: border-box; background: #fff; }\n      body { margin: 0; color: #1f2937; background: #fff; font: ").concat(layout.fontSize, "px/1.5 \"Microsoft YaHei\", Arial, sans-serif; }\n      .avue-print__content { width: 100%; font-size: ").concat(layout.fontSize, "px; }\n      .avue-print__title { margin: 0 0 16px; color: #111827; font-size: ").concat(Math.max(18, layout.fontSize + 8), "px; text-align: center; overflow-wrap: anywhere; }\n      @media screen {\n        body { box-sizing: border-box; width: ").concat(paper.width, "mm; min-height: ").concat(paper.height, "mm; padding: ").concat(layout.margin, "mm; }\n      }\n      @media print {\n        html, body { width: auto !important; min-height: 0 !important; height: auto !important; padding: 0 !important; }\n        .avue-print__content { width: 100%; }\n      }");
+  };
   var getElement = function getElement(source) {
     if (source instanceof HTMLElement) return source;
     if (source && source.$el instanceof HTMLElement) return source.$el;
     return undefined;
   };
-  var escapeHtml = function escapeHtml(value) {
+  var escapeHtml$1 = function escapeHtml(value) {
     return value.replace(/[&<>"']/g, function (_char) {
       var map = {
         '&': '&amp;',
@@ -36151,7 +42508,7 @@
   var getText = function getText(element) {
     return (element.textContent || '').replace(/\s+/g, ' ').trim();
   };
-  var toAbsoluteUrl$1 = function toAbsoluteUrl(url) {
+  var toAbsoluteUrl = function toAbsoluteUrl(url) {
     try {
       return new URL(url, document.baseURI).href;
     } catch (_a) {
@@ -36213,24 +42570,28 @@
       return Boolean((_a = row[column.index]) === null || _a === void 0 ? void 0 : _a.querySelector('.avue-crud__menu'));
     });
   };
-  var replaceFieldValue = function replaceFieldValue(element) {
-    element.querySelectorAll('input, textarea, select').forEach(function (field) {
-      var _a;
+  var replaceFieldValue = function replaceFieldValue(element, source) {
+    var sourceFields = Array.from(source.querySelectorAll('input, textarea, select'));
+    element.querySelectorAll('input, textarea, select').forEach(function (clonedField, index) {
+      // cloneNode 的默认属性不一定等于当前交互状态，始终从原控件读取实时值。
+      var field = sourceFields[index] || clonedField;
       var value = '';
       if (field instanceof HTMLSelectElement) {
-        value = ((_a = field.selectedOptions[0]) === null || _a === void 0 ? void 0 : _a.text) || '';
+        value = Array.from(field.selectedOptions).map(function (option) {
+          return option.text;
+        }).join('、');
       } else if (field instanceof HTMLInputElement) {
         value = field.type === 'checkbox' || field.type === 'radio' ? field.checked ? '√' : '' : field.value;
       } else if (field instanceof HTMLTextAreaElement) {
         value = field.value;
       }
-      field.replaceWith(document.createTextNode(value));
+      clonedField.replaceWith(document.createTextNode(value));
     });
   };
   var getCellHtml = function getCellHtml(cell) {
     var content = cell.querySelector('.cell') || cell;
     var clone = content.cloneNode(true);
-    replaceFieldValue(clone);
+    replaceFieldValue(clone, content);
     clone.querySelectorAll('.no-print, script, style, button, .el-button, .el-checkbox, .el-radio, .el-switch, .caret-wrapper, [data-print-ignore="true"]').forEach(function (element) {
       return element.remove();
     });
@@ -36248,13 +42609,14 @@
     });
     clone.querySelectorAll('img').forEach(function (image) {
       var source = image.currentSrc || image.getAttribute('src');
-      if (source) image.setAttribute('src', toAbsoluteUrl$1(source));
+      if (source) image.setAttribute('src', toAbsoluteUrl(source));
       image.removeAttribute('srcset');
+      image.setAttribute('loading', 'eager');
       image.style.maxWidth = '100%';
       image.style.maxHeight = '80px';
       image.style.height = 'auto';
     });
-    return clone.innerHTML.trim() || escapeHtml(getText(content));
+    return clone.innerHTML.trim() || escapeHtml$1(getText(content));
   };
   var getBodyRows = function getBodyRows(table) {
     var tableRows = [];
@@ -36266,16 +42628,12 @@
     }).map(getCellMatrix);
   };
   var getTableTitle = function getTableTitle(root, options) {
-    if (options.title) return options.title;
+    if (typeof options.title === 'string') return options.title;
     var crud = root.closest('.avue-crud');
     var title = crud === null || crud === void 0 ? void 0 : crud.querySelector('h1, h2, h3, h4, h5, h6');
     return title ? getText(title) : '';
   };
-  /**
-   * 将 Element Plus 表格转为独立的静态 HTML，避免固定列、滚动容器和页面样式影响打印结果。
-   */
-  var buildTablePrintHtml = function buildTablePrintHtml(source) {
-    var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+  var getTablePrintData = function getTablePrintData(source, options) {
     var root = getElement(source);
     var tableRoot = (root === null || root === void 0 ? void 0 : root.matches('.el-table')) ? root : root === null || root === void 0 ? void 0 : root.querySelector('.el-table');
     var headerTable = tableRoot === null || tableRoot === void 0 ? void 0 : tableRoot.querySelector('.el-table__header-wrapper table');
@@ -36290,9 +42648,39 @@
         return Boolean(row[column.index] && getCellHtml(row[column.index]));
       });
     });
+    return {
+      root: root,
+      rows: rows,
+      columns: columns
+    };
+  };
+  /** 所有可打印列，忽略本次 columnIndexes 选择，供预览设置面板使用。 */
+  var getTablePrintColumns = function getTablePrintColumns(source) {
+    var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+    var table = getTablePrintData(source, options);
+    return ((table === null || table === void 0 ? void 0 : table.columns) || []).map(function (column) {
+      return {
+        index: column.index,
+        label: getText(column.cell) || "\u7B2C ".concat(column.index + 1, " \u5217")
+      };
+    });
+  };
+  /**
+   * 将 Element Plus 表格转为独立的静态 HTML，避免固定列、滚动容器和页面样式影响打印结果。
+   */
+  var buildTablePrintHtml = function buildTablePrintHtml(source) {
+    var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+    var table = getTablePrintData(source, options);
+    if (!table) return undefined;
+    var root = table.root,
+      rows = table.rows;
+    var selectedIndexes = Array.isArray(options.columnIndexes) ? new Set(options.columnIndexes) : undefined;
+    var columns = table.columns.filter(function (column) {
+      return !selectedIndexes || selectedIndexes.has(column.index);
+    });
     if (columns.length === 0) return undefined;
     var title = getTableTitle(root, options);
-    var titleHtml = title ? "<h1 class=\"avue-print__title\">".concat(escapeHtml(title), "</h1>") : '';
+    var titleHtml = title && options.showTitle !== false ? "<h1 class=\"avue-print__title\">".concat(escapeHtml$1(title), "</h1>") : '';
     var headerHtml = columns.map(function (column) {
       return "<th>".concat(getCellHtml(column.cell), "</th>");
     }).join('');
@@ -36300,231 +42688,953 @@
       return "<tr>".concat(columns.map(function (column) {
         return "<td>".concat(row[column.index] ? getCellHtml(row[column.index]) : '', "</td>");
       }).join(''), "</tr>");
-    }).join('') : "<tr><td class=\"avue-print__empty\" colspan=\"".concat(columns.length, "\">").concat(escapeHtml(options.emptyText || '暂无数据'), "</td></tr>");
+    }).join('') : "<tr><td class=\"avue-print__empty\" colspan=\"".concat(columns.length, "\">").concat(escapeHtml$1(options.emptyText || '暂无数据'), "</td></tr>");
     var documentTitle = options.documentTitle || title || document.title;
-    return "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>".concat(escapeHtml(documentTitle), "</title>\n    <style>\n      @page { margin: 12mm; }\n      * { box-sizing: border-box; }\n      body { margin: 0; color: #1f2937; background: #fff; font: 12px/1.5 \"Microsoft YaHei\", Arial, sans-serif; }\n      .avue-print__title { margin: 0 0 16px; color: #111827; font-size: 20px; text-align: center; }\n      table { width: 100%; border-collapse: collapse; table-layout: auto; }\n      thead { display: table-header-group; }\n      tr { break-inside: avoid; page-break-inside: avoid; }\n      th, td { padding: 8px 10px; border: 1px solid #dcdfe6; vertical-align: middle; word-break: break-word; overflow-wrap: anywhere; }\n      th { color: #fff; font-weight: 600; text-align: center; background: #2563eb; }\n      tbody tr:nth-child(even) { background: #f8fafc; }\n      td img { display: inline-block; max-width: 100%; max-height: 80px; object-fit: contain; vertical-align: middle; }\n      .avue-print__empty { padding: 32px; color: #909399; text-align: center; }\n    </style>\n  </head>\n  <body>\n    ").concat(titleHtml, "\n    <table>\n      <thead><tr>").concat(headerHtml, "</tr></thead>\n      <tbody>").concat(bodyHtml, "</tbody>\n    </table>\n  </body>\n</html>");
+    return "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>".concat(escapeHtml$1(documentTitle), "</title>\n    <style>\n      * { box-sizing: border-box; }\n      ").concat(getPrintLayoutCss(options), "\n      table { width: 100%; border-collapse: collapse; table-layout: auto; font-size: inherit; }\n      thead { display: table-header-group; }\n      tr { break-inside: avoid; page-break-inside: avoid; }\n      th, td { padding: 8px 10px; border: 1px solid #dcdfe6; vertical-align: middle; word-break: break-word; overflow-wrap: anywhere; }\n      th { color: #fff; font-weight: 600; text-align: center; background: #2563eb; print-color-adjust: exact; -webkit-print-color-adjust: exact; }\n      tbody tr:nth-child(even) { background: #f8fafc; }\n      td img { display: inline-block; max-width: 100%; max-height: 80px; object-fit: contain; vertical-align: middle; }\n      .avue-print__empty { padding: 32px; color: #909399; text-align: center; }\n    </style>\n  </head>\n  <body>\n    <main class=\"avue-print__content\">\n    ").concat(titleHtml, "\n    <table>\n      <thead><tr>").concat(headerHtml, "</tr></thead>\n      <tbody>").concat(bodyHtml, "</tbody>\n    </table>\n    </main>\n  </body>\n</html>");
+  };
+
+  function ownKeys$4(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+  function _objectSpread$4(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$4(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$4(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+  var script$2 = vue.defineComponent({
+    name: 'avue-print-preview',
+    components: {
+      ElButton: elementPlus.ElButton,
+      ElCheckbox: elementPlus.ElCheckbox,
+      ElCheckboxGroup: elementPlus.ElCheckboxGroup,
+      ElDialog: elementPlus.ElDialog,
+      ElForm: elementPlus.ElForm,
+      ElFormItem: elementPlus.ElFormItem,
+      ElInput: elementPlus.ElInput,
+      ElInputNumber: elementPlus.ElInputNumber,
+      ElOption: elementPlus.ElOption,
+      ElRadioButton: elementPlus.ElRadioButton,
+      ElRadioGroup: elementPlus.ElRadioGroup,
+      ElSelect: elementPlus.ElSelect
+    },
+    props: {
+      layout: {
+        type: Object,
+        required: true
+      },
+      columns: {
+        type: Array,
+        "default": function _default() {
+          return [];
+        }
+      },
+      state: {
+        type: Object,
+        required: true
+      }
+    },
+    emits: ['change', 'print', 'close', 'retry'],
+    data: function data() {
+      return {
+        papers: ['A4', 'A3', 'Letter'],
+        zoomLevels: [50, 75, 100, 125],
+        zoom: 'fit',
+        scale: 1,
+        frameHeight: 1123,
+        frame: null,
+        viewportObserver: null,
+        contentObserver: null,
+        destroyed: false
+      };
+    },
+    computed: {
+      printing: function printing() {
+        return this.state.status === 'printing';
+      },
+      pagePixels: function pagePixels() {
+        var size = getPrintPageSize(this.layout);
+        return {
+          width: size.width / 25.4 * 96,
+          height: size.height / 25.4 * 96
+        };
+      },
+      sheetStyle: function sheetStyle() {
+        return {
+          width: "".concat(this.pagePixels.width * this.scale, "px"),
+          height: "".concat(this.frameHeight * this.scale, "px")
+        };
+      },
+      frameStyle: function frameStyle() {
+        return {
+          width: "".concat(this.pagePixels.width, "px"),
+          height: "".concat(this.frameHeight, "px"),
+          transform: "scale(".concat(this.scale, ")")
+        };
+      }
+    },
+    watch: {
+      'state.status': function stateStatus(value) {
+        var _this = this;
+        if (value === 'ready') this.$nextTick(function () {
+          _this.observeContent();
+          _this.measureFrame();
+        });
+      },
+      layout: {
+        deep: true,
+        handler: function handler() {
+          this.$nextTick(this.measureFrame);
+        }
+      }
+    },
+    mounted: function mounted() {
+      this.$nextTick(this.onOpened);
+      window.addEventListener('resize', this.updateScale);
+    },
+    beforeUnmount: function beforeUnmount() {
+      var _this$viewportObserve, _this$contentObserver;
+      this.destroyed = true;
+      (_this$viewportObserve = this.viewportObserver) === null || _this$viewportObserve === void 0 || _this$viewportObserve.disconnect();
+      (_this$contentObserver = this.contentObserver) === null || _this$contentObserver === void 0 || _this$contentObserver.disconnect();
+      window.removeEventListener('resize', this.updateScale);
+      this.frame = null;
+    },
+    methods: {
+      t: function t(key) {
+        return locale$1.t("printPreview.".concat(key));
+      },
+      change: function change(key, value) {
+        if (this.printing || value === undefined) return;
+        if (key === 'columnIndexes' && !value.length) return;
+        this.$emit('change', _objectSpread$4(_objectSpread$4({}, this.layout), {}, _defineProperty$1({}, key, value)));
+      },
+      handleVisible: function handleVisible(visible) {
+        if (!visible && !this.printing) this.$emit('close');
+      },
+      onOpened: function onOpened() {
+        var _this2 = this;
+        if (this.destroyed) return;
+        var viewport = this.$refs.viewport;
+        if (viewport && !this.viewportObserver && typeof ResizeObserver !== 'undefined') {
+          this.viewportObserver = new ResizeObserver(function () {
+            return _this2.updateScale();
+          });
+          this.viewportObserver.observe(viewport);
+        }
+        if (this.frame) this.attachFrame(this.frame);
+        this.updateScale();
+      },
+      attachFrame: function attachFrame(frame) {
+        var _this$contentObserver2,
+          _this3 = this;
+        if (this.destroyed) return;
+        (_this$contentObserver2 = this.contentObserver) === null || _this$contentObserver2 === void 0 || _this$contentObserver2.disconnect();
+        this.contentObserver = null;
+        this.frame = frame;
+        this.$nextTick(function () {
+          if (_this3.destroyed || _this3.frame !== frame) return;
+          var host = _this3.$refs.frameHost;
+          if (!host) return;
+          if (frame.parentElement !== host) host.replaceChildren(frame);
+          frame.removeAttribute('aria-hidden');
+          frame.setAttribute('title', String(_this3.t('title')));
+          frame.scrolling = 'no';
+          Object.assign(frame.style, {
+            display: 'block',
+            position: 'static',
+            opacity: '1',
+            pointerEvents: 'none',
+            border: '0',
+            background: '#fff'
+          });
+          _this3.observeContent();
+          _this3.measureFrame();
+        });
+      },
+      observeContent: function observeContent() {
+        var _this$contentObserver3,
+          _this$frame,
+          _this4 = this;
+        (_this$contentObserver3 = this.contentObserver) === null || _this$contentObserver3 === void 0 || _this$contentObserver3.disconnect();
+        this.contentObserver = null;
+        if (this.destroyed || this.state.status !== 'ready' || !((_this$frame = this.frame) !== null && _this$frame !== void 0 && (_this$frame = _this$frame.contentDocument) !== null && _this$frame !== void 0 && _this$frame.body) || typeof ResizeObserver === 'undefined') return;
+        this.contentObserver = new ResizeObserver(function () {
+          return _this4.measureFrame();
+        });
+        this.contentObserver.observe(this.frame.contentDocument.body);
+      },
+      measureFrame: function measureFrame() {
+        if (this.destroyed) return;
+        if (this.frame) {
+          var _doc$body, _doc$documentElement;
+          var doc = this.frame.contentDocument;
+          this.frame.style.width = "".concat(this.pagePixels.width, "px");
+          this.frame.style.height = "".concat(this.pagePixels.height, "px");
+          this.frameHeight = Math.ceil(Math.max(this.pagePixels.height, (doc === null || doc === void 0 || (_doc$body = doc.body) === null || _doc$body === void 0 ? void 0 : _doc$body.scrollHeight) || 0, (doc === null || doc === void 0 || (_doc$documentElement = doc.documentElement) === null || _doc$documentElement === void 0 ? void 0 : _doc$documentElement.scrollHeight) || 0)) + 2;
+          this.frame.style.height = "".concat(this.frameHeight, "px");
+        } else this.frameHeight = this.pagePixels.height;
+        this.updateScale();
+      },
+      updateScale: function updateScale() {
+        if (this.destroyed) return;
+        var viewport = this.$refs.viewport;
+        this.scale = this.zoom === 'fit' ? Math.max(0.1, Math.min(1, (((viewport === null || viewport === void 0 ? void 0 : viewport.clientWidth) || this.pagePixels.width + 48) - 48) / this.pagePixels.width)) : Number(this.zoom) / 100;
+      }
+    }
+  });
+
+  var _hoisted_1$1 = {
+    "class": "avue-print-preview__body"
+  };
+  var _hoisted_2$1 = ["aria-label"];
+  var _hoisted_3$1 = {
+    "class": "avue-print-preview__pair"
+  };
+  var _hoisted_4 = {
+    "class": "avue-print-preview__hint"
+  };
+  var _hoisted_5 = {
+    "class": "avue-print-preview__workspace"
+  };
+  var _hoisted_6 = {
+    "class": "avue-print-preview__toolbar"
+  };
+  var _hoisted_7 = {
+    "class": "avue-print-preview__paper-label"
+  };
+  var _hoisted_8 = {
+    "class": "avue-print-preview__zoom"
+  };
+  var _hoisted_9 = ["aria-busy"];
+  var _hoisted_10 = {
+    "class": "avue-print-preview__footer"
+  };
+  var _hoisted_11 = {
+    "class": "avue-print-preview__footer-hint"
+  };
+  var _hoisted_12 = {
+    "class": "avue-print-preview__actions"
+  };
+  function render$2(_ctx, _cache, $props, $setup, $data, $options) {
+    var _component_el_option = vue.resolveComponent("el-option");
+    var _component_el_select = vue.resolveComponent("el-select");
+    var _component_el_form_item = vue.resolveComponent("el-form-item");
+    var _component_el_radio_button = vue.resolveComponent("el-radio-button");
+    var _component_el_radio_group = vue.resolveComponent("el-radio-group");
+    var _component_el_input_number = vue.resolveComponent("el-input-number");
+    var _component_el_input = vue.resolveComponent("el-input");
+    var _component_el_checkbox = vue.resolveComponent("el-checkbox");
+    var _component_el_checkbox_group = vue.resolveComponent("el-checkbox-group");
+    var _component_el_form = vue.resolveComponent("el-form");
+    var _component_el_button = vue.resolveComponent("el-button");
+    var _component_el_dialog = vue.resolveComponent("el-dialog");
+    return vue.openBlock(), vue.createBlock(_component_el_dialog, {
+      "class": "avue-print-preview",
+      "model-value": true,
+      title: _ctx.t('title'),
+      width: "min(1200px, 96vw)",
+      top: "4vh",
+      "append-to-body": "",
+      "close-on-click-modal": false,
+      "close-on-press-escape": !_ctx.printing,
+      "show-close": !_ctx.printing,
+      "onUpdate:modelValue": _ctx.handleVisible,
+      onOpened: _ctx.onOpened
+    }, {
+      footer: vue.withCtx(function () {
+        return [vue.createElementVNode("div", _hoisted_10, [vue.createElementVNode("span", _hoisted_11, vue.toDisplayString(_ctx.t('confirm')), 1 /* TEXT */), vue.createElementVNode("div", _hoisted_12, [vue.createVNode(_component_el_button, {
+          disabled: _ctx.printing,
+          onClick: _cache[9] || (_cache[9] = function ($event) {
+            return _ctx.$emit('close');
+          })
+        }, {
+          "default": vue.withCtx(function () {
+            return [vue.createTextVNode(vue.toDisplayString(_ctx.t('close')), 1 /* TEXT */)];
+          }),
+          _: 1 /* STABLE */
+        }, 8 /* PROPS */, ["disabled"]), vue.createVNode(_component_el_button, {
+          type: "primary",
+          loading: _ctx.printing,
+          disabled: _ctx.state.status !== 'ready',
+          onClick: _cache[10] || (_cache[10] = function ($event) {
+            return _ctx.$emit('print');
+          })
+        }, {
+          "default": vue.withCtx(function () {
+            return [vue.createTextVNode(vue.toDisplayString(_ctx.t('print')), 1 /* TEXT */)];
+          }),
+          _: 1 /* STABLE */
+        }, 8 /* PROPS */, ["loading", "disabled"])])])];
+      }),
+      "default": vue.withCtx(function () {
+        return [vue.createElementVNode("div", _hoisted_1$1, [vue.createElementVNode("aside", {
+          "class": "avue-print-preview__settings",
+          "aria-label": _ctx.t('title')
+        }, [vue.createVNode(_component_el_form, {
+          "label-position": "top",
+          size: "default",
+          disabled: _ctx.printing
+        }, {
+          "default": vue.withCtx(function () {
+            return [vue.createVNode(_component_el_form_item, {
+              label: _ctx.t('paper')
+            }, {
+              "default": vue.withCtx(function () {
+                return [vue.createVNode(_component_el_select, {
+                  "model-value": _ctx.layout.paperSize,
+                  "onUpdate:modelValue": _cache[0] || (_cache[0] = function ($event) {
+                    return _ctx.change('paperSize', $event);
+                  })
+                }, {
+                  "default": vue.withCtx(function () {
+                    return [(vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(_ctx.papers, function (paper) {
+                      return vue.openBlock(), vue.createBlock(_component_el_option, {
+                        key: paper,
+                        label: paper,
+                        value: paper
+                      }, null, 8 /* PROPS */, ["label", "value"]);
+                    }), 128 /* KEYED_FRAGMENT */))];
+                  }),
+                  _: 1 /* STABLE */
+                }, 8 /* PROPS */, ["model-value"])];
+              }),
+              _: 1 /* STABLE */
+            }, 8 /* PROPS */, ["label"]), vue.createVNode(_component_el_form_item, {
+              label: _ctx.t('orientation')
+            }, {
+              "default": vue.withCtx(function () {
+                return [vue.createVNode(_component_el_radio_group, {
+                  "model-value": _ctx.layout.orientation,
+                  "onUpdate:modelValue": _cache[1] || (_cache[1] = function ($event) {
+                    return _ctx.change('orientation', $event);
+                  })
+                }, {
+                  "default": vue.withCtx(function () {
+                    return [vue.createVNode(_component_el_radio_button, {
+                      label: "portrait"
+                    }, {
+                      "default": vue.withCtx(function () {
+                        return [vue.createTextVNode(vue.toDisplayString(_ctx.t('portrait')), 1 /* TEXT */)];
+                      }),
+                      _: 1 /* STABLE */
+                    }), vue.createVNode(_component_el_radio_button, {
+                      label: "landscape"
+                    }, {
+                      "default": vue.withCtx(function () {
+                        return [vue.createTextVNode(vue.toDisplayString(_ctx.t('landscape')), 1 /* TEXT */)];
+                      }),
+                      _: 1 /* STABLE */
+                    })];
+                  }),
+                  _: 1 /* STABLE */
+                }, 8 /* PROPS */, ["model-value"])];
+              }),
+              _: 1 /* STABLE */
+            }, 8 /* PROPS */, ["label"]), vue.createElementVNode("div", _hoisted_3$1, [vue.createVNode(_component_el_form_item, {
+              label: _ctx.t('margin')
+            }, {
+              "default": vue.withCtx(function () {
+                return [vue.createVNode(_component_el_input_number, {
+                  "model-value": _ctx.layout.margin,
+                  min: 0,
+                  max: 40,
+                  "controls-position": "right",
+                  "onUpdate:modelValue": _cache[2] || (_cache[2] = function ($event) {
+                    return _ctx.change('margin', $event);
+                  })
+                }, null, 8 /* PROPS */, ["model-value"])];
+              }),
+              _: 1 /* STABLE */
+            }, 8 /* PROPS */, ["label"]), vue.createVNode(_component_el_form_item, {
+              label: _ctx.t('fontSize')
+            }, {
+              "default": vue.withCtx(function () {
+                return [vue.createVNode(_component_el_input_number, {
+                  "model-value": _ctx.layout.fontSize,
+                  min: 8,
+                  max: 24,
+                  "controls-position": "right",
+                  "onUpdate:modelValue": _cache[3] || (_cache[3] = function ($event) {
+                    return _ctx.change('fontSize', $event);
+                  })
+                }, null, 8 /* PROPS */, ["model-value"])];
+              }),
+              _: 1 /* STABLE */
+            }, 8 /* PROPS */, ["label"])]), vue.createVNode(_component_el_form_item, {
+              label: _ctx.t('documentTitle')
+            }, {
+              "default": vue.withCtx(function () {
+                return [vue.createVNode(_component_el_input, {
+                  "model-value": _ctx.layout.title,
+                  disabled: !_ctx.layout.showTitle,
+                  maxlength: "200",
+                  clearable: "",
+                  "onUpdate:modelValue": _cache[4] || (_cache[4] = function ($event) {
+                    return _ctx.change('title', $event);
+                  })
+                }, null, 8 /* PROPS */, ["model-value", "disabled"])];
+              }),
+              _: 1 /* STABLE */
+            }, 8 /* PROPS */, ["label"]), vue.createVNode(_component_el_form_item, {
+              "class": "avue-print-preview__title-toggle"
+            }, {
+              "default": vue.withCtx(function () {
+                return [vue.createVNode(_component_el_checkbox, {
+                  "model-value": _ctx.layout.showTitle,
+                  "onUpdate:modelValue": _cache[5] || (_cache[5] = function ($event) {
+                    return _ctx.change('showTitle', $event);
+                  })
+                }, {
+                  "default": vue.withCtx(function () {
+                    return [vue.createTextVNode(vue.toDisplayString(_ctx.t('showTitle')), 1 /* TEXT */)];
+                  }),
+                  _: 1 /* STABLE */
+                }, 8 /* PROPS */, ["model-value"])];
+              }),
+              _: 1 /* STABLE */
+            }), _ctx.columns.length ? (vue.openBlock(), vue.createBlock(_component_el_form_item, {
+              key: 0,
+              label: _ctx.t('columns'),
+              "class": "avue-print-preview__column-item"
+            }, {
+              "default": vue.withCtx(function () {
+                return [vue.createVNode(_component_el_checkbox_group, {
+                  "model-value": _ctx.layout.columnIndexes,
+                  "class": "avue-print-preview__columns",
+                  "onUpdate:modelValue": _cache[6] || (_cache[6] = function ($event) {
+                    return _ctx.change('columnIndexes', $event);
+                  })
+                }, {
+                  "default": vue.withCtx(function () {
+                    return [(vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(_ctx.columns, function (column) {
+                      return vue.openBlock(), vue.createBlock(_component_el_checkbox, {
+                        key: column.index,
+                        label: column.index,
+                        disabled: _ctx.layout.columnIndexes.length === 1 && _ctx.layout.columnIndexes.includes(column.index)
+                      }, {
+                        "default": vue.withCtx(function () {
+                          return [vue.createTextVNode(vue.toDisplayString(column.label), 1 /* TEXT */)];
+                        }),
+                        _: 2 /* DYNAMIC */
+                      }, 1032 /* PROPS, DYNAMIC_SLOTS */, ["label", "disabled"]);
+                    }), 128 /* KEYED_FRAGMENT */))];
+                  }),
+                  _: 1 /* STABLE */
+                }, 8 /* PROPS */, ["model-value"])];
+              }),
+              _: 1 /* STABLE */
+            }, 8 /* PROPS */, ["label"])) : vue.createCommentVNode("v-if", true)];
+          }),
+          _: 1 /* STABLE */
+        }, 8 /* PROPS */, ["disabled"]), vue.createElementVNode("p", _hoisted_4, vue.toDisplayString(_ctx.t('hint')), 1 /* TEXT */)], 8 /* PROPS */, _hoisted_2$1), vue.createElementVNode("section", _hoisted_5, [vue.createElementVNode("div", _hoisted_6, [vue.createElementVNode("span", _hoisted_7, vue.toDisplayString(_ctx.layout.paperSize) + " · " + vue.toDisplayString(_ctx.t(_ctx.layout.orientation)), 1 /* TEXT */), vue.createElementVNode("div", _hoisted_8, [vue.createElementVNode("span", null, vue.toDisplayString(_ctx.t('zoom')), 1 /* TEXT */), vue.createVNode(_component_el_select, {
+          modelValue: _ctx.zoom,
+          "onUpdate:modelValue": _cache[7] || (_cache[7] = function ($event) {
+            return _ctx.zoom = $event;
+          }),
+          size: "small",
+          "aria-label": _ctx.t('zoom'),
+          disabled: _ctx.printing,
+          onChange: _ctx.updateScale
+        }, {
+          "default": vue.withCtx(function () {
+            return [vue.createVNode(_component_el_option, {
+              label: _ctx.t('fit'),
+              value: "fit"
+            }, null, 8 /* PROPS */, ["label"]), (vue.openBlock(true), vue.createElementBlock(vue.Fragment, null, vue.renderList(_ctx.zoomLevels, function (value) {
+              return vue.openBlock(), vue.createBlock(_component_el_option, {
+                key: value,
+                label: "".concat(value, "%"),
+                value: value
+              }, null, 8 /* PROPS */, ["label", "value"]);
+            }), 128 /* KEYED_FRAGMENT */))];
+          }),
+          _: 1 /* STABLE */
+        }, 8 /* PROPS */, ["modelValue", "aria-label", "disabled", "onChange"])])]), vue.createElementVNode("div", {
+          ref: "viewport",
+          "class": "avue-print-preview__viewport",
+          "aria-busy": _ctx.state.status === 'loading'
+        }, [vue.createElementVNode("div", {
+          "class": "avue-print-preview__sheet",
+          style: vue.normalizeStyle(_ctx.sheetStyle)
+        }, [vue.createElementVNode("div", {
+          ref: "frameHost",
+          "class": "avue-print-preview__frame-host",
+          style: vue.normalizeStyle(_ctx.frameStyle)
+        }, null, 4 /* STYLE */)], 4 /* STYLE */), _ctx.state.status === 'loading' || _ctx.state.status === 'error' ? (vue.openBlock(), vue.createElementBlock("div", {
+          key: 0,
+          "class": vue.normalizeClass(["avue-print-preview__status", {
+            'avue-print-preview__status--error': _ctx.state.status === 'error'
+          }]),
+          role: "status"
+        }, [_ctx.state.status === 'error' ? (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
+          key: 0
+        }, [vue.createElementVNode("p", null, vue.toDisplayString(_ctx.state.error), 1 /* TEXT */), vue.createVNode(_component_el_button, {
+          type: "primary",
+          plain: "",
+          onClick: _cache[8] || (_cache[8] = function ($event) {
+            return _ctx.$emit('retry');
+          })
+        }, {
+          "default": vue.withCtx(function () {
+            return [vue.createTextVNode(vue.toDisplayString(_ctx.t('retry')), 1 /* TEXT */)];
+          }),
+          _: 1 /* STABLE */
+        })], 64 /* STABLE_FRAGMENT */)) : (vue.openBlock(), vue.createElementBlock(vue.Fragment, {
+          key: 1
+        }, [_cache[11] || (_cache[11] = vue.createElementVNode("span", {
+          "class": "avue-print-preview__spinner",
+          "aria-hidden": "true"
+        }, null, -1 /* HOISTED */)), vue.createElementVNode("p", null, vue.toDisplayString(_ctx.t('loading')), 1 /* TEXT */)], 64 /* STABLE_FRAGMENT */))], 2 /* CLASS */)) : vue.createCommentVNode("v-if", true)], 8 /* PROPS */, _hoisted_9)])])];
+      }),
+      _: 1 /* STABLE */
+    }, 8 /* PROPS */, ["title", "close-on-press-escape", "show-close", "onUpdate:modelValue", "onOpened"]);
+  }
+
+  script$2.render = render$2;
+  script$2.__file = "packages/core/components/print-preview/index.vue";
+
+  function ownKeys$3(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+  function _objectSpread$3(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$3(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$3(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+  /** 独立挂载预览，避免依赖调用页面的组件注册和 appContext。 */
+  var createPrintPreview = function createPrintPreview(options) {
+    var _a;
+    var container = document.createElement('div');
+    var layout = vue.reactive(_objectSpread$3(_objectSpread$3({}, normalizePrintLayout(options.layout)), {}, {
+      columnIndexes: ((_a = options.layout.columnIndexes) === null || _a === void 0 ? void 0 : _a.slice()) || options.columns.map(function (column) {
+        return column.index;
+      })
+    }));
+    var state = vue.reactive({
+      status: 'loading',
+      error: ''
+    });
+    var closed = false;
+    var pendingFrame = null;
+    var close = function close() {
+      if (closed) return;
+      closed = true;
+      pendingFrame = null;
+      vue.render(null, container);
+      container.remove();
+    };
+    var vnode = vue.createVNode(script$2, {
+      layout: layout,
+      state: state,
+      columns: options.columns,
+      onChange: function onChange(values) {
+        var _a;
+        if (closed) return;
+        Object.assign(layout, normalizePrintLayout(values), {
+          columnIndexes: ((_a = values.columnIndexes) === null || _a === void 0 ? void 0 : _a.slice()) || layout.columnIndexes
+        });
+        options.onChange(_objectSpread$3(_objectSpread$3({}, layout), {}, {
+          columnIndexes: layout.columnIndexes.slice()
+        }));
+      },
+      onPrint: function onPrint() {
+        if (!closed) options.onPrint();
+      },
+      onRetry: function onRetry() {
+        if (!closed) options.onRetry();
+      },
+      onClose: function onClose() {
+        if (closed) return;
+        close();
+        options.onClose();
+      }
+    });
+    document.body.appendChild(container);
+    vue.render(vnode, container);
+    return {
+      mountFrame: function mountFrame(iframe) {
+        if (closed) return;
+        pendingFrame = iframe;
+        vue.nextTick(function () {
+          var _a, _b;
+          if (!closed && pendingFrame === iframe) {
+            (_b = (_a = vnode.component) === null || _a === void 0 ? void 0 : _a.proxy) === null || _b === void 0 ? void 0 : _b.attachFrame(iframe);
+          }
+        });
+      },
+      setState: function setState(status) {
+        var error = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
+        if (closed) return;
+        state.status = status;
+        state.error = error;
+      },
+      close: close
+    };
   };
 
   function ownKeys$2(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
   function _objectSpread$2(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys$2(Object(t), true).forEach(function (r) { _defineProperty$1(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys$2(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-  var toAbsoluteUrl = function toAbsoluteUrl(value) {
-    try {
-      return new URL(value, document.baseURI).href;
-    } catch (_a) {
-      return value;
-    }
+  var escapeHtml = function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, function (_char) {
+      return {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[_char];
+    });
   };
   var PrintInstance = /*#__PURE__*/function () {
     function PrintInstance(dom) {
+      var _this = this;
       var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
       _classCallCheck(this, PrintInstance);
+      var _a, _b, _c, _d, _e, _f;
       this.iframe = null;
+      this.state = 'loading';
+      this.sourceHeadingTitle = '';
+      this.preview = null;
+      this.revision = 0;
+      this.readyNotified = false;
       this.options = _objectSpread$2({
         noPrint: '.no-print',
-        timeout: 15000
+        timeout: 15000,
+        preview: true
       }, options);
-      this.dom = this.resolveDom(dom);
-      this.init();
+      var element = typeof dom === 'string' ? document.querySelector(dom) : dom instanceof HTMLElement ? dom : dom === null || dom === void 0 ? void 0 : dom.$el;
+      if (!(element instanceof HTMLElement)) throw new TypeError('未找到可打印的 DOM 节点。');
+      this.dom = element;
+      this.columns = getTablePrintColumns(element, this.options);
+      this.table = this.columns.length > 0 || !!((_a = element.matches) === null || _a === void 0 ? void 0 : _a.call(element, '.el-table')) || !!element.querySelector('.el-table');
+      var sourceHeading = element.querySelector('h1, h2, h3, h4, h5, h6');
+      var heading = sourceHeading || ((_b = element.closest('.avue-crud')) === null || _b === void 0 ? void 0 : _b.querySelector('h1, h2, h3, h4, h5, h6'));
+      if (options.title === undefined) this.sourceHeadingTitle = ((_c = sourceHeading === null || sourceHeading === void 0 ? void 0 : sourceHeading.textContent) === null || _c === void 0 ? void 0 : _c.trim()) || '';
+      this.layout = normalizePrintLayout(_objectSpread$2(_objectSpread$2({}, this.options), {}, {
+        title: (_f = (_d = options.title) !== null && _d !== void 0 ? _d : (_e = heading === null || heading === void 0 ? void 0 : heading.textContent) === null || _e === void 0 ? void 0 : _e.trim()) !== null && _f !== void 0 ? _f : ''
+      }));
+      this.options = _objectSpread$2(_objectSpread$2({}, this.options), this.layout);
+      if (this.columns.length && !Array.isArray(options.columnIndexes)) this.options.columnIndexes = this.columns.map(function (column) {
+        return column.index;
+      });
+      this.snapshot = element.cloneNode(true);
+      this.syncFormState(element, this.snapshot);
+      if (this.options.preview !== false) {
+        this.preview = createPrintPreview({
+          layout: _objectSpread$2(_objectSpread$2({}, this.layout), {}, {
+            columnIndexes: this.options.columnIndexes
+          }),
+          columns: this.columns,
+          onChange: function onChange(values) {
+            return _this.updateLayout(values);
+          },
+          onPrint: function onPrint() {
+            return _this.print();
+          },
+          onClose: function onClose() {
+            return _this.close();
+          },
+          onRetry: function onRetry() {
+            return _this.load();
+          }
+        });
+      }
+      this.load();
     }
     return _createClass(PrintInstance, [{
-      key: "resolveDom",
-      value: function resolveDom(dom) {
-        var element = typeof dom === 'string' ? document.querySelector(dom) : dom instanceof HTMLElement ? dom : dom === null || dom === void 0 ? void 0 : dom.$el;
-        if (!(element instanceof HTMLElement)) throw new TypeError('未找到可打印的 DOM 节点。');
-        return element;
+      key: "setState",
+      value: function setState(state) {
+        var error = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
+        var _a;
+        this.state = state;
+        (_a = this.preview) === null || _a === void 0 ? void 0 : _a.setState(state, error);
       }
     }, {
-      key: "init",
-      value: function init() {
+      key: "isState",
+      value: function isState(state) {
+        return this.state === state;
+      }
+    }, {
+      key: "notifyError",
+      value: function notifyError(error) {
+        var normalized = error instanceof Error ? error : new Error(String(error || '打印失败。'));
         try {
-          var content = buildTablePrintHtml(this.dom, this.options) || this.getDocumentHtml();
-          this.writeIframe(content);
-        } catch (error) {
-          this.handleError(error);
+          if (typeof this.options.onError === 'function') this.options.onError(normalized);else console.error(normalized);
+        } catch (callbackError) {
+          console.error(callbackError);
+        }
+        return normalized;
+      }
+    }, {
+      key: "fail",
+      value: function fail(error) {
+        if (this.state === 'closed') return;
+        this.cancelLoading();
+        var normalized = this.notifyError(error);
+        if (this.state === 'closed') return;
+        this.setState('error', normalized.message);
+        if (this.options.preview === false) this.close();
+      }
+    }, {
+      key: "cancelLoading",
+      value: function cancelLoading() {
+        var _a;
+        window.clearTimeout(this.loadingTimer);
+        (_a = this.stopAssets) === null || _a === void 0 ? void 0 : _a.call(this);
+        this.stopAssets = undefined;
+        if (this.iframe) {
+          this.iframe.onload = null;
+          this.iframe.onerror = null;
         }
       }
     }, {
-      key: "handleError",
-      value: function handleError(error) {
-        var normalized = error instanceof Error ? error : new Error(String(error || '打印失败。'));
-        if (typeof this.options.onError === 'function') this.options.onError(normalized);else console.error(normalized);
+      key: "updateLayout",
+      value: function updateLayout(values) {
+        var _this2 = this;
+        if (this.state === 'closed' || this.state === 'printing') return;
+        this.layout = normalizePrintLayout(_objectSpread$2(_objectSpread$2({}, this.layout), values));
+        this.options = _objectSpread$2(_objectSpread$2({}, this.options), this.layout);
+        if (Array.isArray(values.columnIndexes)) this.options.columnIndexes = _toConsumableArray(values.columnIndexes);
+        ++this.revision;
+        this.cancelLoading();
+        this.setState('loading');
+        window.clearTimeout(this.updateTimer);
+        this.updateTimer = window.setTimeout(function () {
+          return _this2.load();
+        }, 180);
       }
     }, {
-      key: "getStyle",
-      value: function getStyle() {
-        var styles = Array.from(document.querySelectorAll('style, link[rel="stylesheet"]')).map(function (style) {
-          return style.outerHTML;
-        }).join('');
-        var noPrint = this.options.noPrint || '.no-print';
-        return "".concat(styles, "<style>\n      ").concat(noPrint, "{display:none !important;}\n      html,body{min-height:auto !important;background:#fff !important;}\n      @media print{.avue-print-root{margin:0 !important;}}\n    </style>");
+      key: "load",
+      value: function load() {
+        if (this.state === 'closed' || this.state === 'printing') return;
+        window.clearTimeout(this.updateTimer);
+        var revision = ++this.revision;
+        this.cancelLoading();
+        this.setState('loading');
+        try {
+          var content = buildTablePrintHtml(this.snapshot, this.options);
+          if (this.table && !content) throw new Error('请至少选择一列打印内容。');
+          this.writeIframe(content || this.getDocumentHtml(), revision);
+        } catch (error) {
+          this.fail(error);
+        }
       }
     }, {
       key: "syncFormState",
       value: function syncFormState(source, clone) {
-        var sourceFields = Array.from(source.querySelectorAll('input, textarea, select'));
-        var cloneFields = Array.from(clone.querySelectorAll('input, textarea, select'));
-        sourceFields.forEach(function (field, index) {
-          var cloned = cloneFields[index];
-          if (!cloned) return;
-          if (field instanceof HTMLInputElement && cloned instanceof HTMLInputElement) {
-            if (field.type === 'checkbox' || field.type === 'radio') cloned.checked = field.checked;else cloned.value = field.value;
-          } else if (field instanceof HTMLTextAreaElement && cloned instanceof HTMLTextAreaElement) {
-            cloned.value = field.value;
-            cloned.textContent = field.value;
-          } else if (field instanceof HTMLSelectElement && cloned instanceof HTMLSelectElement) {
-            cloned.selectedIndex = field.selectedIndex;
-            Array.from(cloned.options).forEach(function (option, optionIndex) {
+        var originals = [source].concat(_toConsumableArray(Array.from(source.querySelectorAll('input, textarea, select'))));
+        var copies = [clone].concat(_toConsumableArray(Array.from(clone.querySelectorAll('input, textarea, select'))));
+        originals.forEach(function (field, index) {
+          var target = copies[index];
+          if (field instanceof HTMLInputElement && target instanceof HTMLInputElement) {
+            target.value = field.value;
+            target.setAttribute('value', field.value);
+            target.checked = field.checked;
+            if (field.checked) target.setAttribute('checked', '');else target.removeAttribute('checked');
+          } else if (field instanceof HTMLTextAreaElement && target instanceof HTMLTextAreaElement) {
+            target.value = field.value;
+            target.textContent = field.value;
+          } else if (field instanceof HTMLSelectElement && target instanceof HTMLSelectElement) {
+            Array.from(target.options).forEach(function (option, position) {
               var _a;
-              option.selected = ((_a = field.options[optionIndex]) === null || _a === void 0 ? void 0 : _a.selected) || false;
+              option.selected = !!((_a = field.options[position]) === null || _a === void 0 ? void 0 : _a.selected);
+              if (option.selected) option.setAttribute('selected', '');else option.removeAttribute('selected');
             });
           }
-        });
-      }
-    }, {
-      key: "sanitizeClone",
-      value: function sanitizeClone(clone) {
-        var noPrint = this.options.noPrint;
-        if (noPrint) {
-          try {
-            clone.querySelectorAll(noPrint).forEach(function (element) {
-              return element.remove();
-            });
-          } catch (_a) {
-            // 自定义选择器无效时不影响正常打印。
-          }
-        }
-        clone.querySelectorAll('script, noscript, style, [data-print-ignore="true"]').forEach(function (element) {
-          return element.remove();
-        });
-        clone.querySelectorAll('*').forEach(function (element) {
-          Array.from(element.attributes).filter(function (attribute) {
-            return attribute.name.toLowerCase().startsWith('on');
-          }).forEach(function (attribute) {
-            return element.removeAttribute(attribute.name);
-          });
-        });
-        clone.querySelectorAll('img').forEach(function (image) {
-          var source = image.currentSrc || image.getAttribute('src');
-          if (source) image.setAttribute('src', toAbsoluteUrl(source));
-          image.removeAttribute('srcset');
-        });
-        clone.querySelectorAll('a').forEach(function (link) {
-          link.removeAttribute('target');
-          var href = link.getAttribute('href');
-          if (href) link.setAttribute('href', toAbsoluteUrl(href));
         });
       }
     }, {
       key: "getDocumentHtml",
       value: function getDocumentHtml() {
-        var clone = this.dom.cloneNode(true);
-        this.syncFormState(this.dom, clone);
-        this.sanitizeClone(clone);
-        var title = this.options.documentTitle || document.title || '打印预览';
-        return "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <base href=\"".concat(document.baseURI, "\" />\n    <title>").concat(title, "</title>\n    ").concat(this.getStyle(), "\n  </head>\n  <body><main class=\"avue-print-root\">").concat(clone.outerHTML, "</main></body>\n</html>");
+        var _a;
+        var clone = this.snapshot.cloneNode(true);
+        var noPrint = this.options.noPrint;
+        if (noPrint) {
+          try {
+            clone.querySelectorAll(noPrint).forEach(function (node) {
+              return node.remove();
+            });
+          } catch (/* Keep valid print content. */_b) {/* Keep valid print content. */}
+        }
+        clone.querySelectorAll('script, noscript, style, [data-print-ignore="true"]').forEach(function (node) {
+          return node.remove();
+        });
+        [clone].concat(_toConsumableArray(Array.from(clone.querySelectorAll('*')))).forEach(function (node) {
+          Array.from(node.attributes).filter(function (attribute) {
+            return attribute.name.toLowerCase().startsWith('on');
+          }).forEach(function (attribute) {
+            return node.removeAttribute(attribute.name);
+          });
+          if (node.tagName.toLowerCase() === 'img') node.setAttribute('loading', 'eager');
+        });
+        if (this.sourceHeadingTitle && this.layout.showTitle && this.layout.title === this.sourceHeadingTitle) {
+          var heading = clone.querySelector('h1, h2, h3, h4, h5, h6');
+          if (((_a = heading === null || heading === void 0 ? void 0 : heading.textContent) === null || _a === void 0 ? void 0 : _a.trim()) === this.sourceHeadingTitle) heading.remove();
+        }
+        var styles = Array.from(document.querySelectorAll('style, link[rel="stylesheet"]')).map(function (node) {
+          return node.outerHTML;
+        }).join('');
+        var title = this.layout.showTitle && this.layout.title ? "<h1 class=\"avue-print__title\">".concat(escapeHtml(this.layout.title), "</h1>") : '';
+        return "<!DOCTYPE html><html lang=\"zh-CN\"><head><meta charset=\"UTF-8\"><base href=\"".concat(escapeHtml(document.baseURI), "\"><title>").concat(escapeHtml(this.options.documentTitle || this.layout.title || document.title || '打印预览'), "</title>").concat(styles, "<style>\n      ").concat(getPrintLayoutCss(this.layout), "\n      ").concat(noPrint || '.no-print', "{display:none !important;}\n      .avue-print-root{max-width:100%;box-sizing:border-box;}\n      .avue-print__content{--el-font-size-base:").concat(this.layout.fontSize, "px;--el-font-size-small:").concat(this.layout.fontSize, "px;}\n      .avue-print__content input,.avue-print__content textarea,.avue-print__content select{font:inherit;}\n      @media print{.avue-print-root{margin:0 !important;}}\n    </style></head><body><main class=\"avue-print__content\">").concat(title, "<div class=\"avue-print-root\">").concat(clone.outerHTML, "</div></main></body></html>");
       }
     }, {
       key: "writeIframe",
-      value: function writeIframe(content) {
-        var _this = this;
-        var iframe = document.createElement('iframe');
-        iframe.setAttribute('title', '打印预览');
-        iframe.setAttribute('aria-hidden', 'true');
-        iframe.setAttribute('style', 'position:fixed;width:1px;height:1px;right:0;bottom:0;border:0;opacity:0;pointer-events:none;');
-        this.iframe = iframe;
-        var settled = false;
-        var cleanup = function cleanup() {
-          if (!_this.iframe) return;
-          _this.iframe.remove();
-          _this.iframe = null;
-        };
-        var fail = function fail(error) {
-          if (settled) return;
-          settled = true;
-          cleanup();
-          _this.handleError(error);
-        };
-        var timer = window.setTimeout(function () {
-          return fail(new Error('打印内容加载超时。'));
-        }, Number(this.options.timeout) || 15000);
+      value: function writeIframe(content, revision) {
+        var _this3 = this;
+        var created = false;
+        if (!this.iframe) {
+          var _iframe = document.createElement('iframe');
+          _iframe.setAttribute('title', '打印预览');
+          _iframe.setAttribute('sandbox', 'allow-same-origin allow-modals');
+          this.iframe = _iframe;
+          created = true;
+          if (!this.preview) {
+            _iframe.setAttribute('aria-hidden', 'true');
+            _iframe.setAttribute('style', 'position:fixed;width:1px;height:1px;right:0;bottom:0;border:0;opacity:0;pointer-events:none;');
+          }
+        }
+        var iframe = this.iframe;
+        var started = false;
+        var timeout = Number(this.options.timeout);
+        this.loadingTimer = window.setTimeout(function () {
+          if (revision === _this3.revision) _this3.fail(new Error('打印内容加载超时。'));
+        }, Number.isFinite(timeout) && timeout > 0 ? timeout : 15000);
         iframe.onload = function () {
-          if (settled) return;
-          var frameWindow = iframe.contentWindow;
-          var frameDocument = iframe.contentDocument;
-          if (!frameWindow || !frameDocument) {
-            fail(new Error('无法创建打印窗口。'));
+          if (started || revision !== _this3.revision || _this3.state === 'closed') return;
+          started = true;
+          var doc = iframe.contentDocument;
+          if (!doc || !iframe.contentWindow) {
+            _this3.fail(new Error('无法创建打印窗口。'));
             return;
           }
-          _this.waitForAssets(frameDocument, function () {
-            var _a, _b, _c, _d;
-            if (settled) return;
-            settled = true;
-            window.clearTimeout(timer);
+          _this3.stopAssets = _this3.waitForAssets(doc, function () {
+            var _a, _b;
+            if (revision !== _this3.revision || _this3.state === 'closed') return;
+            _this3.cancelLoading();
+            _this3.setState('ready');
             try {
-              (_b = (_a = _this.options).onReady) === null || _b === void 0 ? void 0 : _b.call(_a);
-              (_d = (_c = _this.options).onBeforePrint) === null || _d === void 0 ? void 0 : _d.call(_c);
-              var printFinished = false;
-              var afterPrint = function afterPrint() {
-                var _a, _b;
-                if (printFinished) return;
-                printFinished = true;
-                cleanup();
-                (_b = (_a = _this.options).onAfterPrint) === null || _b === void 0 ? void 0 : _b.call(_a);
-              };
-              frameWindow.addEventListener('afterprint', afterPrint, {
-                once: true
-              });
-              frameWindow.focus();
-              frameWindow.print();
-              window.setTimeout(afterPrint, 60000);
+              if (!_this3.readyNotified) {
+                _this3.readyNotified = true;
+                (_b = (_a = _this3.options).onReady) === null || _b === void 0 ? void 0 : _b.call(_a);
+              }
+              if (revision !== _this3.revision || _this3.state !== 'ready') return;
+              if (_this3.options.preview === false) _this3.print();
             } catch (error) {
-              cleanup();
-              _this.handleError(error);
+              _this3.fail(error);
             }
           });
         };
         iframe.onerror = function () {
-          return fail(new Error('打印内容加载失败。'));
+          if (revision === _this3.revision) _this3.fail(new Error('打印内容加载失败。'));
         };
         iframe.srcdoc = content;
-        document.body.appendChild(iframe);
+        if (created) {
+          if (this.preview) this.preview.mountFrame(iframe);else document.body.appendChild(iframe);
+        }
       }
     }, {
       key: "waitForAssets",
       value: function waitForAssets(doc, done) {
         var _a;
-        var images = Array.from(doc.images);
-        var fonts = (_a = doc.fonts) === null || _a === void 0 ? void 0 : _a.ready;
-        var finish = function finish() {
-          return Promise.resolve(fonts)["catch"](function () {
-            return undefined;
-          }).then(done);
-        };
-        if (!images.length) {
-          finish();
-          return;
-        }
-        var completed = 0;
-        var complete = function complete() {
-          completed += 1;
-          if (completed === images.length) finish();
-        };
-        images.forEach(function (image) {
-          if (image.complete) complete();else {
-            image.addEventListener('load', complete, {
-              once: true
+        var canceled = false;
+        var remove = [];
+        var loaded = Array.from(doc.images).map(function (image) {
+          return new Promise(function (resolve) {
+            image.loading = 'eager';
+            if (image.complete) {
+              resolve();
+              return;
+            }
+            var _settle = function settle() {
+              image.removeEventListener('load', _settle);
+              image.removeEventListener('error', _settle);
+              resolve();
+            };
+            image.addEventListener('load', _settle);
+            image.addEventListener('error', _settle);
+            remove.push(function () {
+              image.removeEventListener('load', _settle);
+              image.removeEventListener('error', _settle);
             });
-            image.addEventListener('error', complete, {
-              once: true
-            });
-          }
+          });
         });
+        var fonts = Promise.resolve((_a = doc.fonts) === null || _a === void 0 ? void 0 : _a.ready)["catch"](function () {
+          return undefined;
+        });
+        Promise.all([].concat(_toConsumableArray(loaded), [fonts])).then(function () {
+          if (!canceled) done();
+        });
+        return function () {
+          canceled = true;
+          remove.forEach(function (stop) {
+            return stop();
+          });
+        };
+      }
+    }, {
+      key: "print",
+      value: function print() {
+        var _this4 = this;
+        var _a, _b, _c, _d;
+        if (this.state !== 'ready' || !((_a = this.iframe) === null || _a === void 0 ? void 0 : _a.contentWindow)) return false;
+        var frameWindow = this.iframe.contentWindow;
+        this.setState('printing');
+        try {
+          (_c = (_b = this.options).onBeforePrint) === null || _c === void 0 ? void 0 : _c.call(_b);
+          if (!this.isState('printing')) return false;
+          var finished = false;
+          var finish = function finish(nativeEvent) {
+            var _a, _b, _c;
+            if (finished || _this4.state === 'closed') return;
+            finished = true;
+            (_a = _this4.stopPrint) === null || _a === void 0 ? void 0 : _a.call(_this4);
+            _this4.stopPrint = undefined;
+            _this4.setState('ready');
+            try {
+              if (nativeEvent) (_c = (_b = _this4.options).onAfterPrint) === null || _c === void 0 ? void 0 : _c.call(_b);
+            } catch (error) {
+              _this4.notifyError(error);
+            }
+            if (_this4.options.preview === false) _this4.close();
+          };
+          var afterPrint = function afterPrint() {
+            return finish(true);
+          };
+          frameWindow.addEventListener('afterprint', afterPrint);
+          this.printTimer = window.setTimeout(function () {
+            return finish(false);
+          }, 60000);
+          this.stopPrint = function () {
+            window.clearTimeout(_this4.printTimer);
+            frameWindow.removeEventListener('afterprint', afterPrint);
+          };
+          frameWindow.focus();
+          frameWindow.print();
+          return true;
+        } catch (error) {
+          (_d = this.stopPrint) === null || _d === void 0 ? void 0 : _d.call(this);
+          this.stopPrint = undefined;
+          this.fail(error);
+          return false;
+        }
+      }
+    }, {
+      key: "close",
+      value: function close() {
+        var _a, _b, _c, _d, _e;
+        if (this.state === 'closed') return;
+        ++this.revision;
+        this.cancelLoading();
+        window.clearTimeout(this.updateTimer);
+        (_a = this.stopPrint) === null || _a === void 0 ? void 0 : _a.call(this);
+        this.stopPrint = undefined;
+        this.setState('closed');
+        (_b = this.iframe) === null || _b === void 0 ? void 0 : _b.remove();
+        this.iframe = null;
+        (_c = this.preview) === null || _c === void 0 ? void 0 : _c.close();
+        this.preview = null;
+        try {
+          (_e = (_d = this.options).onClose) === null || _e === void 0 ? void 0 : _e.call(_d);
+        } catch (error) {
+          console.error(error);
+        }
+      }
+    }, {
+      key: "destroy",
+      value: function destroy() {
+        this.close();
       }
     }]);
   }();
-  /**
-   * 保持 $Print(dom, options) 与 new $Print(dom, options) 两种历史调用方式。
-   */
+  /** 保持函数调用与 new $Print(dom, options) 两种历史调用方式。 */
   function Print(dom) {
     var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
     return new PrintInstance(dom, options);

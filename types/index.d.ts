@@ -2,6 +2,82 @@ import type { App, Component, Plugin } from "vue";
 
 type AnyRecord = Record<string, any>;
 
+export interface AvueCrudDataColumn<Row extends AnyRecord = AnyRecord> extends AnyRecord {
+  prop?: keyof Row & string | string;
+  children?: AvueCrudDataColumn<Row>[];
+  label?: string;
+  bind?: string;
+  import?: boolean;
+  rules?: AnyRecord[];
+}
+export interface AvueCrudFieldIssue {
+  prop: string;
+  message?: string;
+  code?: string;
+}
+export interface AvueCrudImportContext {
+  filename: string;
+  sheetName: string;
+  mapping: Array<{ source: string; target: string }>;
+  rowNumber?: number;
+}
+export interface AvueCrudImportOptions<Row extends AnyRecord = AnyRecord> {
+  maxRows?: number;
+  /** Maximum input file size in bytes. Defaults to 10 MiB. */
+  maxFileSize?: number;
+  /** Zero-based worksheet header row. */
+  headerRow?: number;
+  sheetName?: string;
+  sheetIndex?: number;
+  transform?: (row: Row, context: AvueCrudImportContext) => Row | void | Promise<Row | void>;
+  validate?: (row: Row, context: AvueCrudImportContext) => boolean | string | AvueCrudFieldIssue[] | void | Promise<boolean | string | AvueCrudFieldIssue[] | void>;
+}
+export interface AvueCrudQueryView {
+  version: 1;
+  id: string;
+  name: string;
+  search: AnyRecord;
+  emptySearchFields?: string[];
+  searchDatePaths?: string[][];
+  fields: string[];
+  sort: { prop: string; order: 'ascending' | 'descending' } | null;
+  filters: Record<string, any[]>;
+  columns: { version: number; columns: Array<{ prop: string; order: number; [key: string]: any }> };
+  pageSize?: number;
+}
+export interface AvueCrudFeatureOptions<Row extends AnyRecord = AnyRecord> {
+  /** Options passed to the built-in print button. */
+  printOptions?: AvuePrintOptions;
+  /** Show query view tools. Defaults to true. */
+  dataToolsBtn?: boolean;
+  importBtn?: boolean;
+  importOptions?: AvueCrudImportOptions<Row>;
+  importMethod?: (rows: Row[], context: AvueCrudImportContext) => any | Promise<any>;
+  queryViewBtn?: boolean;
+  /** Include the user or tenant identifier when views must be isolated. */
+  queryViewKey?: string;
+  queryViewStorage?: 'localStorage' | 'sessionStorage' | 'local' | 'session';
+  queryViewLoad?: (key: string) => AvueCrudQueryView[] | { version: 1; views: AvueCrudQueryView[] } | null | Promise<AvueCrudQueryView[] | { version: 1; views: AvueCrudQueryView[] } | null>;
+  queryViewSave?: (views: AvueCrudQueryView[], key: string) => void | Promise<void>;
+}
+export interface AvueCrudFeatureInstance {
+  rowImport(): any;
+  queryViews: AvueCrudQueryView[];
+  activeQueryViewId: string;
+  queryViewLoading: boolean;
+  queryViewApplying: boolean;
+  queryViewSort: AvueCrudQueryView['sort'];
+  queryViewFilters: Record<string, any[]>;
+  queryViewError: string;
+  queryViewErrorDetail: any;
+  saveQueryView(name: string, id?: string): Promise<AvueCrudQueryView | null>;
+  applyQueryView(id: string): Promise<boolean>;
+  renameQueryView(id: string, name: string): Promise<AvueCrudQueryView | null>;
+  removeQueryView(id: string): Promise<boolean>;
+  resetQueryView(): Promise<boolean>;
+  reloadQueryViews(): Promise<AvueCrudQueryView[] | null>;
+}
+
 export interface AvueCanvasOptions {
   text?: string;
   fontFamily?: string;
@@ -102,7 +178,7 @@ export interface AvueUtilityExports {
   ): T | undefined;
   validatenull(value: any): boolean;
   downFile(url: string | Blob, saveName?: string): void;
-  loadScript(type?: "js" | "css", url?: string, dom?: "head" | "body"): Promise<void>;
+  loadScript(type?: "js" | "css", url?: string, dom?: "head" | "body", timeout?: number): Promise<void>;
   findObject<T = AnyRecord>(list?: T[], value?: any, prop?: string): T | undefined;
   randomId(): string;
   validateOption(option?: AnyRecord, component?: string): AvueOptionWarning[];
@@ -151,13 +227,41 @@ export interface AvueWatermarkInstance {
 }
 
 export interface AvuePrintOptions extends AnyRecord {
+  /** Open the adjustable preview first. Set false to print directly. Defaults to true. */
+  preview?: boolean;
   noPrint?: string;
   documentTitle?: string;
+  title?: string;
+  showTitle?: boolean;
+  paperSize?: 'A4' | 'A3' | 'Letter';
+  orientation?: 'portrait' | 'landscape';
+  /** Page margin in millimeters, from 0 to 40. Defaults to 12. */
+  margin?: number;
+  /** Print font size in pixels, from 8 to 24. Defaults to 12. */
+  fontSize?: number;
+  /** Original zero-based leaf column indexes of a printable table. */
+  columnIndexes?: number[];
+  hiddenColumnLabels?: string[];
+  emptyText?: string;
   timeout?: number;
   onReady?: () => void;
   onBeforePrint?: () => void;
   onAfterPrint?: () => void;
+  onClose?: () => void;
   onError?: (error: Error) => void;
+}
+
+export interface AvuePrintInstance {
+  /** Returns false while content is loading, printing, or already closed. */
+  print(): boolean;
+  close(): void;
+}
+
+export type AvuePrintTarget = string | HTMLElement | { $el: HTMLElement };
+
+export interface AvuePrintFactory {
+  (dom: AvuePrintTarget, options?: AvuePrintOptions): AvuePrintInstance;
+  new (dom: AvuePrintTarget, options?: AvuePrintOptions): AvuePrintInstance;
 }
 
 export interface AvueExcelPlugin {
@@ -170,7 +274,7 @@ export interface AvuePluginExports extends AvueUtilityExports {
   $DialogForm: AvueDialogFormFactory;
   $ImagePreview: AvueImagePreviewFactory;
   $Export: AvueExcelPlugin;
-  $Print: (dom: string | HTMLElement | { $el: HTMLElement }, options?: AvuePrintOptions) => any;
+  $Print: AvuePrintFactory;
   $Clipboard: (options: AvueClipboardOptions) => Promise<void>;
   $Watermark: (option?: AvueWatermarkOptions) => AvueWatermarkInstance;
   $Log: any;
@@ -266,7 +370,7 @@ export function install(app: App, options?: AvueInstallOptions): void;
 export const $DialogForm: AvueDialogFormFactory;
 export const $ImagePreview: AvueImagePreviewFactory;
 export const $Export: AvueExcelPlugin;
-export const $Print: (dom: string | HTMLElement | { $el: HTMLElement }, options?: AvuePrintOptions) => any;
+export const $Print: AvuePrintFactory;
 export const $Clipboard: (options: AvueClipboardOptions) => Promise<void>;
 export const $Watermark: (option?: AvueWatermarkOptions) => AvueWatermarkInstance;
 export const $Log: any;
@@ -362,7 +466,7 @@ declare module "@vue/runtime-core" {
     $DialogForm: AvueDialogFormOpener;
     $ImagePreview: AvueImagePreviewOpener;
     $Export: AvueExcelPlugin;
-    $Print: (dom: string | HTMLElement | { $el: HTMLElement }, options?: AvuePrintOptions) => any;
+    $Print: AvuePrintFactory;
     $Clipboard: (options: AvueClipboardOptions) => Promise<void>;
     $Watermark: (option?: AvueWatermarkOptions) => AvueWatermarkInstance;
     $Log: any;

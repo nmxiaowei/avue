@@ -1,7 +1,7 @@
-/*! Avue.js v3.9.5 | (c) 2017-2026 Smallwei | Released under the MIT License. */
+/*! Avue.js v3.10.0 | (c) 2017-2026 Smallwei | Released under the MIT License. */
 import { validatenull } from '../utils/validate.mjs';
 import { DIC_SPLIT, MULTIPLE_LIST, ARRAY_VALUE_LIST, RANGE_LIST, ARRAY_LIST, SELECT_LIST, KEY_COMPONENT_NAME, DATE_LIST, INPUT_LIST } from '../global/variable.mjs';
-import { detailDataType, createObj, findObject } from '../utils/util.mjs';
+import { detailDataType, getAsVal, setAsVal, findObject } from '../utils/util.mjs';
 import { t } from '../locale/index.mjs';
 
 let count = 0;
@@ -53,9 +53,7 @@ const initVal = (value, safe) => {
                 }
             }
         }
-        list.forEach((ele, index) => {
-            list[index] = detailDataType(ele, dataType);
-        });
+        list = list.map((ele) => detailDataType(ele, dataType));
         if (ARRAY_LIST.includes(type) && validatenull(list) && alone)
             list = [''];
     }
@@ -154,7 +152,9 @@ const formInitVal = (list = []) => {
             tableForm[ele.prop] = '';
         }
         if (ele.bind) {
-            tableForm = createObj(tableForm, ele.bind);
+            if (getAsVal(tableForm, ele.bind) === undefined) {
+                setAsVal(tableForm, ele.bind, undefined);
+            }
         }
         if (!validatenull(ele.value)) {
             tableForm[ele.prop] = ele.value;

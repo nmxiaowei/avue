@@ -1,4 +1,4 @@
-/*! Avue.js v3.9.5 | (c) 2017-2026 Smallwei | Released under the MIT License. */
+/*! Avue.js v3.10.0 | (c) 2017-2026 Smallwei | Released under the MIT License. */
 import create from '../../../src/core/create.mjs';
 import props from '../../core/common/props.mjs';
 import event from '../../core/common/event.mjs';
@@ -45,7 +45,7 @@ var script = create({
   },
   methods: {
     handleChange(value) {
-      this.$emit("update:modelValue", value);
+      return this.emitModelValue(value);
     },
     handleNativeChange(value) {
       this.bindEvent("change", { value });

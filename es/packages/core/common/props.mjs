@@ -1,4 +1,4 @@
-/*! Avue.js v3.9.5 | (c) 2017-2026 Smallwei | Released under the MIT License. */
+/*! Avue.js v3.10.0 | (c) 2017-2026 Smallwei | Released under the MIT License. */
 import { DIC_PROPS, DIC_HTTP_PROPS, DIC_SPLIT } from '../../../src/global/variable.mjs';
 import slot from '../../../src/core/slot.mjs';
 
@@ -149,15 +149,17 @@ function props () {
         watch: {
             text: {
                 handler(val) {
-                    this.handleChange(val);
+                    const changed = this.handleChange(val);
                     this.handleTextValue && this.handleTextValue(val);
+                    return changed;
                 },
                 deep: true,
             },
             modelValue: {
                 handler(val) {
-                    this.initVal();
-                    this.handleModelValue && this.handleModelValue(val);
+                    if (this.initVal() !== false) {
+                        this.handleModelValue && this.handleModelValue(val);
+                    }
                 },
                 deep: true,
             },
@@ -236,6 +238,11 @@ function props () {
         },
         created() {
             this.initVal();
+        },
+        mounted() {
+            // Native controls can validate immediately after emitting their new value.
+            // Publish replacements first, while keeping deep mutations and hooks batched.
+            this.$watch('text', (value) => this.handleChange(value), { flush: 'sync' });
         },
     };
 }

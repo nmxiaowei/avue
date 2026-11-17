@@ -1,4 +1,4 @@
-/*! Avue.js v3.9.5 | (c) 2017-2026 Smallwei | Released under the MIT License. */
+/*! Avue.js v3.10.0 | (c) 2017-2026 Smallwei | Released under the MIT License. */
 import locale from '../../../../src/core/locale.mjs';
 import { detail } from '../../../../src/core/detail.mjs';
 import { uuid } from '../../../../src/utils/util.mjs';
@@ -130,7 +130,7 @@ var script = {
         list.forEach((ele, index) => {
           let children = ele.children;
           if (children && !Array.isArray(children)) delete ele.children;
-          else if (ele.showColumn === false || ele.excel === false) count.push(index);
+          if (ele.showColumn === false || ele.excel === false) count.push(index);
           else {
             ele.prop = ele.prop || uuid();
             prop.push(ele.prop);
@@ -151,16 +151,15 @@ var script = {
       if (!this.form.params) return []
       if (this.form.params.includes('headers')) {
         const findProp = (list = []) => {
-          list.forEach((ele, index) => {
-            if (!props.includes(ele.prop)) {
-              list.splice(index, 1);
-            } else if (ele.children) {
-              findProp(ele.children);
+          return list.filter(ele => {
+            if (Array.isArray(ele.children)) {
+              ele.children = findProp(ele.children);
+              return ele.children.length > 0
             }
-          });
+            return props.includes(ele.prop)
+          })
         };
-        findProp(columns);
-        return columns
+        return findProp(columns)
       } else {
         let result = [];
         const findProp = (list = []) => {

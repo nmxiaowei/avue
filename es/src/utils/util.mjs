@@ -1,9 +1,10 @@
-/*! Avue.js v3.9.5 | (c) 2017-2026 Smallwei | Released under the MIT License. */
+/*! Avue.js v3.10.0 | (c) 2017-2026 Smallwei | Released under the MIT License. */
 import { validatenull } from './validate.mjs';
 import { typeList, DIC_PROPS, CHILDREN_LIST } from '../global/variable.mjs';
-import _get from 'lodash-es/get.js';
+import get from 'lodash-es/get.js';
 import _set from 'lodash-es/set.js';
 import _cloneDeep from 'lodash-es/cloneDeep.js';
+export { loadScript } from './load-script.mjs';
 
 const isMediaType = (url, type) => {
     if (validatenull(url))
@@ -37,43 +38,12 @@ function getAsVal(obj, bind = '') {
     const result = deepClone(obj);
     if (validatenull(bind))
         return result;
-    return _get(obj, bind);
+    return get(obj, bind);
 }
 function setAsVal(obj, bind = '', value) {
     _set(obj, bind, value);
     return obj;
 }
-const loadScript = (type = 'js', url, dom = 'body') => {
-    let flag = false;
-    return new Promise((resolve) => {
-        const head = dom == 'head' ? document.getElementsByTagName('head')[0] : document.body;
-        for (let i = 0; i < head.children.length; i++) {
-            const ele = head.children[i];
-            if ((ele.src || '').indexOf(url) !== -1) {
-                flag = true;
-                resolve();
-            }
-        }
-        if (flag)
-            return;
-        let script;
-        if (type === 'js') {
-            script = document.createElement('script');
-            script.type = 'text/javascript';
-            script.src = url || '';
-        }
-        else {
-            script = document.createElement('link');
-            script.rel = 'stylesheet';
-            script.type = 'text/css';
-            script.href = url || '';
-        }
-        head.appendChild(script);
-        script.onload = function () {
-            resolve();
-        };
-    });
-};
 function downFile(url, saveName) {
     if (typeof url === 'object' && url instanceof Blob) {
         url = URL.createObjectURL(url);
@@ -275,13 +245,13 @@ const getDicValue = (list, value, props = {}) => {
             const arrayResult = [];
             val.forEach((arrayVal) => {
                 const obj = findNode(dic, props, arrayVal) || {};
-                arrayResult.push(obj[labelKey] || arrayVal);
+                arrayResult.push(validatenull(obj[labelKey]) ? arrayVal : obj[labelKey]);
             });
             result.push(arrayResult);
         }
         else {
             const obj = findNode(dic, props, val) || {};
-            result.push(obj[labelKey] || val);
+            result.push(validatenull(obj[labelKey]) ? val : obj[labelKey]);
         }
     });
     return isArray ? result : result.join('');
@@ -371,4 +341,4 @@ const validData = (val, dafult) => {
     return !validatenull(val) ? val : dafult;
 };
 
-export { arraySort, blankVal, clearVal, createObj, dataURLtoFile, deepClone, detailDataType, downFile, extend, filterParams, findArray, findNode, findObject, getAsVal, getColumn, getDicValue, getFixed, getObjType, getPasswordChar, isJson, isMediaType, loadScript, randomId, setAsVal, setPx, uuid, validData };
+export { arraySort, blankVal, clearVal, createObj, dataURLtoFile, deepClone, detailDataType, downFile, extend, filterParams, findArray, findNode, findObject, getAsVal, getColumn, getDicValue, getFixed, getObjType, getPasswordChar, isJson, isMediaType, randomId, setAsVal, setPx, uuid, validData };

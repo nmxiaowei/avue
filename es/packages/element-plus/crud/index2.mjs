@@ -1,4 +1,4 @@
-/*! Avue.js v3.9.5 | (c) 2017-2026 Smallwei | Released under the MIT License. */
+/*! Avue.js v3.10.0 | (c) 2017-2026 Smallwei | Released under the MIT License. */
 import create from '../../../src/core/create.mjs';
 import packages from '../../../src/core/packages.mjs';
 import locale from '../../../src/core/locale.mjs';
@@ -13,31 +13,35 @@ import './dialog/dialog-column.mjs';
 import './dialog/dialog-filter.mjs';
 import './dialog/dialog-form.mjs';
 import './dialog/dialog-excel.mjs';
+import './dialog/dialog-import.mjs';
+import queryView from './query-view.mjs';
 import './column/column.mjs';
 import './column/column-menu.mjs';
 import './column/column-default.mjs';
 import config from './config.mjs';
 import { removeColumnState, createColumnState, saveColumnState, loadColumnState, applyColumnState } from '../../../src/core/column-state.mjs';
 import { formInitVal, calcCascader } from '../../../src/core/dataformat.mjs';
+import { cloneModel, isModelEqual } from '../../../src/core/model.mjs';
 import { DIC_PROPS } from '../../../src/global/variable.mjs';
 import 'element-plus';
 import { getColumn } from '../../../src/utils/util.mjs';
-import script$1 from './dialog/dialog-excel2.mjs';
-import script$2 from './dialog/dialog-form2.mjs';
-import script$3 from './dialog/dialog-filter2.mjs';
-import script$4 from './dialog/dialog-column2.mjs';
-import script$5 from './menu/header-menu2.mjs';
-import script$6 from './menu/header-search2.mjs';
-import script$7 from './menu/table-page2.mjs';
-import script$8 from './column/column-menu2.mjs';
-import script$9 from './column/column-default2.mjs';
-import script$a from './column/column2.mjs';
-import script$b from './grid/item2.mjs';
-import script$c from './grid/index2.mjs';
+import script$1 from './dialog/dialog-import2.mjs';
+import script$2 from './dialog/dialog-excel2.mjs';
+import script$3 from './dialog/dialog-form2.mjs';
+import script$4 from './dialog/dialog-filter2.mjs';
+import script$5 from './dialog/dialog-column2.mjs';
+import script$6 from './menu/header-menu2.mjs';
+import script$7 from './menu/header-search2.mjs';
+import script$8 from './menu/table-page2.mjs';
+import script$9 from './column/column-menu2.mjs';
+import script$a from './column/column-default2.mjs';
+import script$b from './column/column2.mjs';
+import script$c from './grid/item2.mjs';
+import script$d from './grid/index2.mjs';
 
 var script = create({
   name: "crud",
-  mixins: [init("crud"), locale],
+  mixins: [init("crud"), locale, queryView],
   emits: [
     "update:modelValue",
     "tree-load",
@@ -83,6 +87,9 @@ var script = create({
     "scroll",
     "column-state-change",
     "column-state-reset",
+    "import-submit",
+    "import-success",
+    "query-view-change",
   ],
   directives: {
     permission,
@@ -93,18 +100,19 @@ var script = create({
     };
   },
   components: {
-    tableCard: script$c,
-    tableItemCard: script$b,
-    column: script$a,
-    columnDefault: script$9, //其它列,
-    columnMenu: script$8, //操作栏，
-    tablePage: script$7, //分页
-    headerSearch: script$6, //搜索
-    headerMenu: script$5, //菜单头部
-    dialogColumn: script$4, //显隐列
-    dialogFilter: script$3, //过滤器
-    dialogForm: script$2, //分页
-    dialogExcel: script$1, //导出
+    tableCard: script$d,
+    tableItemCard: script$c,
+    column: script$b,
+    columnDefault: script$a, //其它列,
+    columnMenu: script$9, //操作栏，
+    tablePage: script$8, //分页
+    headerSearch: script$7, //搜索
+    headerMenu: script$6, //菜单头部
+    dialogColumn: script$5, //显隐列
+    dialogFilter: script$4, //过滤器
+    dialogForm: script$3, //分页
+    dialogExcel: script$2, //导出
+    dialogImport: script$1,
   },
   data() {
     return {
@@ -116,6 +124,7 @@ var script = create({
       list: [],
       listError: {},
       tableForm: {},
+      tableFormSnapshot: null,
       tableHeight: undefined,
       tableIndex: -1,
       tableSelect: [],
@@ -137,6 +146,12 @@ var script = create({
     this.initFun();
   },
   computed: {
+    dataToolsEnabled() {
+      return this.validData(this.tableOption.dataToolsBtn, config.dataToolsBtn);
+    },
+    queryViewEnabled() {
+      return this.dataToolsEnabled && this.validData(this.tableOption.queryViewBtn, config.queryViewBtn);
+    },
     columnVirtualizeOption() {
       return this.columnOption.map((ele) => {
         return {
@@ -288,7 +303,13 @@ var script = create({
   watch: {
     modelValue: {
       handler(val) {
-        this.tableForm = val;
+        // The parent may echo an emitted snapshot after another local edit.
+        // That acknowledgment must not replace the newer editable values.
+        if (this.tableFormSnapshot !== null && isModelEqual(val, this.tableFormSnapshot)) return;
+        if (!isModelEqual(val, this.tableForm)) {
+          this.tableForm = cloneModel(val);
+          this.tableFormSnapshot = null;
+        }
       },
       immediate: true,
       deep: true,
@@ -396,6 +417,7 @@ var script = create({
         "setCurrentRow",
         "clearFilter",
         "clearSort",
+        "sort",
       ]);
     },
     initTableMethods(methods) {
@@ -608,10 +630,14 @@ var script = create({
     },
     //筛选回调用
     filterChange(filters) {
+      this.captureQueryFilters(filters);
+      if (this.queryViewApplying) return;
       this.$emit("filter-change", filters);
     },
     // 排序回调
     sortChange(val) {
+      this.captureQuerySort(val);
+      if (this.queryViewApplying) return;
       this.$emit("sort-change", val);
     },
     // 行双击
@@ -763,30 +789,42 @@ var script = create({
     getPropRef(prop) {
       return this.$refs.dialogForm.$refs.tableForm.getPropRef(prop);
     },
-    setVal() {
-      this.$emit("update:modelValue", this.tableForm);
-      this.$emit("change", this.tableForm);
+    rowImport() {
+      return this.$refs.dialogImport?.handleShow();
+    },
+    handleFormModelValue(value) {
+      if (!isModelEqual(value, this.tableForm)) {
+        this.tableForm = cloneModel(value);
+      }
+      this.setVal();
+    },
+    setVal(force = false) {
+      if (!force && isModelEqual(this.tableForm, this.tableFormSnapshot)) return;
+      const snapshot = cloneModel(this.tableForm);
+      this.tableFormSnapshot = snapshot;
+      this.$emit("update:modelValue", cloneModel(snapshot));
+      this.$emit("change", cloneModel(snapshot));
     },
     // 编辑
     rowEdit(row, index) {
-      this.tableForm = this.deepClone(row);
+      this.tableForm = cloneModel(row);
       this.tableIndex = index;
-      this.setVal();
+      this.setVal(true);
       this.$refs.dialogForm.show("edit");
     },
     //复制
     rowCopy(row) {
-      this.tableForm = this.deepClone(row);
+      this.tableForm = cloneModel(row);
       delete this.tableForm[this.rowKey];
       this.tableIndex = -1;
-      this.setVal();
+      this.setVal(true);
       this.$refs.dialogForm.show("add");
     },
     //查看
     rowView(row, index) {
-      this.tableForm = this.deepClone(row);
+      this.tableForm = cloneModel(row);
       this.tableIndex = index;
-      this.setVal();
+      this.setVal(true);
       this.$refs.dialogForm.show("view");
     },
     // 删除

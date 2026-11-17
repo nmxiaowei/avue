@@ -1,14 +1,15 @@
-/*! Avue.js v3.9.5 | (c) 2017-2026 Smallwei | Released under the MIT License. */
+/*! Avue.js v3.10.0 | (c) 2017-2026 Smallwei | Released under the MIT License. */
 import { resolveComponent, resolveDirective, openBlock, createElementBlock, normalizeClass, withDirectives, createBlock, withCtx, Fragment, createTextVNode, toDisplayString, createCommentVNode, renderSlot, createVNode } from 'vue';
 
 function render(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_el_button = resolveComponent("el-button");
   const _component_avue_date = resolveComponent("avue-date");
   const _component_el_tooltip = resolveComponent("el-tooltip");
+  const _component_query_views = resolveComponent("query-views");
   const _directive_permission = resolveDirective("permission");
 
   return (openBlock(), createElementBlock("div", {
-    class: normalizeClass(_ctx.b('header'))
+    class: normalizeClass([_ctx.b('header'), { 'avue-crud__header--data-operations': _ctx.crud.queryViewEnabled || _ctx.crud.tableOption.importBtn }])
   }, [
     (_ctx.validData(_ctx.crud.tableOption.menuLeft,true))
       ? (openBlock(), createElementBlock("div", {
@@ -82,9 +83,29 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
           renderSlot(_ctx.$slots, "menu-right", {
             size: _ctx.crud.size
           }),
-          (_ctx.validData(_ctx.crud.tableOption.excelBtn,_ctx.config.excelBtn))
+          (_ctx.validData(_ctx.crud.tableOption.importBtn,_ctx.config.importBtn))
             ? (openBlock(), createBlock(_component_el_tooltip, {
                 key: 1,
+                content: _ctx.t('crud.import.title'),
+                placement: "top"
+              }, {
+                default: withCtx(() => [
+                  withDirectives(createVNode(_component_el_button, {
+                    icon: _ctx.crud.getBtnIcon('importBtn'),
+                    "aria-label": _ctx.t('crud.import.title'),
+                    circle: "",
+                    size: _ctx.crud.size,
+                    onClick: _ctx.crud.rowImport
+                  }, null, 8 /* PROPS */, ["icon", "aria-label", "size", "onClick"]), [
+                    [_directive_permission, _ctx.crud.getPermission('importBtn')]
+                  ])
+                ]),
+                _: 1 /* STABLE */
+              }, 8 /* PROPS */, ["content"]))
+            : createCommentVNode("v-if", true),
+          (_ctx.validData(_ctx.crud.tableOption.excelBtn,_ctx.config.excelBtn))
+            ? (openBlock(), createBlock(_component_el_tooltip, {
+                key: 2,
                 content: _ctx.t('crud.excelBtn'),
                 placement: "top"
               }, {
@@ -104,7 +125,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
             : createCommentVNode("v-if", true),
           (_ctx.validData(_ctx.crud.tableOption.printBtn,_ctx.config.printBtn))
             ? (openBlock(), createBlock(_component_el_tooltip, {
-                key: 2,
+                key: 3,
                 content: _ctx.t('crud.printBtn'),
                 placement: "top"
               }, {
@@ -125,7 +146,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
             : createCommentVNode("v-if", true),
           (_ctx.validData(_ctx.crud.tableOption.refreshBtn,_ctx.config.refreshBtn))
             ? (openBlock(), createBlock(_component_el_tooltip, {
-                key: 3,
+                key: 4,
                 content: _ctx.t('crud.refreshBtn'),
                 placement: "top"
               }, {
@@ -145,7 +166,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
             : createCommentVNode("v-if", true),
           (_ctx.validData(_ctx.crud.tableOption.columnBtn,_ctx.config.columnBtn))
             ? (openBlock(), createBlock(_component_el_tooltip, {
-                key: 4,
+                key: 5,
                 content: _ctx.t('crud.columnBtn'),
                 placement: "top"
               }, {
@@ -165,7 +186,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
             : createCommentVNode("v-if", true),
           ((_ctx.crud.$refs.headerSearch || {}).searchFlag&&_ctx.validData(_ctx.crud.tableOption.searchShowBtn,true))
             ? (openBlock(), createBlock(_component_el_tooltip, {
-                key: 5,
+                key: 6,
                 content: _ctx.t('crud.searchBtn'),
                 placement: "top"
               }, {
@@ -184,7 +205,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
             : createCommentVNode("v-if", true),
           (_ctx.validData(_ctx.crud.tableOption.filterBtn,_ctx.config.filterBtn))
             ? (openBlock(), createBlock(_component_el_tooltip, {
-                key: 6,
+                key: 7,
                 content: _ctx.t('crud.filterBtn'),
                 placement: "top"
               }, {
@@ -204,7 +225,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
             : createCommentVNode("v-if", true),
           (_ctx.validData(_ctx.crud.tableOption.gridBtn,_ctx.config.gridBtn))
             ? (openBlock(), createBlock(_component_el_tooltip, {
-                key: 7,
+                key: 8,
                 content: _ctx.t('crud.gridBtn'),
                 placement: "top"
               }, {
@@ -222,6 +243,11 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
                 ]),
                 _: 1 /* STABLE */
               }, 8 /* PROPS */, ["content"]))
+            : createCommentVNode("v-if", true),
+          (_ctx.crud.queryViewEnabled)
+            ? withDirectives((openBlock(), createBlock(_component_query_views, { key: 9 }, null, 512 /* NEED_PATCH */)), [
+                [_directive_permission, _ctx.crud.getPermission('queryViewBtn')]
+              ])
             : createCommentVNode("v-if", true)
         ], 2 /* CLASS */))
       : createCommentVNode("v-if", true)

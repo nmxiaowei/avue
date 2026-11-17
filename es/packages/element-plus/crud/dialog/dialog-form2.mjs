@@ -1,7 +1,8 @@
-/*! Avue.js v3.9.5 | (c) 2017-2026 Smallwei | Released under the MIT License. */
+/*! Avue.js v3.10.0 | (c) 2017-2026 Smallwei | Released under the MIT License. */
 import create from '../../../../src/core/create.mjs';
 import locale from '../../../../src/core/locale.mjs';
 import config from '../config.mjs';
+import { cloneModel } from '../../../../src/core/model.mjs';
 import { filterParams } from '../../../../src/utils/util.mjs';
 
 var script = create({
@@ -134,6 +135,9 @@ var script = create({
     getSlotName(item) {
       return item.replace("-form", "");
     },
+    handleModelValue(value) {
+      this.crud.handleFormModelValue(value);
+    },
     handleChange() {
       this.crud.setVal();
     },
@@ -168,7 +172,7 @@ var script = create({
     rowSave(hide) {
       this.crud.$emit(
         "row-save",
-        filterParams(this.crud.tableForm, ["$"]),
+        cloneModel(filterParams(this.crud.tableForm, ["$"])),
         this.closeDialog,
         hide
       );
@@ -177,7 +181,7 @@ var script = create({
     rowUpdate(hide) {
       this.crud.$emit(
         "row-update",
-        filterParams(this.crud.tableForm, ["$"]),
+        cloneModel(filterParams(this.crud.tableForm, ["$"])),
         this.crud.tableIndex,
         this.closeDialog,
         hide
@@ -217,7 +221,7 @@ var script = create({
         done && done();
         this.crud.tableIndex = -1;
         this.crud.tableForm = {};
-        this.crud.setVal();
+        this.crud.setVal(true);
         this.boxVisible = false;
       };
       if (typeof this.crud.beforeClose === "function") {

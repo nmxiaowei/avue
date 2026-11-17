@@ -1,5 +1,10 @@
-/*! Avue.js v3.9.5 | (c) 2017-2026 Smallwei | Released under the MIT License. */
+/*! Avue.js v3.10.0 | (c) 2017-2026 Smallwei | Released under the MIT License. */
+import crudImport from '../messages/crud-import.mjs';
+import queryView from '../messages/query-view.mjs';
+import printPreview from '../messages/print-preview.mjs';
+
 var enLang = {
+    printPreview: printPreview.en,
     common: {
         submitBtn: 'Confirm',
         cancelBtn: 'Cancel',
@@ -219,6 +224,8 @@ var enLang = {
         }
     },
     crud: {
+        import: crudImport.en,
+        queryView: queryView.en,
         excel: {
             name: 'File Name',
             type: 'Data Scope',

@@ -36,7 +36,8 @@
       </div>
     </template>
     <avue-form
-      v-model="crud.tableForm"
+      :model-value="crud.tableForm"
+      @update:model-value="handleModelValue"
       v-model:status="disabled"
       ref="tableForm"
       @change="handleChange"
@@ -101,6 +102,7 @@
 import create from "core/create";
 import locale from "core/locale";
 import config from "../config";
+import { cloneModel } from "core/model";
 import { filterParams } from "utils/util";
 export default create({
   name: "crud",
@@ -232,6 +234,9 @@ export default create({
     getSlotName(item) {
       return item.replace("-form", "");
     },
+    handleModelValue(value) {
+      this.crud.handleFormModelValue(value);
+    },
     handleChange() {
       this.crud.setVal();
     },
@@ -266,7 +271,7 @@ export default create({
     rowSave(hide) {
       this.crud.$emit(
         "row-save",
-        filterParams(this.crud.tableForm, ["$"]),
+        cloneModel(filterParams(this.crud.tableForm, ["$"])),
         this.closeDialog,
         hide
       );
@@ -275,7 +280,7 @@ export default create({
     rowUpdate(hide) {
       this.crud.$emit(
         "row-update",
-        filterParams(this.crud.tableForm, ["$"]),
+        cloneModel(filterParams(this.crud.tableForm, ["$"])),
         this.crud.tableIndex,
         this.closeDialog,
         hide
@@ -315,7 +320,7 @@ export default create({
         done && done();
         this.crud.tableIndex = -1;
         this.crud.tableForm = {};
-        this.crud.setVal();
+        this.crud.setVal(true);
         this.boxVisible = false;
       };
       if (typeof this.crud.beforeClose === "function") {

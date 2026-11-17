@@ -1,4 +1,4 @@
-/*! Avue.js v3.9.5 | (c) 2017-2026 Smallwei | Released under the MIT License. */
+/*! Avue.js v3.10.0 | (c) 2017-2026 Smallwei | Released under the MIT License. */
 import { resolveComponent, openBlock, createElementBlock, normalizeClass, Fragment, createElementVNode, createBlock, createCommentVNode, renderList, mergeProps, createSlots, withCtx, toDisplayString, renderSlot, normalizeProps, guardReactiveProps } from 'vue';
 
 const _hoisted_1 = ["onMouseenter", "onMouseleave"];
@@ -34,7 +34,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
             (openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.text, (item, index) => {
               return (openBlock(), createElementBlock("div", {
                 class: normalizeClass(_ctx.b('row')),
-                key: index,
+                key: _ctx.getRowKey(item),
                 onMouseenter: $event => (_ctx.cellMouseenter({$index:index})),
                 onMouseleave: $event => (_ctx.cellMouseLeave({$index:index}))
               }, [
@@ -51,14 +51,14 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
                     }, null, 8 /* PROPS */, ["onClick", "class", "size", "disabled"]))
                   : createCommentVNode("v-if", true),
                 (openBlock(), createBlock(_component_avue_form, mergeProps({
-                  key: index,
+                  key: _ctx.getRowKey(item),
                   ref_for: true,
                   ref: "main",
                   "table-data": {row:_ctx.text[index],index},
                   option: _ctx.option
                 }, _ctx.$uploadFun(null,this), {
-                  modelValue: _ctx.text[index],
-                  "onUpdate:modelValue": $event => ((_ctx.text[index]) = $event)
+                  "model-value": item,
+                  "onUpdate:modelValue": $event => (_ctx.updateFormRow(item, $event))
                 }), createSlots({
                   index: withCtx(({}) => [
                     createElementVNode("span", null, toDisplayString(item.$index+1), 1 /* TEXT */)
@@ -75,7 +75,7 @@ function render(_ctx, _cache, $props, $setup, $data, $options) {
                       ])
                     }
                   })
-                ]), 1040 /* FULL_PROPS, DYNAMIC_SLOTS */, ["table-data", "option", "modelValue", "onUpdate:modelValue"]))
+                ]), 1040 /* FULL_PROPS, DYNAMIC_SLOTS */, ["table-data", "option", "model-value", "onUpdate:modelValue"]))
               ], 42 /* CLASS, PROPS, NEED_HYDRATION */, _hoisted_1))
             }), 128 /* KEYED_FRAGMENT */))
           ])

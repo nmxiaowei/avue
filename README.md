@@ -154,6 +154,7 @@ const option = ref({
 - 问题反馈：https://gitee.com/smallweigit/avue/issues
 - Element Plus 示例：`examples/element-plus`
 - 数据展示示例：`examples/data`
+- CRUD 数据导入、命名视图与批量编辑：[开发文档](docs/crud-data-operations.md) · [联合示例](examples/element-plus/crud/data-operations.html)
 
 ## 本地开发
 

@@ -1,4 +1,4 @@
-/*! Avue.js v3.9.5 | (c) 2017-2026 Smallwei | Released under the MIT License. */
+/*! Avue.js v3.10.0 | (c) 2017-2026 Smallwei | Released under the MIT License. */
 // crud 配置文件
 var config = {
     menuWidth: 220,
@@ -16,6 +16,8 @@ var config = {
     printBtnIcon: 'el-icon-printer',
     mockBtnIcon: 'el-icon-edit',
     excelBtnIcon: 'el-icon-download',
+    importBtnIcon: 'el-icon-upload',
+    queryViewBtnIcon: 'el-icon-collection',
     delBtnIcon: 'el-icon-delete',
     searchBtnIcon: 'el-icon-search',
     emptyBtnIcon: 'el-icon-delete',
@@ -35,6 +37,9 @@ var config = {
     printBtn: false,
     mockBtn: false,
     excelBtn: false,
+    importBtn: false,
+    dataToolsBtn: true,
+    queryViewBtn: true,
     delBtn: true,
     cellBtn: false,
     dateBtn: false,

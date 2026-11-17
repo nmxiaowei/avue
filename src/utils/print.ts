@@ -1,9 +1,73 @@
-export interface PrintTableOptions {
+export type PrintPaperSize = 'A4' | 'A3' | 'Letter';
+export type PrintOrientation = 'portrait' | 'landscape';
+
+export interface PrintLayoutOptions {
+  paperSize?: PrintPaperSize;
+  orientation?: PrintOrientation;
+  /** 统一页边距，单位 mm。 */
+  margin?: number;
+  /** 正文字号，单位 px。 */
+  fontSize?: number;
+  showTitle?: boolean;
   title?: string;
+}
+
+export interface PrintTableOptions extends PrintLayoutOptions {
   documentTitle?: string;
   emptyText?: string;
   hiddenColumnLabels?: string[];
+  /** 原始表头叶子列索引；不受同名列、选择列和操作列过滤影响。 */
+  columnIndexes?: number[];
 }
+
+const PAPER_SIZES: Record<PrintPaperSize, { width: number; height: number }> = {
+  A4: { width: 210, height: 297 },
+  A3: { width: 297, height: 420 },
+  Letter: { width: 215.9, height: 279.4 }
+};
+
+const clampSetting = (value: unknown, fallback: number, min: number, max: number) => {
+  const number = typeof value === 'number' ? value : NaN;
+  return Number.isFinite(number) ? Math.min(max, Math.max(min, number)) : fallback;
+};
+
+/** 统一预览与实际打印的页面参数，并限制可进入 CSS 的数值。 */
+export const normalizePrintLayout = (options: PrintLayoutOptions = {}): Required<PrintLayoutOptions> => ({
+  paperSize: Object.prototype.hasOwnProperty.call(PAPER_SIZES, options.paperSize) ? options.paperSize : 'A4',
+  orientation: options.orientation === 'landscape' ? 'landscape' : 'portrait',
+  margin: clampSetting(options.margin, 12, 0, 40),
+  fontSize: clampSetting(options.fontSize, 12, 8, 24),
+  showTitle: options.showTitle !== false,
+  title: typeof options.title === 'string' ? options.title : ''
+});
+
+/** 纸张尺寸，单位 mm，已根据打印方向交换宽高。 */
+export const getPrintPageSize = (options: PrintLayoutOptions = {}) => {
+  const layout = normalizePrintLayout(options);
+  const paper = PAPER_SIZES[layout.paperSize];
+  return layout.orientation === 'landscape'
+    ? { width: paper.height, height: paper.width }
+    : { ...paper };
+};
+
+/** 预览在屏幕中保留纸张边距，实际打印交由 @page 提供同等边距。 */
+export const getPrintLayoutCss = (options: PrintLayoutOptions = {}) => {
+  const layout = normalizePrintLayout(options);
+  const paper = getPrintPageSize(layout);
+  return `
+      @page { size: ${layout.paperSize} ${layout.orientation}; margin: ${layout.margin}mm; }
+      html { box-sizing: border-box; background: #fff; }
+      body { margin: 0; color: #1f2937; background: #fff; font: ${layout.fontSize}px/1.5 "Microsoft YaHei", Arial, sans-serif; }
+      .avue-print__content { width: 100%; font-size: ${layout.fontSize}px; }
+      .avue-print__title { margin: 0 0 16px; color: #111827; font-size: ${Math.max(18, layout.fontSize + 8)}px; text-align: center; overflow-wrap: anywhere; }
+      @media screen {
+        body { box-sizing: border-box; width: ${paper.width}mm; min-height: ${paper.height}mm; padding: ${layout.margin}mm; }
+      }
+      @media print {
+        html, body { width: auto !important; min-height: 0 !important; height: auto !important; padding: 0 !important; }
+        .avue-print__content { width: 100%; }
+      }`;
+};
 
 type TableCell = HTMLTableCellElement;
 type TableRow = Array<TableCell | undefined>;
@@ -100,17 +164,20 @@ const isActionColumn = (column: PrintColumn, rows: TableRow[], options: PrintTab
   return rows.some((row) => Boolean(row[column.index]?.querySelector('.avue-crud__menu')));
 };
 
-const replaceFieldValue = (element: HTMLElement) => {
-  element.querySelectorAll('input, textarea, select').forEach((field) => {
+const replaceFieldValue = (element: HTMLElement, source: HTMLElement) => {
+  const sourceFields = Array.from(source.querySelectorAll('input, textarea, select'));
+  element.querySelectorAll('input, textarea, select').forEach((clonedField, index) => {
+    // cloneNode 的默认属性不一定等于当前交互状态，始终从原控件读取实时值。
+    const field = sourceFields[index] || clonedField;
     let value = '';
     if (field instanceof HTMLSelectElement) {
-      value = field.selectedOptions[0]?.text || '';
+      value = Array.from(field.selectedOptions).map((option) => option.text).join('、');
     } else if (field instanceof HTMLInputElement) {
       value = field.type === 'checkbox' || field.type === 'radio' ? (field.checked ? '√' : '') : field.value;
     } else if (field instanceof HTMLTextAreaElement) {
       value = field.value;
     }
-    field.replaceWith(document.createTextNode(value));
+    clonedField.replaceWith(document.createTextNode(value));
   });
 };
 
@@ -118,7 +185,7 @@ const getCellHtml = (cell: TableCell) => {
   const content = (cell.querySelector('.cell') as HTMLElement | null) || cell;
   const clone = content.cloneNode(true) as HTMLElement;
 
-  replaceFieldValue(clone);
+  replaceFieldValue(clone, content);
   clone
     .querySelectorAll(
       '.no-print, script, style, button, .el-button, .el-checkbox, .el-radio, .el-switch, .caret-wrapper, [data-print-ignore="true"]'
@@ -138,6 +205,7 @@ const getCellHtml = (cell: TableCell) => {
     const source = image.currentSrc || image.getAttribute('src');
     if (source) image.setAttribute('src', toAbsoluteUrl(source));
     image.removeAttribute('srcset');
+    image.setAttribute('loading', 'eager');
     image.style.maxWidth = '100%';
     image.style.maxHeight = '80px';
     image.style.height = 'auto';
@@ -159,16 +227,13 @@ const getBodyRows = (table: HTMLTableElement) => {
 };
 
 const getTableTitle = (root: HTMLElement, options: PrintTableOptions) => {
-  if (options.title) return options.title;
+  if (typeof options.title === 'string') return options.title;
   const crud = root.closest('.avue-crud');
   const title = crud?.querySelector('h1, h2, h3, h4, h5, h6');
   return title ? getText(title) : '';
 };
 
-/**
- * 将 Element Plus 表格转为独立的静态 HTML，避免固定列、滚动容器和页面样式影响打印结果。
- */
-export const buildTablePrintHtml = (source: any, options: PrintTableOptions = {}) => {
+const getTablePrintData = (source: any, options: PrintTableOptions) => {
   const root = getElement(source);
   const tableRoot = root?.matches('.el-table') ? root : root?.querySelector('.el-table');
   const headerTable = tableRoot?.querySelector('.el-table__header-wrapper table') as HTMLTableElement | null;
@@ -182,10 +247,31 @@ export const buildTablePrintHtml = (source: any, options: PrintTableOptions = {}
     if (getCellHtml(column.cell)) return true;
     return rows.some((row) => Boolean(row[column.index] && getCellHtml(row[column.index] as TableCell)));
   });
+  return { root, rows, columns };
+};
+
+/** 所有可打印列，忽略本次 columnIndexes 选择，供预览设置面板使用。 */
+export const getTablePrintColumns = (source: any, options: PrintTableOptions = {}) => {
+  const table = getTablePrintData(source, options);
+  return (table?.columns || []).map((column) => ({
+    index: column.index,
+    label: getText(column.cell) || `第 ${column.index + 1} 列`
+  }));
+};
+
+/**
+ * 将 Element Plus 表格转为独立的静态 HTML，避免固定列、滚动容器和页面样式影响打印结果。
+ */
+export const buildTablePrintHtml = (source: any, options: PrintTableOptions = {}) => {
+  const table = getTablePrintData(source, options);
+  if (!table) return undefined;
+  const { root, rows } = table;
+  const selectedIndexes = Array.isArray(options.columnIndexes) ? new Set(options.columnIndexes) : undefined;
+  const columns = table.columns.filter((column) => !selectedIndexes || selectedIndexes.has(column.index));
   if (columns.length === 0) return undefined;
 
   const title = getTableTitle(root, options);
-  const titleHtml = title ? `<h1 class="avue-print__title">${escapeHtml(title)}</h1>` : '';
+  const titleHtml = title && options.showTitle !== false ? `<h1 class="avue-print__title">${escapeHtml(title)}</h1>` : '';
   const headerHtml = columns
     .map((column) => `<th>${getCellHtml(column.cell)}</th>`)
     .join('');
@@ -209,26 +295,26 @@ export const buildTablePrintHtml = (source: any, options: PrintTableOptions = {}
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${escapeHtml(documentTitle)}</title>
     <style>
-      @page { margin: 12mm; }
       * { box-sizing: border-box; }
-      body { margin: 0; color: #1f2937; background: #fff; font: 12px/1.5 "Microsoft YaHei", Arial, sans-serif; }
-      .avue-print__title { margin: 0 0 16px; color: #111827; font-size: 20px; text-align: center; }
-      table { width: 100%; border-collapse: collapse; table-layout: auto; }
+      ${getPrintLayoutCss(options)}
+      table { width: 100%; border-collapse: collapse; table-layout: auto; font-size: inherit; }
       thead { display: table-header-group; }
       tr { break-inside: avoid; page-break-inside: avoid; }
       th, td { padding: 8px 10px; border: 1px solid #dcdfe6; vertical-align: middle; word-break: break-word; overflow-wrap: anywhere; }
-      th { color: #fff; font-weight: 600; text-align: center; background: #2563eb; }
+      th { color: #fff; font-weight: 600; text-align: center; background: #2563eb; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
       tbody tr:nth-child(even) { background: #f8fafc; }
       td img { display: inline-block; max-width: 100%; max-height: 80px; object-fit: contain; vertical-align: middle; }
       .avue-print__empty { padding: 32px; color: #909399; text-align: center; }
     </style>
   </head>
   <body>
+    <main class="avue-print__content">
     ${titleHtml}
     <table>
       <thead><tr>${headerHtml}</tr></thead>
       <tbody>${bodyHtml}</tbody>
     </table>
+    </main>
   </body>
 </html>`;
 };

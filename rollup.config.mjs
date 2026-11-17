@@ -14,7 +14,7 @@ import autoprefixer from "autoprefixer";
 import postcss from "postcss";
 import vue from "rollup-plugin-vue";
 import * as sass from "sass";
-import ts from "typescript";
+import { compileBrowserLocale } from "./build/browser-locale.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = __dirname;
@@ -205,20 +205,6 @@ function moduleOutputName(info, ext) {
   return `${sanitizeChunkName(info.name)}${ext}`;
 }
 
-function compileLocaleModule(sourcePath, format) {
-  const source = fs.readFileSync(sourcePath, "utf8");
-  return ts.transpileModule(source, {
-    fileName: sourcePath,
-    compilerOptions: {
-      target: ts.ScriptTarget.ES2018,
-      module: format === "es" ? ts.ModuleKind.ESNext : ts.ModuleKind.CommonJS,
-      moduleResolution: ts.ModuleResolutionKind.NodeJs,
-      esModuleInterop: true,
-      allowSyntheticDefaultImports: true,
-    },
-  }).outputText;
-}
-
 function createAliasResolver({ esmLodash = false, esmAxios = false } = {}) {
   return {
     name: `avue-alias-resolver-${esmLodash ? "esm" : "base"}`,
@@ -357,34 +343,15 @@ async function writeCompiledStyle(outputDir) {
   writeFile(outputPath, processed.css);
 }
 
-function writeBrowserLocaleFiles(outputDir, format) {
+async function writeBrowserLocaleFiles(outputDir, format) {
   const runtimeExt = format === "es" ? ".mjs" : ".js";
 
-  browserLocaleEntries.forEach((entry) => {
+  for (const entry of browserLocaleEntries) {
     const sourcePath = path.resolve(root, entry.source);
     const outputPath = path.resolve(root, outputDir, `${entry.output}${runtimeExt}`);
-    const code = compileLocaleModule(sourcePath, "es").replace(
-      /^export\s+default\s+/,
-      "const locale = "
-    );
-    const aliasAssignments = entry.aliases
-      .map((alias) => `  global.AVUE_LANG[${JSON.stringify(alias)}] = locale;`)
-      .join("\n");
-    const globalAssignments = entry.globals
-      .map((name) => `  global[${JSON.stringify(name)}] = locale;`)
-      .join("\n");
-    const wrapped = [
-      "(function (global) {",
-      code.trim(),
-      "  global.AVUE_LANG = global.AVUE_LANG || {};",
-      aliasAssignments,
-      globalAssignments,
-      "})(typeof globalThis !== 'undefined' ? globalThis : typeof window !== 'undefined' ? window : this);",
-      "",
-    ].join("\n");
-
-    writeFile(outputPath, wrapped);
-  });
+    const code = await compileBrowserLocale(sourcePath, entry);
+    writeFile(outputPath, code);
+  }
 }
 
 function writeRootBridges(outputDir, format) {
@@ -453,7 +420,7 @@ function createSupplementalOutputsPlugin({
       }
 
       if (writeLocales) {
-        writeBrowserLocaleFiles(outputDir, format);
+        await writeBrowserLocaleFiles(outputDir, format);
       }
 
       if (writeStyles) {

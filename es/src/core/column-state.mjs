@@ -1,11 +1,16 @@
-/*! Avue.js v3.9.5 | (c) 2017-2026 Smallwei | Released under the MIT License. */
+/*! Avue.js v3.10.0 | (c) 2017-2026 Smallwei | Released under the MIT License. */
 const STORAGE_PREFIX = 'AVUE_COLUMN_STATE:';
 const STATE_KEYS = ['hide', 'fixed', 'filters', 'sortable', 'width'];
 const getStorage = (type = 'localStorage') => {
-    if (typeof window === 'undefined')
+    try {
+        if (typeof window === 'undefined')
+            return null;
+        const storage = type === 'sessionStorage' ? window.sessionStorage : window.localStorage;
+        return storage || null;
+    }
+    catch (_a) {
         return null;
-    const storage = type === 'sessionStorage' ? window.sessionStorage : window.localStorage;
-    return storage || null;
+    }
 };
 const normalizeColumns = (columns = []) => {
     if (Array.isArray(columns))
@@ -76,7 +81,7 @@ const loadColumnState = (key, storageType) => {
         const value = storage.getItem(getColumnStateStorageKey(key));
         return value ? JSON.parse(value) : null;
     }
-    catch (error) {
+    catch (_a) {
         return null;
     }
 };
@@ -87,7 +92,9 @@ const saveColumnState = (key, state, storageType) => {
     try {
         storage.setItem(getColumnStateStorageKey(key), JSON.stringify(state));
     }
-    catch (error) { }
+    catch (_a) {
+        // Persistence is optional when browser storage is blocked or full.
+    }
 };
 const removeColumnState = (key, storageType) => {
     const storage = getStorage(storageType);
@@ -96,7 +103,9 @@ const removeColumnState = (key, storageType) => {
     try {
         storage.removeItem(getColumnStateStorageKey(key));
     }
-    catch (error) { }
+    catch (_a) {
+        // A blocked cache must not prevent resetting the in-memory columns.
+    }
 };
 
 export { applyColumnState, createColumnState, getColumnStateStorageKey, loadColumnState, removeColumnState, saveColumnState };
